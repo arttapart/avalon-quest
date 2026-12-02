@@ -587,7 +587,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .ngo{position:absolute;left:0;right:0;bottom:16%;display:flex;justify-content:center;animation:fadeIn .5s 2.5s both}
 .tf.still .crown,.tf.still .cname small{animation:none}.tf.still .cname b{animation:none;clip-path:none}.tf.still .cdust,.tf.still .scraps{display:none}
 .ngo .tfW{position:static}
-.rOk.wide{height:50px;font-size:18px;border-width:0 34px;border-image:url(img/btn-fleur.webp) 0 110 fill / 0 34px stretch;color:#ffe7a6;text-shadow:0 1px 2px #000,0 0 6px rgba(20,4,14,.9);padding:0 6px}
+.rOk.wide{height:50px;font-size:18px}
 .crownOv{position:absolute;inset:0;z-index:30;background:#120e1f;overflow:hidden;container-type:size;animation:fadeIn .3s both;cursor:pointer}
 .crownOv.out{animation:fadeOut .45s forwards}
 @keyframes fadeOut{to{opacity:0}}
@@ -619,11 +619,11 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .night .nSide{position:absolute;left:50%;top:calc(33.3% - 22cqh - 12px);transform:translate(-50%,-100%);z-index:9;white-space:nowrap;animation:fadeIn .4s .5s both;padding:2px 12px;border-radius:24px;font-family:var(--display);font-size:13px;line-height:1.5;color:#bff0f0;background:linear-gradient(180deg,rgba(20,60,70,.75),rgba(10,30,40,.75));box-shadow:inset 0 0 0 1px rgba(227,181,88,.75),0 3px 10px rgba(0,0,0,.6)}
 
 .night .nSide.e{color:#ffc0c8;background:linear-gradient(180deg,rgba(90,15,30,.8),rgba(45,8,18,.8))}
-.night .nDesc{max-width:320px;font-family:var(--display);font-size:16px;line-height:1.75;color:#f7e9c8;text-shadow:0 0 1px #000,0 1px 3px rgba(0,0,0,.95)}
-.night .nMates{margin-top:6px;padding-top:8px;border-top:1px solid rgba(227,181,88,.28);width:min(300px,100%)}
+.night .nDesc{max-width:320px;font-family:var(--display);font-size:18px;line-height:1.7;color:#f7e9c8;text-shadow:0 0 1px #000,0 1px 3px rgba(0,0,0,.95)}
+.night .nMates{margin-top:20px;padding-top:16px;border-top:1px solid rgba(227,181,88,.28);width:min(300px,100%)}
 .night .nH{margin-bottom:2px}
 .night .nNames{font-family:var(--display);font-weight:normal;font-size:9.5cqw;line-height:1.25;color:#fff;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8),0 12px 9px rgba(0,0,0,.55)}.night .nNames .stdNote{font-family:var(--body);font-size:12px}
-.night .nInfo{font-size:15px;font-weight:700;line-height:1.7;color:var(--kc);filter:brightness(1.4);text-shadow:0 1px 3px #000}
+.night .nInfo{line-height:1.5}.night .nInfo b{font-family:var(--display);font-weight:normal;font-size:9.5cqw;line-height:1.25;color:#fff;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8),0 12px 9px rgba(0,0,0,.55)}.night .nInfo span{font-family:var(--display);font-size:18px;color:var(--kc);filter:brightness(1.45);text-shadow:0 0 1px #000,0 1px 3px rgba(0,0,0,.95)}
 .night .nGap{flex:1;min-height:6px}
 .night .nOk{flex:none}
 .crw2{position:absolute;inset:0;direction:rtl}.crownCut{position:absolute;left:17.049%;top:24.537%;width:64.918%;height:32.037%;display:block}.cvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.crw2.vplay .crownCut{visibility:hidden}.crw2 .cname{left:4%;right:4%;top:57.5%}
@@ -803,7 +803,7 @@ function nightScreen(){const v=G.view,p=P(v),r=ROLES[p.role],open=ui.open===v&&!
   let low;
   if(p.ready)low=`<div class="nMsg stdNote">آماده‌ای. منتظر بقیه‌ی بازیکنان… (${fa(nr)} از ${fa(G.n)})</div>`;
   else if(!open)low=`<div class="nMsg stdNote">برای دیدن نقش خود مطمئن شوید کسی صفحه‌ی گوشی شما را نمی‌بیند و کارت را لمس کنید.</div>`;
-  else low=`<div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${(s==='e'&&p.role!=='revealer'||inf.mates.length)&&s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join('، '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:''}${inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>`<div class="nInfo" style="--kc:${x.c}">${esc(x.t)}</div>`).join('')}</div>`:''}<div class="nGap"></div><button class="rOk wide nOk" data-act="ready">${RBTN}<span>دیدم، آماده‌ام</span></button></div>`;
+  else low=`<div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${(s==='e'&&p.role!=='revealer'||inf.mates.length)&&s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join('، '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:''}${inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>x.n?`<div class="nInfo" style="--kc:${x.c}"><b>${esc(x.n)}</b> <span>${esc(x.r)}</span></div>`:`<div class="nInfo" style="--kc:${x.c}"><span>${esc(x.t)}</span></div>`).join('')}</div>`:''}<div class="nGap"></div><button class="rOk wide nOk" data-act="ready">${RBTN}<span>دیدم، آماده‌ام</span></button></div>`;
   return `<div class="lob tf night ${open?'isOpen':''}"><div class="orbBox"><div class="orb" style="--f:1;--t:1"><div class="pg pw" style="--k:1"><img class="tb" src="img/pg-2.webp" alt=""></div><div class="pg po" style="--k:1">${crownHTML(G.leader,0)}</div></div><img class="rim" src="img/rim.webp" alt=""></div>
   <div class="nDark"></div><div class="nBurst"></div><img class="nMist m1" src="img/night-mist.webp" alt=""><img class="nMist m2" src="img/night-mist.webp" alt=""><img class="nMist m3" src="img/night-mist.webp" alt="">
   <div class="nFlip" data-act="flip"><div class="nIn ${open?'open':''}"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard ${s}"><img class="bcImg" src="img/c-${p.role}.jpg" alt="${r.n}"><i class="bcShade"></i><img class="bcEmb ${s}" src="img/emb-${s}.webp" alt=""><div class="bcTxt"><b>${r.n}</b></div></div></div></div>
@@ -837,8 +837,8 @@ function knowledge(i){
     G.players.forEach((p,j)=>{const pr=p.role;if(j===i||ROLES[pr].s!=='e'||pr==='changeling'||(pr==='scion'&&r0!=='morgana')||(pr==='hunter'&&hunterHidden))return;out.push({c:'var(--evil)',t:`${p.name} از سپاهیان شر است`});});
     if(!out.length)out.push({c:'var(--muted)',t:'هیچ هم‌پیمانی را نمی‌شناسی.'});
   }
-  if(r0==='arthur'){const m=has('morgana');if(m>=0)out.push({c:'var(--evil)',t:`${name(m)} مورگاناست`});}
-  if(me.role==='cleric'){const fr=P(G.first).role,e=fr==='troublemaker'?true:fr==='trickster'?false:isEvil(G.first);out.push({c:e?'var(--evil)':'var(--good)',t:`فرمانده‌ی اول (${name(G.first)}) از ${e?'سپاهیان شر':'جبهه‌ی خیر'} است`});}
+  if(r0==='arthur'){const m=has('morgana');if(m>=0)out.push({c:'var(--evil)',t:`${name(m)} مورگاناست`,n:name(m),r:'مورگانا است'});}
+  if(me.role==='cleric'){const fr=P(G.first).role,e=fr==='troublemaker'?true:fr==='trickster'?false:isEvil(G.first);out.push({c:e?'var(--evil)':'var(--good)',t:`فرمانده‌ی اول (${name(G.first)}) از ${e?'سپاهیان شر':'جبهه‌ی خیر'} است`,n:name(G.first),r:`(اولین فرمانده) از ${e?'سپاهیان شر':'سپاهیان خیر'} است`});}
   if(['scion','changeling','hunter','mutineer'].includes(me.role))out.push({c:'var(--muted)',t:'هیچ‌کس از سپاهیان شر را نمی‌شناسی.'});
   return out;
 }
@@ -1342,7 +1342,7 @@ function closeSheet(){const sm=document.querySelector('.smk');if(!sm){ui.sheet=n
   setTimeout(()=>sm.classList.add('closing'),280);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},1160);}
 
 /* ---------- table lobby ---------- */
-const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','btn-fleur.webp','card-back.webp','night-mist.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
+const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','card-back.webp','night-mist.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
 function paperHTML(host,live){return `<div class="paper"><div class="prow"><span class="ps">${host?'برای جابه‌جایی، اسم را بکش':'ترتیب نشستن دور میز'}</span>${host?`<button class="shufBtn" ${live?'data-act="shuffle"':''}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>چیدمان تصادفی</button>`:''}</div>
      <ol class="names ${live&&ui.shuf?'shuf':''}" ${live?'id="names"':''}>${G.lobby.map((nm,k)=>`<li data-i="${k}" style="--k:${k}"><i>${fa(k+1)}</i>${esc(nm)}${nm===NAMES[0]?'<em>میزبان</em>':''}</li>`).join('')}</ol>
      <div class="pn">${fa(G.n)} نفر حاضرند</div></div>`;}
