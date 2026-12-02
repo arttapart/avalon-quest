@@ -10,7 +10,13 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<style>@media (max-width:600px){body{padding:0!important}header.top,.viewing{display:none!important}.screen{border-radius:0!important}.phoneCol{position:static!important;gap:0!important}.phone{width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.notch{display:none!important}.wrap{gap:12px!important}}</style>
+<style>@media (max-width:600px){body{padding:0!important}header.top,.viewing{display:none!important}.screen{border-radius:0!important}.phoneCol{position:static!important;gap:0!important}.phone{width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important}.notch{display:none!important}.wrap{gap:12px!important}
+html,body{height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
+.side{position:fixed!important;top:0;bottom:0;right:0;width:86vw;max-width:380px;z-index:999;overflow:auto;overscroll-behavior:contain;background:#14111d;padding:16px;box-shadow:-8px 0 30px rgba(0,0,0,.7);transform:translateX(110%);transition:transform .3s ease}
+.side.notes{display:none!important}
+body.simOpen #ctrl{transform:none}
+#simBtn{display:block!important}}
+#simBtn{display:none;position:fixed;left:8px;bottom:8px;z-index:1000;width:30px;height:30px;border-radius:50%;border:1px solid rgba(227,181,88,.35);background:rgba(20,17,29,.45);color:rgba(241,226,191,.6);font-size:15px;line-height:28px;padding:0}</style>
 <title>شبیه‌ساز Avalon Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -650,6 +656,12 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .tf.still .ngo{display:none}
 .tf .orb.mv.dl{animation-delay:.4s}.tf .orb.dl~* .tfT,.tf .tfT{}
 /* ---------- quest board ---------- */
+.qbLob .smk i{animation:smkIn .8s cubic-bezier(.15,.7,.3,1) forwards}
+.qbLob .smk i:nth-child(2){animation-delay:.06s}.qbLob .smk i:nth-child(3){animation-delay:.03s}.qbLob .smk i:nth-child(4){animation-delay:.12s;mix-blend-mode:normal}
+.qbLob .smk.still i{animation-duration:.01s}
+.qbLob.shOn .qn.cur::after{animation-play-state:paused}
+.qbW .tmIn{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.wGuess.out{opacity:0;transition:opacity .25s}
 .qbLob{overflow:clip}.qbLob .smk{z-index:8}.qbLob .tmodal{z-index:9}.qbLob .orbBox{overflow:visible}
 .qb{--tk:14cqw;position:absolute;top:0;bottom:0;left:50%;width:100cqw;transform:translateX(-50%);direction:rtl}
 .qbFade{position:absolute;inset:0;z-index:20;background:#0d0718;pointer-events:none;animation:fadeOut .7s ease-out both}
@@ -783,7 +795,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .wq{position:relative;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px rgba(255,227,160,.55);font-family:var(--display);font-size:16px;color:#f1e2bf}
 .qbW .wq.out,.qbW .wq.fut{opacity:.35}.qbW .wq.fut{box-shadow:inset 0 0 0 1px rgba(255,227,160,.3)}
 .qbW .wqR{position:absolute;inset:3px;width:38px;height:38px}.qbW .wqL{position:absolute;top:-14px;left:50%;width:20px;height:20px;transform:translateX(-50%);z-index:1}.qbW .wqM{position:absolute;bottom:-6px;left:-6px;width:20px;height:20px}
-.wGuess{position:absolute;top:48px;left:75px;width:51px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none;border:0;cursor:pointer;color:#f1e2bf;font-family:var(--display);font-size:12px;white-space:nowrap;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));animation:wgIn .35s ease-out}
+.wGuess{position:absolute;top:48px;left:75px;width:51px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none;border:0;cursor:pointer;color:#f1e2bf;font-family:var(--display);font-size:12px;white-space:nowrap;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));animation:wgIn .4s ease-out .3s both}
 .wGuess svg{width:51px;height:51px;fill:none;stroke:#f1e2bf;stroke-width:3.2;stroke-linecap:round}.wGuess svg .q{stroke-width:2.8}.wGuess svg .d{fill:#f1e2bf;stroke:none}
 .qbLob:has(.wGuess) .qIc[data-act="qbTrophy"]{visibility:hidden}
 .wGuess.off{opacity:.3;cursor:default}.wGuess em{position:absolute;top:0;right:-2px;width:11px;height:11px;border-radius:50%;background:#5fd0d6}.wGuess em.e{background:#ff6a7e}
@@ -1354,6 +1366,9 @@ function morphKids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
   for(let i=B.length;i<A.length;i++)if(!(A[i].dataset&&A[i].dataset.keep))A[i].remove();}
 function speedIntro(){const r=document.querySelector('.i2:not(.done)');if(!r||!r.getAnimations)return;const F=.75;
   r.getAnimations({subtree:true}).forEach(a=>{const e=a.effect;if(!e)return;const t=e.getTiming();const inf=t.iterations===Infinity;e.updateTiming(inf?{delay:t.delay*F}:{delay:t.delay*F,duration:t.duration*F});});}
+let _pre=null,_preArt=null;function preQB(){if(!G.players.length||_preArt===G.art)return;_preArt=G.art;_pre=[];const R=[...new Set(G.players.map(p=>p.role))];
+  const L=['tok-good','tok-evil','tok-back','tok-shield','tok-magic','tok-lead','tok-vet','tok-amulet','tok-amuchk','emb-g','emb-e','ic-help','ic-trophy','i-fog1','i-fog2','card-back','pg-3'].map(f=>'img/'+f+'.webp').concat(R.map(r=>'img/r-'+r+'.webp'),['img/mapw'+(G.art||G.n)+'.webp']);
+  const go=k=>{if(k>=L.length)return;const im=new Image();im.src=L[k];_pre.push(im);(im.decode?im.decode():Promise.resolve()).catch(()=>{}).finally(()=>go(k+1));};go(0);}
 function render(){
   const sc=document.getElementById('scr');const html=screen();
   if(html!==sc._h){const wasIntro=!!sc.querySelector('.i2');if(wasIntro||G.phase==='home'||!sc._h||skey()!==lastKey){sc.innerHTML=html;}else{const t=document.createElement('div');t.innerHTML=html;morphKids(sc,t);}sc._h=html;if(G.phase==='home'&&!wasIntro){speedIntro();playIntro();}}
@@ -1362,7 +1377,7 @@ function render(){
   setH('ctrl',ctrl());setH('notes',notes());
   const v=G.view,p=G.players[v];
   document.getElementById('viewing').innerHTML=`در حال دیدن گوشیِ <b>${esc(p?p.name:(G.lobby[v]||''))}</b>${pending().includes(v)?' · نوبت اوست':''}`;
-  bindHold();bindLobby();hgState();crownFx();bindOrb();bindCrown();bindNight();bindQB();
+  bindHold();bindLobby();hgState();crownFx();preQB();bindOrb();bindCrown();bindNight();bindQB();
 }
 function skey(){return (isQB(G.phase)?'qb':G.phase)+'|'+G.view;}
 function bindOrb(){const o=document.querySelector('.orb.mv:not(.qbmv)');if(!o||o._b)return;o._b=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.orbDone=G.phase;o.classList.remove('mv');o.querySelectorAll('.pg.old').forEach(x=>x.remove());const sc=document.getElementById('scr');sc._h=screen();});}
@@ -1417,7 +1432,7 @@ function timerModal(host){const t=G.timers;
     <span class="tlb">${label}</span>
     <div class="tval"><div class="tbox">${TBOX}<b>${fa(t[k].s)}</b><small>ثانیه</small></div>
     ${host?`<div class="arr"><button data-act="tm+" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="بیشتر">${ARR(0)}</button><button data-act="tm-" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="کمتر">${ARR(1)}</button></div>`:''}</div></div>`;
-  const st=ui.mOpen?' still':'';ui.mOpen=true;const sm=V.mfx==='smoke';
+  const st=sheetSt();const sm=V.mfx==='smoke';
   return `${sm?`<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div>`:`<div class="mBg${st}" data-act="lsheetClose"></div>`}<div class="tmodal${st}${sm?' dark':''}"><div class="tmIn">
     <div class="tmHead">زمان‌بندی صحبت</div>
     ${row('talk','نوبت صحبت هر بازیکن','o-hourglass')}
@@ -1452,7 +1467,7 @@ function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||G.roleSel||[
 const roleImg=r=>ROLES[r].img[0];
 function tokStack(r,n,act,cls){const o=n>1?Math.min(7,24/(n-1)):0;return `<div class="rtok ${ROLES[r].s} ${cls||''}" data-role="${r}" ${act||''}><div class="rst" style="--n:${n};--o:${o}px">${Array.from({length:n},(_,k)=>`<img src="img/r-${r}.webp" alt="" style="--k:${k}">`).join('')}</div><span>${ROLES[r].n}</span></div>`;}
 function rolesModal(host){
-  const st=ui.mOpen?' still':'';ui.mOpen=true;const S=G.roleSel||[],cs=comps(),vi=Math.min(G.vi||0,cs.length-1),cc=cs[vi]||{l:[]},c=cc.l,cnt=countsOf(c);
+  const st=sheetSt();const S=G.roleSel||[],cs=comps(),vi=Math.min(G.vi||0,cs.length-1),cc=cs[vi]||{l:[]},c=cc.l,cnt=countsOf(c);
   const ev=c.filter(r=>ROLES[r].s==='e').length;
   const same=cs.filter(x=>x.src===cc.src),ttl=(SRC_T[cc.src]||'')+(same.length>1?' '+fa(same.indexOf(cc)+1):'');
   const ord=ROLE_ORDER.filter(r=>cnt[r]);
@@ -1490,7 +1505,8 @@ document.querySelectorAll('.rmodal [data-role]').forEach(el=>{const rr=el.datase
   el.onpointerdown=e=>{el._lp=false;try{CPRE[rr].decode&&CPRE[rr].decode().catch(()=>{})}catch(x){}warmBurst();clearTimeout(el._t);try{el.setPointerCapture(e.pointerId)}catch(x){}el._t=setTimeout(()=>{el._lp=true;showCard(el.dataset.role,el);},300);};
   el.onpointerup=el.onpointercancel=()=>{clearTimeout(el._t);};
   el.oncontextmenu=e=>e.preventDefault();});}
-function closeSheet(){const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.mOpen=false;render();return;}
+function sheetSt(){const now=Date.now();if(!ui.mOpen){ui.mOpen=true;ui.mOpenAt=now;return'';}return now-(ui.mOpenAt||0)>1400?' still':'';}
+function closeSheet(){const wg=document.querySelector('.wGuess');if(wg)wg.classList.add('out');const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.mOpen=false;render();return;}
   if(ui.closing)return;ui.closing=true;const tm=document.querySelector('.tmodal');
   if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});}
   setTimeout(()=>sm.classList.add('closing'),280);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},1160);}
@@ -1617,7 +1633,7 @@ function qbCardUp(){const v=G.view,p=P(v),r=ROLES[p.role],s=r.s,inf=nightInfo(v)
   const info=inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>x.n?`<div class="nInfo" style="--kc:${x.c}"><b>${esc(x.n)}</b> <span>${esc(x.r)}</span></div>`:`<div class="nInfo" style="--kc:${x.c}"><span>${esc(x.t)}</span></div>`).join('')}</div>`:'';
   return `<div class="night isOpen qUp" data-act="qbCardDown"><div class="nDark"></div><div class="nSide ${s}">${s==='e'?'سپاهیان شر':'سپاهیان خیر'}</div><div class="nFlip"><div class="nIn open"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard ${s}"><img class="bcImg" src="img/c-${p.role}.jpg" alt="${r.n}"><i class="bcShade"></i><img class="bcEmb ${s}" src="img/emb-${s}.webp" alt=""><div class="bcTxt"><b>${r.n}</b></div></div></div></div><div class="nLow"><div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${mates}${info}</div></div></div>`;}
 /* windows */
-function qbSheet(){let top='';const s=ui.sheet;if(!s||!s.qb)return'';const st=ui.mOpen?' still':'';ui.mOpen=true;let body='';
+function qbSheet(){let top='';const s=ui.sheet;if(!s||!s.qb)return'';const st=sheetSt();let body='';
   if(s.k==='q'){const r=G.results[s.i];const tk=(f,t)=>`<div class="w2r"><img class="w2t" src="img/${f}.webp" alt=""><div class="w2n">${t}</div></div>`;
     body=`<div class="wName">مأموریت ${fa(s.i+1)}</div>
     ${tk('tok-shield',r.team.map(i=>esc(name(i))).join('، '))}${tk('tok-magic',esc(name(r.magic)))}${tk('tok-lead',esc(name(r.leader)))}
@@ -1688,7 +1704,7 @@ function qbScreen(){const inn=!!ui.qbIn;const st=['talk','newRound'].includes(G.
   const pageNew=`<div class="qb"><div class="qTop"><button class="qIc" data-act="qbHelp"><img src="img/ic-help.webp" alt="راهنما"></button><button class="qIc" data-act="qbTrophy"><img src="img/ic-trophy.webp" alt="مسابقه"></button></div>${qbMap()}${['talk','newRound'].includes(G.phase)?qbRing(null):`<div class="qStage ${st.lead?'lead':''}">${st.h}</div>`}${qbMine()}</div>`;
   const W=[],O=[];const pg=(k,img,inner,cls)=>{W.push(`<div class="pg pw ${cls||''}" style="--k:${k}"><img class="tb" src="img/pg-${img}.webp" alt=""></div>`);O.push(`<div class="pg po ${cls||''}" style="--k:${k}">${inner}</div>`);};
   if(inn)pg(2,3,pageNew);else{pg(1,2,crownHTML(G.leader,0),'old');pg(2,3,pageNew,'new');}
-  return `<div class="lob tf qbLob ${st.lead?'leadOut':''}"><div class="orbBox"><div class="orb ${inn?'':'mv qbmv'}" style="--f:${inn?2:1};--t:2">${W.join('')+O.join('')}</div><img class="rim" src="img/rim.webp" alt=""></div><div class="qCard" id="qCard"><img src="img/card-back.webp" alt="کارت نقش"></div>${inn?'':'<div class="qbFade"></div>'}${qbOverlay()}${ui.cardUp?qbCardUp():''}${qbSheet()}</div>`;}
+  return `<div class="lob tf qbLob ${st.lead?'leadOut':''} ${ui.sheet&&ui.sheet.qb?'shOn':''}"><div class="orbBox"><div class="orb ${inn?'':'mv qbmv'}" style="--f:${inn?2:1};--t:2">${W.join('')+O.join('')}</div><img class="rim" src="img/rim.webp" alt=""></div><div class="qCard" id="qCard"><img src="img/card-back.webp" alt="کارت نقش"></div>${inn?'':'<div class="qbFade"></div>'}${qbOverlay()}${ui.cardUp?qbCardUp():''}${qbSheet()}</div>`;}
 function qbPlay(){const o=cardOptions(G.view),pick=ui.card;
   return `<div class="qPlay"><div class="qbT" style="flex-basis:100%;text-align:center">توکن مأموریتت را انتخاب کن${G.magic===G.view?'<div class="stdNote">توکن جادو جلوی توست</div>':''}</div>${['s','f'].map(c=>`<button class="qpc ${pick===c?'on':''} ${o[c]?'':'dis'}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><img src="img/tok-${c==='f'?'evil':'good'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">${!o[c]&&o.why?`<span class="stdNote">${o.why}</span>`:''}</button>`).join('')}${pick?'<button class="rOk qbOk" data-act="playOk"><span>گذاشتن روی میز</span></button>':''}</div>`;}
 function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
@@ -1880,5 +1896,6 @@ setInterval(()=>{
 render();vfxInit();
 </script>
 
+<button id="simBtn" aria-label="sim" onclick="document.body.classList.toggle('simOpen')">⚙</button>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));</script>
 </html>
