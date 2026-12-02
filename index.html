@@ -539,6 +539,14 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .phone{touch-action:manipulation}
 .bc.mg .bcFog{background:#0d0718}
 .lob.cardOn>:not(.bc){visibility:hidden}
+.rframe{position:relative;border:0!important;border-radius:0!important;padding:16px 10px 16px!important;background:linear-gradient(180deg,rgba(70,30,80,.32),rgba(25,10,35,.28) 60%,rgba(70,30,80,.25));box-shadow:inset 0 0 0 1px rgba(227,181,88,.0)}
+.rframe::before{content:'';position:absolute;inset:.8px;pointer-events:none;background:linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 34.3px 0/calc(100% - 68.6px) 1.7px no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 34.3px 100%/calc(100% - 68.6px) 1.7px no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 0 34.3px/1.7px calc(100% - 68.6px) no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 100% 34.3px/1.7px calc(100% - 68.6px) no-repeat}
+.rframe::after{content:'';position:absolute;inset:6.6px;pointer-events:none;background:linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 28.6px 0/calc(100% - 57.2px) 0.9px no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 28.6px 100%/calc(100% - 57.2px) 0.9px no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 0 28.6px/0.9px calc(100% - 57.2px) no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 100% 28.6px/0.9px calc(100% - 57.2px) no-repeat}
+.rfc{position:absolute;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2034%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e3b558%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2030V9.5Q1.5%201.5%209.5%201.5H30%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M6%2030V12Q6%206%2012%206H30%22%20stroke-width%3D%22.8%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M11%2011c3-4%208-4%2010%200M11%2011c-4%203-4%208%200%2010%22%20stroke-width%3D%221%22/%3E%3C/g%3E%3Cpath%20d%3D%22M11%206.6%2015.4%2011%2011%2015.4%206.6%2011Z%22%20fill%3D%22%23f3d488%22%20stroke%3D%22%238a5f1e%22%20stroke-width%3D%22.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1}
+.rfc.tl{left:0;top:0;transform:scaleX(1)}.rfc.tr{right:0;top:0;transform:scaleX(-1)}.rfc.bl{left:0;bottom:0;transform:scaleY(-1)}.rfc.br{right:0;bottom:0;transform:scale(-1,-1)}
+.rfm{position:absolute;left:50%;width:70px;height:16px;margin-left:-35px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2014%22%3E%3Cg%20stroke%3D%22%23e3b558%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%207h16M42%207h16%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4-5%208-5%2012%200c4%205%208%205%2012%200%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4%205%208%205%2012%200c4-5%208-5%2012%200%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30%202.5%2034.5%207%2030%2011.5%2025.5%207Z%22%20fill%3D%22%23f3d488%22%20stroke%3D%22%238a5f1e%22%20stroke-width%3D%22.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1}
+.rfm.t{top:-6.5px}.rfm.b{bottom:-6.5px}
+.rline{position:absolute;left:calc(50% - 18.64cqh);right:calc(50% - 18.64cqh);bottom:calc(13.5cqh + 58px);transform:translateY(50%);text-align:center;font-family:var(--display);font-size:11px;line-height:1.7;color:var(--gold2);text-shadow:0 1px 3px rgba(0,0,0,.9);z-index:2;pointer-events:none;animation:fadeIn .5s both}
 </style>
 
 <header class="top" dir="rtl">
@@ -1047,7 +1055,7 @@ function bindHold(){
 let rs;function renderSoon(){clearTimeout(rs);rs=setTimeout(()=>{const keep=ui.open;render();if(keep!=null){const el=document.getElementById('roleCard');}},10)}
 
 /* ---------- travel video (A+B joined, 48fps, with sound) ---------- */
-const ROOM='7241',PAUSE_A=4.7;let VX={};
+const ROOM='7241',PAUSE_A=3.62;let VX={};
 function vfxInit(){const box=document.getElementById('vfx');if(box.querySelector('#tv'))return;
   box.innerHTML='<video id="tv" src="img/travel.mp4" playsinline preload="auto"></video><div id="vcode"></div>';}
 function leaveIntro(mode){const ib=document.querySelector('.ibt');if(ib)ib.classList.add('out');
@@ -1132,7 +1140,7 @@ function rolesModal(host){
   const og=opts.filter(r=>ROLES[r].s==='g'),oe=opts.filter(r=>ROLES[r].s==='e');
   const info=cc.drop?`${fa(G.n)} بازیکن · یک نقش خیر تصادفی کنار می‌رود`:`${fa(G.n)} بازیکن · ${fa(G.n-ev)} خیر · ${fa(ev)} شر`;
   return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal rmodal${st} dark"><div class="tmIn">
-   <div class="rframe" id="rframe"><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی">${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی">${ARR(0)}</button>`:''}</div>
+   <div class="rframe" id="rframe"><i class="rfc tl"></i><i class="rfc tr"></i><i class="rfc bl"></i><i class="rfc br"></i><i class="rfm t"></i><i class="rfm b"></i><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی">${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی">${ARR(0)}</button>`:''}</div>
    <div class="rgrid" id="rmG">${ord.map(r=>tokStack(r,cnt[r])).join('')}</div>${cs.length>1?`<div class="rdots">${cs.map((_,k)=>`<i class="${k===vi?'on':''}"></i>`).join('')}</div>`:''}</div>
    <p class="tmNote">برای دیدن جزئیات هر نقش، انگشتت را روی آن نگه دار.</p>
    ${host?`<button class="rOk" data-act="rolesOk">${RBTN}<span>تأیید ترکیب</span></button>`:`<button class="rOk" data-act="lsheetClose">${RBTN}<span>بستن</span></button>`}
@@ -1182,6 +1190,7 @@ function lobbyTable(){
 `)}
   </div>
   <div class="lmist"></div>
+  ${G.rolesOk?`<div class="rline">${ROLE_ORDER.filter(r=>(G.custom||{})[r]).map(r=>ROLES[r].n).join(' · ')}</div>`:''}
   <button class="rolesBtn lb ${host&&!G.rolesOk?'glow':''}" data-act="lsheet" data-v="roles"><img src="img/o-cards.webp" alt=""><span>نقش‌ها</span></button>
   ${host?`${why&&G.rolesOk?`<div class="sealWhy">${why}</div>`:''}<button class="seal lb ${why?'':'glow'}" data-act="start" ${why?'disabled':''}><img src="img/o-seal.webp" alt=""><span>شروع بازی</span></button>`
    :`<div class="waitL">${G.rolesOk?'منتظر شروع بازی<br>توسط میزبان':'منتظر انتخاب نقش‌ها<br>توسط میزبان'}</div>`}
