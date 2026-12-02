@@ -662,6 +662,41 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbLob.shOn .qn.cur::after{animation-play-state:paused}
 .qbW .tmIn{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .wGuess.out{opacity:0;transition:opacity .25s}
+.qbNote{max-width:80cqw;text-align:center}.qsGrp{display:flex;flex-direction:column;align-items:center;gap:1cqh}
+.qOv.hd .qoHead .qsMsg.big{font-size:26px}
+.qOv.hd .qoHead{display:flex;flex-direction:column;align-items:center;gap:1.2cqh;text-align:center}
+.hdRing{width:40cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(227,181,88,.55);box-shadow:inset 0 0 30px rgba(227,181,88,.15),0 0 30px rgba(0,0,0,.6)}.hdRing .qbTime{font-size:12cqw}
+.hdBtns{gap:2.2cqh}
+.qOv.red{background:radial-gradient(ellipse at 50% 50%,rgba(20,4,8,.92) 35%,rgba(90,10,18,.95) 100%)}
+.hsCard{width:52cqw;aspect-ratio:420/600;perspective:900px}.hsIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:hsFlip 1.1s .6s cubic-bezier(.3,.1,.2,1) both}
+.hsIn img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;backface-visibility:hidden;box-shadow:0 12px 30px rgba(0,0,0,.8)}.hsIn .f{transform:rotateY(180deg)}
+@keyframes hsFlip{from{transform:rotateY(0) scale(.85)}to{transform:rotateY(180deg) scale(1)}}
+.qOv.hs .qoLow{animation:fadeIn .5s 1.5s both}.qOv.hs:not(.red) .qoLow{animation-delay:.2s}
+.hpRoles{display:flex;flex-wrap:wrap;justify-content:center;gap:3cqh 4cqw;max-width:88cqw}.hpRoles button{background:none;border:0;padding:0;cursor:pointer;width:24cqw;display:flex;flex-direction:column;align-items:center;gap:6px;color:#f1e2bf;font-family:var(--display);font-size:14px;animation:qoDrop .6s calc(.1s + var(--k)*.08s) cubic-bezier(.25,1.45,.45,1) both}.hpRoles img{width:20cqw;height:20cqw;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.qtS.hr{border-radius:50%}
+.qOv .qtS{height:10cqw;width:auto}.qOv .qtS.hr{width:10cqw;height:10cqw}
+.hrList{display:flex;flex-direction:column;gap:4cqh;align-items:stretch;width:84cqw}.hrRow{display:flex;align-items:center;gap:5cqw;animation:qoDrop .6s calc(.4s + var(--k)*1.4s) both}.hrRow img{width:22cqw;height:22cqw;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.hrRow .qsMsg{text-align:right}.hrV{display:inline-block;margin-top:4px;font-family:var(--display);font-size:20px;font-weight:normal;animation:fadeIn .4s calc(1.2s + var(--k)*1.4s) both}.hrV.ok{color:#ff8f9e}.hrV.no{color:#8fe1e5}
+.hrW{animation:fadeIn .6s 3.4s both;font-size:24px!important}.hrW.e{color:#ff8f9e}.hrW.g{color:#8fe1e5}
+.hsName{font-family:var(--display);font-size:9.5cqw;line-height:1.2;color:#fff;text-shadow:0 0 1px #000,0 2px 3px rgba(0,0,0,.85)}.hsName.sm{font-size:8cqw}
+.hsTx{gap:1.2cqh!important}
+.hsIn.still{animation:none;transform:rotateY(180deg)}
+.qOv.hh{justify-content:space-evenly}.qOv.hh .qoHead,.qOv.lc .qoHead{padding:0 7cqw;display:flex;flex-direction:column;align-items:center;gap:1cqh;text-align:center}.qOv.hh .qoHead .qsMsg.big{font-size:19px;max-width:none}.hNotes{margin:1.2cqh 0 0;padding:0 7cqw;list-style:none;display:flex;flex-direction:column;gap:.6cqh;text-align:right}
+.hNotes li{font-family:var(--body);font-size:12.5px;line-height:1.75;color:rgba(241,226,191,.82)}.hNotes li::before{content:'◆';color:#e3b558;font-size:9px;margin-left:6px}.hNotes b{color:#ffe3a0;font-weight:normal;font-family:var(--display)}
+.qOv .qtList{max-width:90cqw}
+.hrRow{justify-content:flex-start}.hrT{flex:1}.hrV{font-size:13cqw!important;line-height:1;margin:0!important;animation:hrTick .5s calc(2s + var(--k)*2.4s) cubic-bezier(.3,1.6,.5,1) both!important}
+.hrRow{animation-delay:calc(.5s + var(--k)*2.4s)!important}
+@keyframes hrTick{from{opacity:0;transform:scale(2.4)}}
+.hrW{animation-delay:5.6s!important}
+.qOv.lc{background:radial-gradient(ellipse at 50% 50%,rgba(14,6,26,.93) 35%,rgba(58,26,104,.95) 100%)}
+.qOv.lc.show{justify-content:flex-start;gap:3cqh;padding-top:9cqh}
+.lcMsg{min-height:3.2em;display:block;text-align:center;max-width:84cqw;animation:fadeIn .5s both}.lcMsg.fin{font-size:24px!important}.lcMsg.fin.e{color:#ff8f9e}.lcMsg.fin.g{color:#8fe1e5}
+.lcTab{display:flex;flex-direction:column;gap:1.1cqh;width:86cqw}
+.lcR{display:flex;align-items:center;line-height:1.5;gap:3cqw;padding:.6cqh 3cqw;border-radius:10px;transition:opacity .6s,max-height .6s .4s,padding .6s .4s,margin .6s .4s;max-height:8cqh;overflow:hidden}
+.lcR.gone{opacity:0;max-height:0;padding-block:0;margin-block:-.55cqh}.lcR.act{background:rgba(227,181,88,.14);box-shadow:0 0 0 1px rgba(227,181,88,.4)}
+.lcN{font-family:var(--display);font-size:16px;color:#f1e2bf;transition:color .6s}.lcN.own{font-size:18px;color:#fff;min-width:22cqw}.lcN.ev{color:#ff6a7e}
+.lcAr{color:rgba(227,181,88,.7)}.lcP{display:flex;gap:3.5cqw;flex-wrap:nowrap;align-items:center;white-space:nowrap}
+.lcN.drop{opacity:.35;text-decoration:line-through}.lcN.nw,.lcN.swn{animation:fadeIn .7s both;text-shadow:0 0 10px rgba(255,214,120,.9)}.lcSw{display:inline-flex;align-items:center;gap:2cqw}.lcP s{line-height:1;color:rgba(241,226,191,.4);font-family:var(--display);font-size:14px}
 .qbLob{overflow:clip}.qbLob .smk{z-index:8}.qbLob .tmodal{z-index:9}.qbLob .orbBox{overflow:visible}
 .qb{--tk:14cqw;position:absolute;top:0;bottom:0;left:50%;width:100cqw;transform:translateX(-50%);direction:rtl}
 .qbFade{position:absolute;inset:0;z-index:20;background:#0d0718;pointer-events:none;animation:fadeOut .7s ease-out both}
@@ -811,6 +846,62 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .wHelp{display:flex;flex-direction:column;gap:8px;text-align:right}
 .qbW .tmIn{position:relative;max-height:78cqh;overflow:auto}
 
+/* revealer reveal */
+.qRev{position:absolute;inset:0;z-index:40;overflow:hidden;container-type:size;cursor:default}
+.qRev .rvIn{animation:rvFlip .85s cubic-bezier(.3,.1,.25,1) 1.3s both;transition:none}
+@keyframes rvFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.qRev .nIn.open .bcEmb{animation-delay:1.95s,2.4s}.qRev .nIn.open .bcTxt{animation-delay:2.05s,2.6s}
+.qRev .rvSide{animation:fadeIn .5s 2.1s both}
+.qRev .nLow{top:calc(33.3% + 22cqh + 16px);justify-content:flex-start;gap:1.2cqh}
+.qRev .rvName{clip-path:inset(0 0 0 100%);animation:inkW .9s cubic-bezier(.4,0,.2,1) 2.3s forwards}
+.qRev .rvT{animation:fadeIn .5s 3s both;color:#ffc0c8}
+.qRev .rvN{animation:fadeIn .6s 3.6s both;max-width:300px}
+/* end screen */
+.endS{background:#140c22}
+.endS .eMist{position:absolute;left:50%;top:50%;height:100%;width:max(100%,56.3cqh);object-fit:cover;z-index:1;transform:translate(-50%,-50%);animation:eMistIn 2.4s cubic-bezier(.3,.6,.3,1) .15s both}
+@keyframes eMistIn{from{opacity:0;transform:translate(-50%,-40%) scale(1.22)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.endS .eFog{position:absolute;left:50%;top:50%;height:100%;width:max(100%,56.48cqh);z-index:2;pointer-events:none;will-change:transform,opacity;transform:translate(-50%,-50%)}
+.endS .eFog.f1{animation:eFogUp 2.6s cubic-bezier(.2,.7,.3,1) .05s both,nM1 14s ease-in-out 2.7s infinite alternate}
+.endS .eFog.f2{opacity:0;animation:nM2 9s ease-in-out 2.4s infinite;transform:translate(-50%,-50%) scale(-1.08,1.04)}
+@keyframes eFogUp{from{opacity:0;transform:translate(-50%,8%) scale(1.35)}to{opacity:.85;transform:translate(-50%,-50%)}}
+.endS .ePull{position:absolute;inset:0;z-index:3;pointer-events:none;perspective:900px;perspective-origin:50% 0}
+.endS .ePull>.lob{animation:ePull 2.3s cubic-bezier(.55,0,.3,1) forwards;transform-origin:50% 100%;will-change:transform,opacity}
+@keyframes ePull{0%{transform:none;opacity:1}55%{opacity:.85}100%{transform:translateY(46%) rotateX(40deg) scale(.68);opacity:0}}
+.endS .eIn{position:absolute;inset:0;z-index:5;overflow-y:auto;overflow-x:hidden;padding:6cqh 16px 5cqh;display:flex;flex-direction:column;align-items:center;gap:2.6cqh;direction:rtl;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
+.endS .eIn::-webkit-scrollbar{display:none}
+.eHead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7cqh}
+.eEmb{width:27cqw;height:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7));animation:eEmb .9s cubic-bezier(.2,1.4,.4,1) 2.2s both}
+@keyframes eEmb{from{opacity:0;transform:scale(2.3) rotate(-14deg)}to{opacity:1;transform:none}}
+.eTtl{font-family:var(--display);font-size:9.5cqw;line-height:1.3;color:#fff;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8),0 12px 9px rgba(0,0,0,.55);animation:eUp .6s 2.7s both}
+.endS.g .eTtl{color:#c8f4f4}.endS.e .eTtl{color:#ffc8cf}
+.eWhy{font-family:var(--display);font-size:4.6cqw;line-height:1.65;color:#f7e9c8;max-width:86cqw;text-shadow:0 0 1px #000,0 1px 3px rgba(0,0,0,.95);animation:fadeIn .6s 3.05s both}
+.eMe{font-family:var(--body);font-size:12.5px;line-height:1.9;padding:1px 14px;border-radius:20px;background:rgba(20,10,30,.62);box-shadow:inset 0 0 0 1px rgba(227,181,88,.7);animation:fadeIn .5s 3.3s both}.eMe.w{color:#ffe3a0}.eMe.l{color:rgba(241,226,191,.75)}
+.eCards{display:flex;flex-wrap:wrap;justify-content:center;gap:2.6cqw 2.4cqw;width:100%}
+.eC{width:min(21cqw,calc((100% - (var(--c) - 1)*2.4cqw)/var(--c)));display:flex;flex-direction:column;align-items:center;gap:1px;animation:eUp .5s cubic-bezier(.2,.9,.3,1.2) calc(3.4s + var(--k)*.06s) both}
+.eCf{width:100%;aspect-ratio:420/600;perspective:600px}
+.eCi{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:eFlip .7s cubic-bezier(.3,.1,.25,1) calc(var(--t0) + var(--k)*var(--dt)) both}
+.eCi>*{position:absolute;inset:0;width:100%;height:100%;border-radius:6px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 6px 14px rgba(0,0,0,.7)}
+.eCi .f{transform:rotateY(180deg)}.eCi .f img{width:100%;height:100%;object-fit:cover;display:block}
+.eC.win .eCi .f{box-shadow:0 0 0 1.5px #e3b558,0 0 16px rgba(255,205,110,.7),0 6px 14px rgba(0,0,0,.7)}
+.eC.lose .eCi .f img{filter:saturate(.45) brightness(.62)}
+@keyframes eFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.eN{margin-top:3px;font-family:var(--display);font-weight:normal;font-size:4cqw;line-height:1.3;color:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 1px #000,0 1px 3px #000;animation:fadeIn .4s calc(var(--t0) + var(--k)*var(--dt) + .4s) both}
+.eR{font-family:var(--body);font-size:10px;line-height:1.35;white-space:nowrap;text-shadow:0 1px 3px #000;animation:fadeIn .4s calc(var(--t0) + var(--k)*var(--dt) + .5s) both}.eR.g{color:#9fe3e6}.eR.e{color:#ff9aa9}
+.eC.lose .eN{color:rgba(255,255,255,.62)}
+.eAside{margin-top:-1cqh;animation:fadeIn .5s var(--tc) both}
+.eRank{width:min(100%,340px);padding:1.4cqh 4cqw 1cqh;border-radius:12px;background:linear-gradient(180deg,rgba(22,13,38,.8),rgba(12,8,22,.86));box-shadow:inset 0 0 0 1px rgba(227,181,88,.55),0 10px 24px rgba(0,0,0,.55);animation:eUp .6s var(--tc) both}
+.eRh{font-family:var(--display);font-size:6cqw;line-height:1.4;color:#ffe3a0;text-align:center;margin-bottom:.4cqh}
+.eRow{display:grid;grid-template-columns:9cqw 1fr auto;align-items:center;gap:3cqw;padding:.55cqh 1.5cqw;border-top:1px solid rgba(227,181,88,.18);animation:fadeIn .35s calc(var(--tc) + .35s + var(--k)*.12s) both}
+.eRow.me{background:rgba(227,181,88,.11);border-radius:6px}
+.eK{font-family:var(--display);font-size:5cqw;line-height:1;color:rgba(241,226,191,.7);text-align:center}.eK img{width:8.5cqw;height:auto;display:block;margin:auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
+.eRn{font-family:var(--display);font-size:5cqw;line-height:1.4;color:#fff;text-align:right}.eRow.top .eRn{color:#ffe3a0}
+.eRs{font-family:var(--display);font-weight:normal;font-size:5.4cqw;color:#ffe3a0;direction:ltr}
+.eBtns{display:flex;gap:4cqw;justify-content:center;flex-wrap:wrap;animation:eUp .5s calc(var(--tc) + 1.1s) both}
+@keyframes eUp{from{opacity:0;transform:translateY(16px)}}
+.endS .qbW .eQ{align-self:stretch;display:flex;flex-direction:column;gap:.8cqh}
+.endS .qbW .eQh{display:flex;justify-content:space-between;align-items:center}.endS .qbW .eQr{font-family:var(--display);font-size:5cqw}.eQr.ok{color:#9fe3e6}.eQr.f{color:#ff8f9e}
+.endS .qbW .w2res img{width:11cqw;height:11cqw}
+.endS .qbW .eFin{align-self:stretch;display:flex;flex-direction:column;gap:1cqh;text-align:center}
 </style>
 
 <header class="top" dir="rtl">
@@ -900,9 +991,9 @@ const NOTES={
  lastchance:{t:'آخرین فرصت خیر',r:['همه هم‌زمان و مخفیانه دو نفر را انتخاب می‌کنند؛ شرها هم، تا از روی گوشی لو نروند.','بعد اپ دست شرها را پایین می‌آورد و هویتشان آشکار می‌شود.','دوک می‌تواند یک دست را پایین بیاورد و دوک اعظم جهت یک دست را عوض کند.','اگر خیرها دقیقاً به همه‌ی شرها و فقط شرها اشاره کرده باشند، خیر می‌برد.'],g:['فلش‌های نورانی از هر آواتار به دو نفر کشیده می‌شود.','دست‌های شر با دود قرمز محو می‌شوند.'],q:['اشاره روی گوشی باشد یا اشاره‌ی واقعی با دست دور میز و فقط ثبت در اپ؟']},
  end:{t:'پایان بازی',r:['همه‌ی نقش‌ها رو می‌شوند.','مرور بازی: فرمانده، تیم و نتیجه‌ی هر مأموریت.'],g:['پرچم جبهه‌ی برنده با ذرات طلایی یا دود قرمز.','کارت همه‌ی بازیکنان یکی‌یکی برمی‌گردد.'],q:['آمار و تاریخچه‌ی بازی‌ها ذخیره شود؟']}
 };
-const PHASE_NOTE={lvote:'leader',crown:'leader',nightPan:'leader',home:'home',travel:'lobby',lobby:'lobby',reveal:'reveal',talk:'talk',team:'team',magic:'team',quest:'quest',result:'result',transition:'transition',amuPick:'amulet',amuCard:'amulet',amuSee:'amulet',newRound:'talk',discuss:'discuss',huntDecide:'hunt',hunt:'hunt',lc:'lastchance',lcDuke:'lastchance',lcArch:'lastchance',lcResult:'lastchance',end:'end'};
+const PHASE_NOTE={lvote:'leader',crown:'leader',nightPan:'leader',home:'home',travel:'lobby',lobby:'lobby',reveal:'reveal',talk:'talk',team:'team',magic:'team',quest:'quest',result:'result',transition:'transition',amuPick:'amulet',amuCard:'amulet',amuSee:'amulet',newRound:'talk',discuss:'discuss',huntDecide:'hunt',huntShow:'hunt',hunt:'hunt',huntRes:'hunt',lcShow:'lastchance',lcApp:'lastchance',lcArch:'lastchance',lc:'lastchance',lcDuke:'lastchance',lcArch:'lastchance',lcResult:'lastchance',revShow:'discuss',end:'end'};
 
-let V={reveal:'flip',play:'cards',result:'stagger',peek:false,follow:true,sound:true,introSnd:true,introTrack:1,mfx:'smoke',cfx:'mg'};
+let V={sfx:true,reveal:'flip',play:'cards',result:'stagger',peek:false,follow:true,sound:true,introSnd:true,introTrack:1,mfx:'smoke',cfx:'mg'};
 let G, notePin=null, ui={};
 function fresh(keep){const k=keep||{};G={phase:'home',n:7,preset:k.preset||'base',custom:k.custom||countsOf(SETUP.opt[7]),timers:k.timers||{talk:{on:true,s:30},lead:{on:true,s:60}},lobby:k.lobby||NAMES.slice(0,7),roleSel:[],vi:0,rolesOk:!!k.rolesOk,drop:k.drop||0,mode:k.mode||'base',players:[],view:0,log:[]};G.n=G.lobby.length;ui={};}
 function keepSettings(){return{preset:G.preset,custom:G.custom,timers:G.timers,lobby:G.lobby,drop:G.drop,mode:G.mode,rolesOk:G.rolesOk};}
@@ -1006,7 +1097,10 @@ function knowledge(i){
 }
 function pending(){
   const ph=G.phase,n=G.n;
-  if(ph==='home'||ph==='lobby'||ph==='discuss')return[0];
+  if(ph==='home'||ph==='lobby')return[0];
+  if(ph==='discuss')return[G.leader];
+  if(ph==='huntDecide')return G.players.filter(p=>!G.hd.tap[p.id]).map(p=>p.id);
+  if(ph==='huntShow'||ph==='huntRes'||ph==='lcShow'||ph==='revShow')return[];
   if(ph==='talk')return[speaker()];
   if(ph==='reveal')return G.players.filter(p=>!p.ready).map(p=>p.id);
   if(ph==='lvote')return G.players.filter(p=>G.lv[p.id]==null).map(p=>p.id);
@@ -1043,7 +1137,7 @@ function finishQuest(){
 function twoFail(k){return G.mode==='dc'?(G.n>=8&&(k===2||k===3)):(G.n>=7&&k===3);}
 function afterResult(){
   const s=G.results.filter(r=>r.ok).length,f=G.results.length-s;
-  if(f>=3&&!G.revealed&&has('revealer')>=0){G.revealed=true;log(`${name(has('revealer'))} افشاگر است و هویتش را آشکار کرد.`);}
+  if(f>=3&&s<3&&!G.revealed&&has('revealer')>=0){G.revealed=true;log(`${name(has('revealer'))} افشاگر است و هویتش را آشکار کرد.`);G.phase='revShow';ui.rvT=null;ui.rvB=null;return;}
   if(s>=3){return endGame('g','سه مأموریت موفق شد.');}
   if(f>=failsToLose()){G.phase='discuss';G.discussEnd=Date.now()+5*60*1000;log('مأموریت نهایی شروع شد.');return;}
   G.amuNow=AMU[G.n].includes(G.qi)&&!G.amuUsed.includes(G.qi);
@@ -1062,14 +1156,17 @@ function cardChoices(i){const r=P(i).role;if(r==='troublemaker')return['e'];if(r
 function endGame(w,why){G.tEnd=Date.now();G.winner=w;G.why=why;G.phase='end';log(`پایان: ${w==='g'?'جبهه‌ی خیر':'سپاهیان شر'} برد. ${why}`);}
 function afterDiscuss(){
   const h=has('hunter');
-  if(h>=0&&G.n>=6){G.phase='huntDecide';G.hunt={picks:[]};}
+  if(h>=0&&G.n>=6){G.phase='huntDecide';G.hunt={picks:[]};G.hd={end:Date.now()+HD_SEC*1000,tap:{},hunt:false};}
   else startLC();
 }
+function hdResolve(){if(G.phase!=='huntDecide')return;G.phase='huntShow';ui.hsT=null;log(G.hd.hunt?`${name(has('hunter'))} خودش را شکارچی نابینا معرفی کرد.`:'شکاری انجام نشد.');}
+function hsNext(){if(G.phase!=='huntShow')return;if(G.hd.hunt){G.phase='hunt';ui.hPick=null;}else startLC();}
+function huntOk(){const art=has('arthur'),f0=G.hunt.picks[0];const hit=x=>P(x.p).role===x.r||(x.r==='servant'&&['duke','archduke','apprentice'].includes(P(x.p).role));
+  G.hunt.res=G.hunt.picks.map(hit);G.hunt.arthur=art>=0&&f0&&f0.p===art&&f0.r==='arthur';G.hunt.win=G.hunt.arthur||G.hunt.res.every(Boolean);return G.hunt.win;}
+function huntFire(){huntOk();log(`شکار: ${G.hunt.picks.map(x=>`${name(x.p)} = ${ROLES[x.r].n}`).join('، ')}`);G.phase='huntRes';ui.hrT=null;}
+function huntEnd(){if(G.phase!=='huntRes')return;endGame(G.hunt.win?'e':'g',G.hunt.arthur?'شکارچی نابینا آرتور را در اولین حدس شناخت.':G.hunt.win?'شکارچی نابینا هر دو هدف را درست شناخت.':'شکارچی نابینا اشتباه کرد.');}
 function startLC(){G.phase='lc';G.lc={picks:{},drop:null,sw:null};}
-function lcAllIn(){
-  log('دست سپاهیان شر پایین آمد.');
-  lcChain();
-}
+
 function lcChain(after){const seq=[['lcApp','apprentice'],['lcDuke','duke'],['lcArch','archduke']];let k=after?seq.findIndex(x=>x[0]===after)+1:0;
   for(;k<seq.length;k++)if(has(seq[k][1])>=0){G.phase=seq[k][0];return;}lcResolve();}
 function lcResolve(){
@@ -1105,8 +1202,9 @@ function botAct(i){
   if(ph==='amuSee'){G.checks.push({by:G.amuHolder,t:G.amuTarget,c:G.amuCard,at:Date.now()-(G.t0||0)});G.phase='newRound';return;}
   if(ph==='newRound'){toTeam();return;}
   if(ph==='discuss'){afterDiscuss();return;}
-  if(ph==='huntDecide'){startLC();log('شکاری انجام نشد.');return;}
-  if(ph==='lc'){const others=shuffle(G.players.map(p=>p.id).filter(j=>j!==i&&!(G.revealed&&P(j).role==='revealer')));G.lc.picks[i]=others.slice(0,P(i).role==='apprentice'?1:2);if(!pending().length)lcAllIn();return;}
+  if(ph==='huntDecide'){G.hd.tap[i]=1;if(P(i).role==='hunter')G.hd.hunt=Math.random()<.5;return;}
+  if(ph==='hunt'){const c=G.players.map(p=>p.id).filter(j=>j!==i);const gr=G.players.filter(p=>ROLES[p.role].s==='g');const pk=shuffle(c).slice(0,2);G.hunt.picks=pk.map(j=>({p:j,r:ROLES[P(j).role].s==='g'&&Math.random()<.5?P(j).role:(gr[0]?gr[0].role:'servant')}));if(has('cleric')>=0&&!G.hunt.picks.some(x=>x.r==='cleric'))G.hunt.picks[0].r='cleric';huntFire();return;}
+  if(ph==='lc'){G.lc.picks[i]=shuffle(lcList(i)).slice(0,lcNeed(i));if(!pending().length)lcAllIn();return;}
   if(ph==='lcApp'){const others=shuffle(G.players.map(p=>p.id).filter(j=>j!==i&&!(G.lc.picks[i]||[]).includes(j)&&!(G.revealed&&P(j).role==='revealer')));if(others.length)G.lc.picks[i]=[...(G.lc.picks[i]||[]),others[0]];lcChain('lcApp');return;}
   if(ph==='lcDuke'){lcChain('lcDuke');return;}
   if(ph==='lcArch'){lcResolve();return;}
@@ -1187,6 +1285,7 @@ function screen(){
   if(ph==='lobby')return lobbyTable();
   if(ph==='lvote'||ph==='crown'||ph==='nightPan')return tableFlow();
   if(ph==='reveal')return nightScreen();
+  if(ph==='end')return endScreen();
   if(isQB(ph))return qbScreen();
   if(ph==='lobbyOld'){
     if(v!==0)return `<p class="ttl">اتاق ۷۲۴۱</p>${waitBox('منتظر شروع بازی توسط میزبان')}<div class="card"><b>نقش‌های این بازی</b>${roleSummary()}</div><div class="card"><b>زمان‌بندی</b><div class="muted big">${timerTxt()}</div></div><div class="card"><b>بازیکنان حاضر (${fa(G.n)})</b><div class="muted">${G.lobby.join('، ')}</div></div>`;
@@ -1271,7 +1370,7 @@ function screen(){
     const hp=has('hunter');
     if(v!==hp)return top+`<p class="ttl">شکار!</p><p class="sub">${esc(name(hp))} شکارچی نابیناست و دو بازیکن خیر را نام می‌برد.</p>`+waitBox('در حال هدف‌گیری…');
     const picks=G.hunt.picks;const good=[...new Set(G.players.filter(p=>ROLES[p.role].s==='g').map(p=>p.role))];
-    const allRoles=[...new Set(Object.keys(ROLES).filter(r=>ROLES[r].s==='g'&&roleList().includes(r)))];
+    const allRoles=[...new Set(Object.keys(ROLES).filter(r=>ROLES[r].s==='g'&&(roleList().includes(r)||(r==='servant'&&roleList().some(x=>['duke','archduke','apprentice'].includes(x))))))];
     let h=top+`<p class="ttl">دو هدف انتخاب کن</p><p class="sub">برای هر نفر نقش دقیقش را حدس بزن.${has('cleric')>=0?' یکی از حدس‌ها باید کشیش باشد.':''}</p>`+picker(ids(),picks.map(x=>x.p),i=>i===v?'خودت':'','huntPick');
     picks.forEach((x,k)=>{h+=`<div class="card row" style="justify-content:space-between"><b>${esc(name(x.p))}</b><select data-act="huntRole" data-k="${k}" id="hr${k}" style="background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px">${allRoles.map(r=>`<option value="${r}" ${x.r===r?'selected':''}>${ROLES[r].n}</option>`).join('')}</select></div>`});
     const okCleric=has('cleric')<0||picks.some(x=>x.r==='cleric');
@@ -1318,6 +1417,7 @@ function ctrl(){
   ${G.phase==='lobby'||G.phase==='home'?`<div><h3>ورود و خروج بازیکنان (شبیه‌سازی)</h3><div class="row"><button class="btn" data-act="join" ${G.n>=10?'disabled':''}>یک نفر وارد شود</button><button class="btn" data-act="leave" ${G.n<=1?'disabled':''}>آخرین نفر خارج شود</button></div></div>`:''}
   <label class="toggle"><input type="checkbox" id="follow" ${V.follow?'checked':''} data-act="follow"> رفتن خودکار به گوشی کسی که نوبتش است</label>
   <div class="row"><button class="btn" data-act="auto">بقیه خودکار بازی کنند</button><button class="btn" data-act="restart">از اول</button><button class="btn" data-act="replayIntro">پخش دوباره‌ی اینترو</button></div>
+  <label class="toggle"><input type="checkbox" ${V.sfx!==false?'checked':''} data-act="sfx"> جلوه‌های صوتی بازی</label>
   <label class="toggle"><input type="checkbox" ${V.sound?'checked':''} data-act="sound"> صدای تیک‌تاک وقتی زمان کسی تمام می‌شود</label>
   <label class="toggle"><input type="checkbox" id="peek" ${V.peek?'checked':''} data-act="peek"> نمایش نقش‌ها (فقط برای طراحی)</label>
   <div><h3>گزینه‌های طراحی</h3>
@@ -1371,13 +1471,13 @@ let _pre=null,_preArt=null;function preQB(){if(!G.players.length||_preArt===G.ar
   const go=k=>{if(k>=L.length)return;const im=new Image();im.src=L[k];_pre.push(im);(im.decode?im.decode():Promise.resolve()).catch(()=>{}).finally(()=>go(k+1));};go(0);}
 function render(){
   const sc=document.getElementById('scr');const html=screen();
-  if(html!==sc._h){const wasIntro=!!sc.querySelector('.i2');if(wasIntro||G.phase==='home'||!sc._h||skey()!==lastKey){sc.innerHTML=html;}else{const t=document.createElement('div');t.innerHTML=html;morphKids(sc,t);}sc._h=html;if(G.phase==='home'&&!wasIntro){speedIntro();playIntro();}}
+  if(html!==sc._h){const wasIntro=!!sc.querySelector('.i2');if(wasIntro||G.phase==='home'||!sc._h||skey()!==lastKey){const old=(G.phase==='end'&&String(lastKey).startsWith('qb|'))?sc.querySelector('.qbLob'):null;if(old)old.remove();sc.innerHTML=html;if(old){const pl=sc.querySelector('.ePull');if(pl){pl.appendChild(old);setTimeout(()=>old.remove(),2500);}}}else{const t=document.createElement('div');t.innerHTML=html;morphKids(sc,t);}sc._h=html;if(G.phase==='home'&&!wasIntro){speedIntro();playIntro();}}
   const key=skey();if(key!==lastKey){sc.scrollTop=0;lastKey=key;}
   const setH=(id,h)=>{const el=document.getElementById(id);if(el._h!==h){el.innerHTML=h;el._h=h;}};
   setH('ctrl',ctrl());setH('notes',notes());
   const v=G.view,p=G.players[v];
   document.getElementById('viewing').innerHTML=`در حال دیدن گوشیِ <b>${esc(p?p.name:(G.lobby[v]||''))}</b>${pending().includes(v)?' · نوبت اوست':''}`;
-  bindHold();bindLobby();hgState();crownFx();preQB();bindOrb();bindCrown();bindNight();bindQB();
+  bindHold();bindLobby();hgState();crownFx();preQB();bindOrb();bindCrown();bindNight();bindQB();sfxDir();
 }
 function skey(){return (isQB(G.phase)?'qb':G.phase)+'|'+G.view;}
 function bindOrb(){const o=document.querySelector('.orb.mv:not(.qbmv)');if(!o||o._b)return;o._b=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.orbDone=G.phase;o.classList.remove('mv');o.querySelectorAll('.pg.old').forEach(x=>x.remove());const sc=document.getElementById('scr');sc._h=screen();});}
@@ -1512,7 +1612,8 @@ function closeSheet(){const wg=document.querySelector('.wGuess');if(wg)wg.classL
   setTimeout(()=>sm.classList.add('closing'),280);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},1160);}
 
 /* ---------- quest board (main game screen) ---------- */
-const QB_PH=['talk','team','magic','quest','result','transition','amuPick','amuCard','amuSee','newRound'];
+const QB_PH=['talk','team','magic','quest','result','transition','amuPick','amuCard','amuSee','newRound','discuss','huntDecide','huntShow','hunt','huntRes','lc','lcShow','revShow'];
+const HD_SEC=15;
 const isQB=ph=>QB_PH.includes(ph);
 const QPOS={5:[[23.5,33],[37,67.5],[50.5,31],[63.5,70],[77,36]],4:[[28,34],[42.5,68],[57,32],[71.5,66]]};const QAR=800/1100;
 function qbSeed(k){const x=Math.sin(k*91.37+G.n*7.1)*43758.5;return x-Math.floor(x);}
@@ -1562,7 +1663,7 @@ function qbRing(sel){const n=G.n,ph=G.phase;const scr=document.querySelector('.s
 /* ===== stage: everything that happens under the map outside the talk round ===== */
 const joinN=a=>a.map(i=>`<b class="qbN sm">${esc(name(i))}</b>`).join(' و ');
 function qbNames(ids,act,badge){return `<div class="qtList">${ids.map(i=>{const b=badge(i);return `<button class="qtn ${b?'on':''}" data-act="${act}" data-i="${i}">${b}<span>${esc(name(i))}</span></button>`;}).join('')}</div>`;}
-const TKI={shield:'tok-shield',magic:'tok-magic',lead:'tok-lead',amu:'tok-amulet',chk:'tok-amuchk'};
+const TKI={shield:'tok-shield',magic:'tok-magic',lead:'tok-lead',amu:'tok-amulet',chk:'tok-amuchk',evilp:'emb-e'};
 const qtTok=k=>`<img class="qtS ${k}" src="img/${TKI[k]}.webp" alt="">`;
 function qbPile(n,res,t0){/* face-down tokens lying irregularly where the table was; not tied to any player */
   let h='';for(let k=0;k<n;k++){const x=50+(qbSeed(k*3+1)-.5)*62,y=50+(qbSeed(k*7+2)-.5)*46,r=(qbSeed(k*5+3)-.5)*70;
@@ -1593,6 +1694,9 @@ function qbStage(){const ph=G.phase,v=G.view,L=G.leader,need=sizes()[G.qi];const
   if(ph==='amuCard'||ph==='amuSee'){const H=G.amuHolder,T=G.amuTarget;
     if(ph==='amuCard'&&v!==T)return{h:big(`<b class="qbN">${esc(name(H))}،</b> <b class="qbN">${esc(name(T))}</b> را برای استعلام انتخاب کرد`)};
     if(ph==='amuSee'&&v!==H)return{h:big(`<b class="qbN">${esc(name(H))}</b> در حال دیدن نتیجه‌ی استعلام است`)};return{h:''};}
+  if(ph==='discuss'){const tm=qbTime(G.discussEnd-Date.now());
+    return{h:`<div class="qsGrp">${big('نبرد نهایی')}<div class="stdNote qbNote">سپاهیان شر سه مأموریت را شکست دادند. پنج دقیقه برای گفتگو دارید: شرها می‌توانند گیج کنند یا پنهان شوند.</div></div>`+tm+(v===L?`<button class="rOk qbOk" data-act="discussOk"><span>پایان گفتگو</span></button>`:msg(`${qbName(L)} می‌تواند گفتگو را زودتر تمام کند`))};}
+  if(['huntDecide','huntShow','hunt','huntRes','lc','lcShow','revShow'].includes(ph))return{h:''};
   return{h:''};}
 /* full-screen choice overlays: quest token, loyalty side, inquiry result */
 function qbOverlay(){const ph=G.phase,v=G.view;
@@ -1604,7 +1708,136 @@ function qbOverlay(){const ph=G.phase,v=G.view;
     return `<div class="qOv"><div class="qsMsg big qoHead"><b class="qbN">${esc(name(G.amuHolder))}</b> از تو استعلام می‌گیرد</div><div class="qoBox">${tk}</div><div class="qoLow">${pick?`<button class="rOk qbOk" data-act="qbLoyOk"><span>تأیید</span></button>`:''}</div></div>`;}
   if(ph==='amuSee'&&v===G.amuHolder){const c=G.amuCard;
     return `<div class="qOv"><div class="qoBox one"><div class="qoL on show"><img src="img/emb-${c}.webp" alt=""></div></div><div class="qoLow"><div class="qsMsg big"><b class="qbN">${esc(name(G.amuTarget))}</b> از ${c==='g'?'سپاهیان خیر':'سپاهیان شر'} است</div><button class="rOk qbOk" data-act="seeOk"><span>تأیید</span></button></div></div>`;}
+  {const ov=qbFinalOv();if(ov)return ov;}
   return '';}
+/* ---------- final battle: hunt + Good's Last Chance (QB style) ---------- */
+function huntRoles(){const rl=roleList(),sp=['duke','archduke','apprentice'];
+  return [...new Set(Object.keys(ROLES).filter(r=>ROLES[r].s==='g'&&!sp.includes(r)&&(rl.includes(r)||(r==='servant'&&rl.some(x=>sp.includes(x))))))];}
+function huntNotes(){const rl=roleList(),n=[];
+  if(rl.includes('cleric'))n.push('یکی از دو حدس باید <b>کشیش</b> باشد.');
+  if(rl.some(x=>['duke','archduke','apprentice'].includes(x)))n.push(`${['duke','archduke','apprentice'].filter(x=>rl.includes(x)).map(x=>ROLES[x].n).join('، ')} را می‌توانی <b>یار وفادار آرتور</b> اعلام کنی.`);
+  if(rl.includes('arthur'))n.push('اگر <b>آرتور</b> را در حدس اول درست بشناسی، سپاهیان شر پیروزند و حدس دوم لازم نیست درست باشد.');
+  n.push('اگر هر دو حدس درست باشد سپاهیان شر پیروز می‌شوند؛ با یک اشتباه، جبهه‌ی خیر پیروز است.');
+  n.push('در زمان شکار فقط تو حق صحبت داری.');return n;}
+function lcList(i){const me=P(i),mates=ROLES[me.role].s==='e'?nightInfo(i).mates:[];
+  return G.players.map(p=>p.id).filter(j=>j!==i&&!(G.revealed&&P(j).role==='revealer')&&!mates.includes(name(j)));}
+const lcNeed=i=>P(i).role==='apprentice'?1:2;
+function lcPlan(){const E=G.players.filter(p=>ROLES[p.role].s==='e'&&p.role!=='revealer').map(p=>p.id),isE=i=>E.includes(i);
+  const mu=has('mutineer');const muGood=mu>=0&&(G.lc.picks[mu]||[]).length===2&&G.lc.picks[mu].every(t=>!isEvil(t));
+  const H0=[];G.players.forEach(p=>{if(ROLES[p.role].s==='e')return;(G.lc.picks[p.id]||[]).forEach((t,k)=>H0.push({from:p.id,k,t}));});
+  const steps=[];const snap=(hands,o)=>steps.push({hands:hands.map(h=>({...h})),...o});
+  const all0=[];G.players.forEach(p=>(G.lc.picks[p.id]||[]).forEach((t,k)=>all0.push({from:p.id,k,t})));
+  snap(all0,{red:false,gone:false,msg:'همه انتخاب کردند'});
+  snap(all0,{red:true,gone:false,msg:'سپاهیان شر، دست‌هایتان را پایین بیاورید'});
+  let H=H0.map(h=>({...h}));
+  snap(H,{red:true,gone:true,msg:muGood?`${qbName(mu)} یاغی بود و چون به دو بازیکن خیر اشاره کرده بود، به جبهه‌ی خیر پیوست`:'دست سپاهیان شر پایین آمد'});
+  const score=hs=>{const T=new Set(hs.map(h=>h.t));const cov=E.filter(e=>T.has(e)).length,wr=[...T].filter(t=>!isE(t)).length;return{win:cov===E.length&&wr===0,v:cov*10-wr*10};};
+  const actors=[];['apprentice','duke','archduke'].forEach(r=>G.players.forEach(p=>{if(p.role===r)actors.push(p.id);}));
+  const opts=(a,hs)=>{const r=P(a).role,o=[null];const targets=G.players.map(p=>p.id).filter(j=>j!==a&&!(G.revealed&&P(j).role==='revealer'));
+    if(r==='apprentice')targets.forEach(t=>o.push({type:'add',t}));
+    if(r==='duke')hs.forEach((h,k)=>o.push({type:'drop',k}));
+    if(r==='archduke')hs.forEach((h,k)=>targets.forEach(t=>{if(t!==h.t&&t!==h.from)o.push({type:'sw',k,t});}));return o;};
+  const apply=(a,hs,op)=>{if(!op)return hs;const n=hs.map(h=>({...h}));if(op.type==='add')n.push({from:a,k:1,t:op.t,nw:1});if(op.type==='drop')n[op.k].drop=1;if(op.type==='sw'){n[op.k].was=n[op.k].t;n[op.k].t=op.t;n[op.k].sw=1;}return n;};
+  const live=hs=>hs.filter(h=>!h.drop);
+  let best=null;const rec=(k,hs,ops)=>{if(k===actors.length){const s=score(live(hs));const c=ops.filter(Boolean).length;if(!best||s.v>best.s.v||(s.v===best.s.v&&c<best.c))best={s,ops:ops.slice(),c};return;}
+    for(const op of opts(actors[k],live(hs)))rec(k+1,apply(actors[k],live(hs),op),[...ops,op]);};
+  rec(0,H,[]);
+  let cur=H;(best?best.ops:[]).forEach((op,k)=>{const a=actors[k],r=P(a).role;const L=live(cur);const nx=apply(a,L,op);
+    let msg;if(!op)msg=r==='apprentice'?`${qbName(a)} کارآموز بود؛ به دست دومش نیازی نبود`:`${qbName(a)} ${ROLES[r].n} بود؛ اقدام او نتیجه را تغییر نمی‌داد`;
+    else if(op.type==='add')msg=`${qbName(a)} کارآموز بود و دست دومش را به سمت ${qbName(op.t)} بالا برد`;
+    else if(op.type==='drop')msg=`${qbName(a)} دوک بود و دست ${qbName(L[op.k].from)} را که به ${qbName(L[op.k].t)} اشاره می‌کرد پایین آورد`;
+    else msg=`${qbName(a)} دوک اعظم بود و دست ${qbName(L[op.k].from)} را از ${qbName(L[op.k].t)} به سمت ${qbName(op.t)} برد`;
+    snap(nx,{red:true,gone:true,msg,act:a});cur=live(nx).map(h=>{const c={...h};delete c.nw;delete c.sw;delete c.was;return c;});});
+  const fin=score(cur),leadersEvil=G.results.length&&G.results.every(r=>isEvil(r.leader));
+  const win=fin.win?'g':leadersEvil?'g':'e';
+  const why=fin.win?'خیرها همه‌ی سپاهیان شر را درست نشان دادند':leadersEvil?'فرمانده‌ی همه‌ی مأموریت‌ها از سپاهیان شر بود (استثنای کتاب قوانین)':(E.every(e=>new Set(cur.map(h=>h.t)).has(e))?'خیرها به یک بازیکن خیر هم اشاره کردند':'خیرها همه‌ی سپاهیان شر را پیدا نکردند');
+  snap(cur,{red:true,gone:true,msg:win==='g'?'جبهه‌ی خیر پیروز شد':'سپاهیان شر پیروز شدند',fin:win,why});
+  G.mutGood=muGood;G.lcs={steps,k:0,win,why};}
+function lcAllIn(){log('دست سپاهیان شر پایین آمد.');lcPlan();G.phase='lcShow';ui.lcT=null;}
+function lcEnd(){if(G.phase!=='lcShow')return;endGame(G.lcs.win,G.lcs.why+'.');}
+function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow')return revOv();
+  const card=(still)=>`<div class="hsCard"><div class="hsIn ${still?'still':''}"><img class="b" src="img/card-back.webp" alt=""><img class="f" src="img/c-hunter.jpg" alt=""></div></div>`;
+  if(ph==='huntDecide'){const isH=P(v).role==='hunter',done=G.hd.tap[v];
+    const btn=(t,val)=>`<button class="rOk qbOk xl" data-act="hdTap" data-v="${val}"><span>${t}</span></button>`;
+    const note=isH?'تو شکارچی نابینا هستی. اگر شکار کنی، هویتت برای همه آشکار می‌شود و باید دو بازیکن از سپاهیان خیر را با نقش دقیقشان نام ببری. اگر هر دو درست باشد سپاهیان شر پیروز می‌شوند و با یک اشتباه، جبهه‌ی خیر. اگر شکار نکنی، بازی به آخرین فرصت خیر می‌رود.'
+      :'اگر شکارچی نابینا شکار را آغاز کند، خودش را معرفی می‌کند و باید نقش دو بازیکن خیر را درست حدس بزند. اگر هر دو درست باشد سپاهیان شر پیروز می‌شوند، وگرنه جبهه‌ی خیر. اگر شکار نکند، آخرین فرصت خیر آغاز می‌شود.';
+    return `<div class="qOv hd"><div class="qoHead"><div class="qsMsg big">نبرد نهایی</div><div class="stdNote qbNote">${note}</div></div>
+      <div class="hdRing">${qbTime(G.hd.end-Date.now())}</div>
+      <div class="qoLow hdBtns">${done?`<div class="qsMsg">انتخابت ثبت شد<div class="stdNote">با تمام شدن زمان نتیجه برای همه اعلام می‌شود</div></div>`:isH?btn('شکار می‌کنم','y')+btn('شکار نمی‌کنم','n'):btn('برای نبرد نهایی آماده‌ام','r')}</div></div>`;}
+  if(ph==='huntShow'&&!G.hd.hunt)return `<div class="qOv hs"><div class="qoLow"><div class="qsMsg big">شکاری انجام نشد</div><div class="stdNote qbNote">آخرین فرصت خیر آغاز می‌شود</div></div></div>`;
+  if((ph==='huntShow'||ph==='hunt')&&v!==H)return `<div class="qOv hs red">${card(ph==='hunt')}<div class="qoLow hsTx"><div class="hsName">${esc(name(H))}</div><div class="qsMsg">در حال نشانه‌گیری است</div><div class="stdNote qbNote">شکار آغاز شد، منتظر بمانید تا نتیجه‌ی این نبرد را شکارچی نابینا تعیین کند.</div></div></div>`;
+  if(ph==='huntShow'&&v===H)return `<div class="qOv hs red">${card(false)}<div class="qoLow hsTx"><div class="hsName">${esc(name(H))}</div><div class="qsMsg">تو شکار را آغاز کردی</div></div></div>`;
+  if(ph==='hunt'&&v===H){const pk=G.hunt.picks,okC=!roleList().includes('cleric')||pk.some(x=>x.r==='cleric');
+    if(ui.hPick!=null){const roles=huntRoles().filter(r=>r==='servant'||!pk.some(x=>x.r===r));
+      return `<div class="qOv hp red"><div class="qsMsg big qoHead">نقش ${qbName(ui.hPick)} چیست؟</div><div class="hpRoles">${roles.map((r,k)=>`<button data-act="qbHuntRole" data-v="${r}" style="--k:${k}"><img src="img/r-${r}.webp" alt=""><span>${ROLES[r].n}</span></button>`).join('')}</div><div class="qoLow"><button class="rOk qbOk" data-act="qbHuntCancel"><span>انصراف</span></button></div></div>`;}
+    const top=pk.length<2?'':okC?`<button class="rOk qbOk xl" data-act="qbHuntFire"><span>شلیک</span></button>`:`<div class="qsMsg">یکی از دو حدس باید کشیش باشد. روی یک اسم بزن تا حذف شود</div>`;
+    return `<div class="qOv hh red"><div class="qoHead"><div class="qsMsg big">دو بازیکن از سپاهیان خیر را انتخاب کن و نقششان را بگو</div><ul class="hNotes">${huntNotes().map(x=>`<li>${x}</li>`).join('')}</ul></div>
+      ${qbNames(G.players.map(p=>p.id).filter(j=>j!==H),'qbHuntTap',i=>{const x=pk.find(y=>y.p===i);return x?`<img class="qtS hr" src="img/r-${x.r}.webp" alt="">`:'';})}<div class="qoLow">${top}</div></div>`;}
+  if(ph==='huntRes'){const pk=G.hunt.picks;
+    return `<div class="qOv hr red"><div class="qoHead"><div class="hsName sm">${esc(name(H))}</div><div class="qsMsg">شلیک کرد</div></div><div class="hrList">${pk.map((x,k)=>`<div class="hrRow" style="--k:${k}"><img src="img/r-${x.r}.webp" alt=""><div class="hrT"><div class="qsMsg"><b class="qbN">${esc(name(x.p))}</b> ${ROLES[x.r].n} است؟</div></div><b class="hrV ${G.hunt.res[k]?'ok':'no'}">${G.hunt.res[k]?'✓':'✗'}</b></div>`).join('')}</div>
+      <div class="qoLow"><div class="qsMsg big hrW ${G.hunt.win?'e':'g'}">${G.hunt.win?'سپاهیان شر پیروز شدند':'جبهه‌ی خیر پیروز شد'}</div></div></div>`;}
+  if(ph==='lc'){const done=G.lc.picks[v]!=null,nd=lcNeed(v),sel=ui.lcSelV===v?(ui.lcSel||[]):[];
+    if(done)return `<div class="qOv lc"><div class="qoLow"><div class="qsMsg big">انتخابت ثبت شد</div><div class="stdNote qbNote">منتظر بمان تا بقیه‌ی بازیکنان هم انتخاب کنند</div></div></div>`;
+    return `<div class="qOv lc"><div class="qoHead"><div class="qsMsg big">آخرین فرصت خیر</div><div class="stdNote qbNote">${nd===1?'تو کارآموزی: فعلاً فقط به یک نفر اشاره کن. دست دومت بعد از افشای سپاهیان شر بالا می‌رود.':'دو نفر را که فکر می‌کنی از سپاهیان شر هستند انتخاب کن. خیرها فقط وقتی پیروز می‌شوند که همه‌ی شرها و فقط شرها نشان داده شوند.'}</div></div>
+      ${qbNames(lcList(v),'lcPick',i=>sel.includes(i)?qtTok('evilp'):'')}<div class="qoLow">${sel.length===nd?`<button class="rOk qbOk xl" data-act="lcOk"><span>ثبت انتخاب</span></button>`:`<div class="qsMsg"><b class="qbN">${fa(nd-sel.length)}</b> نفر دیگر را انتخاب کن</div>`}</div></div>`;}
+  if(ph==='lcShow'){const S=G.lcs.steps,k=Math.min(G.lcs.k,S.length-1),st=S[k];const isE=i=>ROLES[P(i).role].s==='e'&&P(i).role!=='revealer';
+    const nm=(i,c)=>`<span class="lcN ${st.red&&isE(i)?'ev':''} ${c||''}">${esc(name(i))}</span>`;
+    const rows=G.players.filter(p=>!(G.revealed&&p.role==='revealer')).map(p=>{const i=p.id;const gone=st.gone&&ROLES[p.role].s==='e';
+      const hs=st.hands.filter(h=>h.from===i);return `<div class="lcR ${gone?'gone':''} ${st.act===i?'act':''}">${nm(i,'own')}<span class="lcAr">←</span><span class="lcP">${hs.map(h=>h.sw?`<span class="lcSw"><s>${esc(name(h.was))}</s>${nm(h.t,'swn')}</span>`:nm(h.t,(h.drop?'drop':'')+(h.nw?' nw':''))).join('')}</span></div>`;}).join('');
+    return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcMsg ${st.fin?'fin '+st.fin:''}" data-k="${k}">${st.msg}</div>${st.why?`<div class="stdNote qbNote">${st.why}</div>`:''}</div><div class="lcTab">${rows}</div><div class="qoLow"></div></div>`;}
+  return '';}
+/* ---------- sound effects (Magnific SFX, WebAudio) ---------- */
+const SFXN=['tok_drop','tok_flip','success','fail','win_good','win_evil','mist','horn','bow','stamp','reveal','swish','drums','tap','card','pull'];
+const SFXV={tap:.5,card:.8,tok_drop:.85,tok_flip:.7,mist:.75,swish:.8,stamp:.75,drums:.55,horn:.85};
+const SB={};let sfxLd=false;
+function sfxCtx(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx;}catch(e){return null;}}
+function sfxLoad(){if(sfxLd)return;const c=sfxCtx();if(!c)return;sfxLd=true;SFXN.forEach(n=>fetch('img/sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{SB[n]=buf;}).catch(()=>{}));}
+function sfx(n,delay,vol){if(V.sfx===false)return;const c=sfxCtx();if(!c||!SB[n]||c.state!=='running')return;try{const s=c.createBufferSource(),g=c.createGain();s.buffer=SB[n];g.gain.value=(vol==null?1:vol)*(SFXV[n]||1);s.connect(g).connect(c.destination);s.start(c.currentTime+(delay||0));}catch(e){}}
+let DRUM=null;function drums(on){const c=actx;if(on&&V.sfx!==false){if(DRUM)return;const cx=sfxCtx();if(!cx||!SB.drums||cx.state!=='running')return;try{const s=cx.createBufferSource(),g=cx.createGain();s.buffer=SB.drums;s.loop=true;g.gain.setValueAtTime(0.0001,cx.currentTime);g.gain.exponentialRampToValueAtTime(SFXV.drums,cx.currentTime+1.5);s.connect(g).connect(cx.destination);s.start();DRUM={s,g};}catch(e){}}
+  else if(DRUM){const {s,g}=DRUM;DRUM=null;try{const t=c.currentTime;g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(Math.max(g.gain.value,0.0002),t);g.gain.exponentialRampToValueAtTime(0.0001,t+.9);s.stop(t+.95);}catch(e){}}}
+const E_T0=3.9,E_DT=.45;
+const SP={ph:null,lk:-1};
+function sfxDir(){const ph=G.phase;if(ph!==SP.ph){const pr=SP.ph;SP.ph=ph;sfxEnter(ph,pr);}
+  if(ph==='lcShow'&&G.lcs){if(SP.lk!==G.lcs.k){const S=G.lcs.steps,k=G.lcs.k,st=S[k],pv=S[k-1];SP.lk=k;
+    if(pv){if(st.fin)sfx(st.fin==='g'?'success':'fail',.3);else if(st.act!=null)sfx('swish',.3);else if(st.gone&&!pv.gone)sfx('swish',.2);else if(st.red&&!pv.red)sfx('reveal',.05);}}}else SP.lk=-1;
+  drums(['huntDecide','hunt','lc'].includes(ph));}
+function sfxEnter(ph,pr){
+  if(ph==='result'){const r=G.results.at(-1);if(!r)return;r.cards.forEach((c,k)=>sfx('tok_flip',.5+k*.6+.12));sfx(r.ok?'success':'fail',.5+r.cards.length*.6+.4);}
+  if(ph==='huntShow'){if(G.hd&&G.hd.hunt){sfx('horn',0);sfx('card',.75);}else sfx('mist',0);}
+  if(ph==='huntRes'){sfx('bow',.1);[0,1].forEach(k=>sfx('stamp',2+k*2.4));sfx(G.hunt&&G.hunt.win?'fail':'success',5.6);}
+  if(ph==='lc')sfx('mist',0);
+  if(ph==='revShow'){sfx('card',1.3);sfx('reveal',1.3);}
+  if(ph==='end'){sfx('pull',0);sfx(G.winner==='g'?'win_good':'win_evil',2.2);G.players.forEach((p,k)=>sfx('card',E_T0+k*E_DT+.08,.6));}
+}
+const SFX_ACT={qbTeamTap:'tap',lcPick:'tap',qbHuntTap:'tap',qbHuntRole:'tap',qbGRole:'tap',qbTransTap:'tap',qbChkTap:'tap',appPick:'tap',swTo:'tap',ready:'tap',qbGSide:'tok_flip',pickCard:'tok_flip',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'tok_drop',hdTap:'stamp',lvote:'stamp',qbSend:'stamp',lcOk:'stamp',qbGSave:'stamp',discussOk:'stamp',qbCheckOk:'stamp',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'swish',qbNewRound:'tap',transOk:'stamp'};
+document.addEventListener('pointerdown',()=>{sfxCtx();sfxLoad();},{passive:true,capture:true});
+setTimeout(sfxLoad,600);
+
+/* ---------- revealer reveal (after 3rd fail) ---------- */
+function revDone(){if(G.phase!=='revShow')return;if(BV&&BV.parentNode&&BV.parentNode.closest&&BV.parentNode.closest('.qRev')){BV._live=0;BV.pause();BV.remove();}G.phase='discuss';G.discussEnd=Date.now()+5*60*1000;log('مأموریت نهایی شروع شد.');}
+function revOv(){const i=has('revealer');if(i<0)return'';const p=P(i);
+  return `<div class="qRev night isOpen"><div class="nDark"></div><div class="nBurst"></div><img class="nMist m1" src="img/night-mist.webp" alt=""><img class="nMist m2" src="img/night-mist.webp" alt="">
+  <div class="nFlip"><div class="nIn open rvIn"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard e"><img class="bcImg" src="img/c-revealer.jpg" alt="افشاگر"><i class="bcShade"></i><img class="bcEmb e" src="img/emb-e.webp" alt=""><div class="bcTxt"><b>${ROLES.revealer.n}</b></div></div></div></div>
+  <div class="nSide e rvSide">سپاهیان شر</div><div class="nLow rvLow"><div class="nNames rvName">${esc(p.name)}</div><div class="nDesc rvT">${ROLES.revealer.n} است</div><div class="stdNote rvN">سومین مأموریت شکست خورد و ${ROLES.revealer.n} هویتش را آشکار کرد. از این لحظه همه می‌دانند او از سپاهیان شر است و در نبرد نهایی نمی‌شود به او اشاره کرد.</div></div></div>`;}
+
+/* ---------- end screen: pull away from the table into the mist ---------- */
+const eSide=p=>(p.role==='mutineer'&&G.mutGood)?'g':ROLES[p.role].s;
+function endScreen(){const w=G.winner,v=G.view,me=P(v),won=me?eSide(me)===w:false,n=G.players.length,cols=n<=5?n:Math.ceil(n/2),tC=E_T0+n*E_DT+.6;
+  const cards=G.players.map((p,k)=>{const s=ROLES[p.role].s;return `<div class="eC ${eSide(p)===w?'win':'lose'}" style="--k:${k}"><div class="eCf"><div class="eCi"><img class="b" src="img/card-back.webp" alt=""><div class="f ${s}"><img src="img/c-${p.role}.jpg" alt="${ROLES[p.role].n}"></div></div></div><b class="eN">${esc(p.name)}</b><span class="eR ${s}">${ROLES[p.role].n}</span></div>`;}).join('');
+  const rank=qbScores().map((x,k)=>`<div class="eRow ${x.v===v?'me':''} ${k===0?'top':''}" style="--k:${k}"><span class="eK">${k===0?'<img src="img/ic-trophy.webp" alt="">':fa(k+1)}</span><span class="eRn">${esc(name(x.v))}</span><b class="eRs">${fa(x.sc)}</b></div>`).join('');
+  return `<div class="lob tf endS ${w}" style="--c:${cols};--tc:${tC}s;--t0:${E_T0}s;--dt:${E_DT}s"><img class="eMist" src="img/end-mist.webp" alt=""><img class="eFog f1" src="img/night-mist.webp" alt=""><img class="eFog f2" src="img/night-mist.webp" alt=""><div class="ePull"></div>
+  <div class="eIn"><div class="eHead"><img class="eEmb" src="img/emb-${w}.webp" alt=""><div class="eTtl">${w==='g'?'جبهه‌ی خیر پیروز شد':'سپاهیان شر پیروز شدند'}</div><div class="eWhy">${esc(G.why)}</div><div class="eMe ${won?'w':'l'}">${won?'تو در تیم برنده بودی':'تو در تیم بازنده بودی'}</div></div>
+  <div class="eCards">${cards}</div>${G.setAside?`<div class="stdNote eAside">نقش کنار گذاشته‌شده: ${ROLES[G.setAside].n}</div>`:''}
+  <div class="eRank"><div class="eRh">جدول مسابقه‌ی حدس</div>${rank}</div>
+  <div class="eBtns"><button class="rOk" data-act="endRev">${RBTN}<span>مرور بازی</span></button><button class="rOk" data-act="again">${RBTN}<span>بازی دوباره</span></button></div></div>${endSheet()}</div>`;}
+function endSheet(){const s=ui.sheet;if(!s||s.k!=='rev')return'';const st=sheetSt();
+  const tk=(f,t)=>`<div class="w2r"><img class="w2t" src="img/${f}.webp" alt=""><div class="w2n">${t}</div></div>`;
+  const qs=G.results.map((r,k)=>`<div class="eQ"><div class="eQh"><span class="w2qt">مأموریت ${fa(k+1)}</span><span class="eQr ${r.ok?'ok':'f'}">${r.ok?'موفق':'شکست'}</span></div>${tk('tok-lead',esc(name(r.leader)))}${tk('tok-shield',r.team.map(i=>esc(name(i))).join('، '))}${r.magic!=null?tk('tok-magic',esc(name(r.magic))):''}<div class="w2res">${r.cards.map((c,j)=>`<img style="--k:${j}" src="img/tok-${c==='f'?'evil':'good'}.webp" alt="">`).join('')}</div></div>`).join('<div class="w2hr"></div>');
+  const ch=(G.checks||[]).map(c=>tk('tok-amulet',`<b>${esc(name(c.by))}</b> از <b>${esc(name(c.t))}</b> استعلام گرفت`)).join('');
+  let fin='';if(G.hunt&&G.hunt.picks&&G.hunt.picks.length&&G.hunt.res)fin=tk('r-hunter',`شکار: ${G.hunt.picks.map((x,k)=>`<b>${esc(name(x.p))}</b> = ${ROLES[x.r].n} ${G.hunt.res[k]?'✓':'✗'}`).join('، ')}`);
+  const body=`<div class="wName">مرور بازی</div>${qs}${ch?'<div class="w2hr"></div>'+ch:''}<div class="w2hr"></div><div class="eFin">${fin}<div class="w2n">${esc(G.why)}</div></div>`;
+  return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal qbW${st} dark"><div class="tmIn">${body}</div></div>`;}
+
 function qbPickable(){const ph=G.phase,v=G.view;
   if(ph==='team'&&v===G.leader){const sel=ui.sel||[],need=sizes()[G.qi];return{act:'pickTeam',ok:i=>sel.includes(i)||sel.length<need,on:i=>sel.includes(i)};}
   if(ph==='magic'&&v===G.leader)return{act:'pickMagic',ok:i=>G.team.includes(i),on:i=>ui.mag===i};
@@ -1713,12 +1946,16 @@ function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
     ['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>{clearTimeout(t);c.classList.remove('press');}));c.oncontextmenu=e=>e.preventDefault();}
   if(G.phase==='result'&&ui.resT!==G.qi){ui.resT=G.qi;const q=G.qi,n=G.results.at(-1).cards.length;setTimeout(()=>{if(G.phase==='result'&&G.qi===q){afterResult();follow();render();}},(1.4+n*.6+2.2)*1000);}
   if(G.phase!=='result')ui.resSeen=G.results.length;
+  if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
+  if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;hsNext();follow();render();},G.hd.hunt?4200:3200);}
+  if(G.phase==='huntRes'&&!ui.hrT){ui.hrT=setTimeout(()=>{ui.hrT=null;huntEnd();render();},9500);}
+  if(G.phase==='lcShow'&&!ui.lcT){const last=G.lcs.k>=G.lcs.steps.length-1;ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow')return;if(last)lcEnd();else G.lcs.k++;render();},G.lcs.k===0?2200:last?5000:3200);}
   /* my turn to talk: chime + vibration once */
   if(G.phase==='talk'&&speaker()===G.view){const k=G.qi+'-'+G.talk.k+'-'+G.view;if(ui.cue!==k){ui.cue=k;chime();try{navigator.vibrate&&navigator.vibrate([90,60,140])}catch(e){}}}}
 function chime(){if(!V.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;
   [[659,0],[988,.12]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.18,t+d+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.6);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+0.65);});}catch(e){}}
 function qbTick(){const el=document.querySelector('.qbTime');if(!el)return;let ms=null;
-  if(G.phase==='talk'&&G.talk)ms=G.talk.end-Date.now();else if(G.phase==='team'&&G.leadEnd)ms=G.leadEnd-Date.now();if(ms==null)return;
+  if(G.phase==='talk'&&G.talk)ms=G.talk.end-Date.now();else if(G.phase==='team'&&G.leadEnd)ms=G.leadEnd-Date.now();else if(G.phase==='discuss')ms=G.discussEnd-Date.now();else if(G.phase==='huntDecide'){ms=G.hd.end-Date.now();if(ms<=0){hdResolve();follow();render();return;}}if(ms==null)return;
   const s=clockStr(ms);if(el.textContent!==s)el.textContent=s;el.classList.toggle('over',ms<0);}
 
 /* ---------- table lobby ---------- */
@@ -1776,7 +2013,7 @@ function bindLobby(){const pan=document.getElementById('pan');if(!pan)return;pre
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,i=+b.dataset.i,v=b.dataset.v;
-  const ph=G.phase;
+  const ph=G.phase;if(SFX_ACT[a])sfx(SFX_ACT[a]);
   switch(a){
    case 'create':G.view=0;leaveIntro('host');return;
    case 'vkey':vkey(v);return;
@@ -1851,11 +2088,16 @@ document.addEventListener('click',e=>{
    case 'loyal':G.amuCard=v;P(G.amuTarget).checked=true;G.phase='amuSee';break;
    case 'seeOk':G.checks.push({by:G.amuHolder,t:G.amuTarget,c:G.amuCard,at:Date.now()-(G.t0||0)});G.phase='newRound';break;
    case 'discussOk':afterDiscuss();break;
+   case 'hdTap':G.hd.tap[G.view]=1;if(P(G.view).role==='hunter')G.hd.hunt=v==='y';break;
+   case 'qbHuntTap':{const pk=G.hunt.picks,ex=pk.findIndex(x=>x.p===i);if(ex>=0){pk.splice(ex,1);ui.hPick=null;}else if(pk.length<2)ui.hPick=i;break;}
+   case 'qbHuntRole':{const i2=ui.hPick;if(i2!=null&&G.hunt.picks.length<2)G.hunt.picks.push({p:i2,r:v});ui.hPick=null;break;}
+   case 'qbHuntCancel':ui.hPick=null;break;
+   case 'qbHuntFire':huntFire();break;
    case 'huntNo':log('شکاری انجام نشد.');startLC();break;
    case 'huntYes':G.phase='hunt';log(`${name(has('hunter'))} خودش را شکارچی نابینا معرفی کرد.`);break;
    case 'huntPick':{const pk=G.hunt.picks;const ex=pk.findIndex(x=>x.p===i);if(ex>=0)pk.splice(ex,1);else if(pk.length<2)pk.push({p:i,r:has('cleric')>=0&&!pk.some(x=>x.r==='cleric')?'cleric':'servant'});break;}
-   case 'huntOk':{const art=has('arthur'),f0=G.hunt.picks[0];if(art>=0&&f0&&f0.p===art&&f0.r==='arthur'){log(`شکار: ${name(art)} = آرتور`);endGame('e','شکارچی نابینا آرتور را در اولین حدس شناخت.');break;}const ok=G.hunt.picks.every(x=>P(x.p).role===x.r);log(`شکار: ${G.hunt.picks.map(x=>`${name(x.p)} = ${ROLES[x.r].n}`).join('، ')}`);endGame(ok?'e':'g',ok?'شکارچی نابینا هر دو هدف را درست شناخت.':'شکارچی نابینا اشتباه کرد.');break;}
-   case 'lcPick':{const s=ui.lcSel||[],nd=P(G.view).role==='apprentice'?1:2;ui.lcSel=s.includes(i)?s.filter(x=>x!==i):(s.length<nd?[...s,i]:(nd===1?[i]:s));break;}
+   case 'huntOk':{const art=has('arthur'),f0=G.hunt.picks[0];if(art>=0&&f0&&f0.p===art&&f0.r==='arthur'){log(`شکار: ${name(art)} = آرتور`);endGame('e','شکارچی نابینا آرتور را در اولین حدس شناخت.');break;}const ok=G.hunt.picks.every(x=>P(x.p).role===x.r||(x.r==='servant'&&['duke','archduke','apprentice'].includes(P(x.p).role)));/* rulebook p.8: Duke/Archduke/Apprentice may be identified as Loyal Servants */log(`شکار: ${G.hunt.picks.map(x=>`${name(x.p)} = ${ROLES[x.r].n}`).join('، ')}`);endGame(ok?'e':'g',ok?'شکارچی نابینا هر دو هدف را درست شناخت.':'شکارچی نابینا اشتباه کرد.');break;}
+   case 'lcPick':{if(ui.lcSelV!==G.view){ui.lcSel=[];ui.lcSelV=G.view;}const s=ui.lcSel||[],nd=lcNeed(G.view);ui.lcSel=s.includes(i)?s.filter(x=>x!==i):(s.length<nd?[...s,i]:(nd===1?[i]:s));break;}
    case 'appPick':ui.appTo=ui.appTo===i?null:i;break;
    case 'appOk':{const ap=has('apprentice');G.lc.picks[ap]=[...(G.lc.picks[ap]||[]),ui.appTo];ui.appTo=null;log('کارآموز دست دومش را بالا آورد.');lcChain('lcApp');break;}
    case 'appSkip':ui.appTo=null;lcChain('lcApp');break;
@@ -1866,6 +2108,8 @@ document.addEventListener('click',e=>{
    case 'swTo':ui.swTo=i;break;
    case 'archOk':G.lc.sw={...ui.hand,to:ui.swTo};ui.hand=null;ui.swTo=null;log('دوک اعظم جهت یک دست را عوض کرد.');lcResolve();break;
    case 'archSkip':ui.hand=null;lcResolve();break;
+   case 'endRev':ui.sheet={k:'rev'};ui.mOpen=false;break;
+   case 'sfx':V.sfx=b.checked;if(!V.sfx)drums(false);break;
    case 'again':{fresh(keepSettings());G.phase='lobby';break;}
    case 'view':G.view=i;ui.open=null;ui.card=null;break;
    case 'follow':V.follow=b.checked;break;
@@ -1891,7 +2135,7 @@ setInterval(()=>{
   const al=overNow();document.querySelector('.screen').classList.toggle('alarm',al);
   if(al&&V.sound&&Date.now()-lastTick>=1000){lastTick=Date.now();tick();}
   const d=new Date();document.getElementById('clock').textContent=fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
-  if(isQB(G.phase))qbTick();else if(G.phase==='discuss'||(G.phase==='team'&&G.leadEnd)||(G.phase==='result'&&V.result==='stagger'&&Date.now()-ui.revealStart<700*(G.results.at(-1).cards.length+1))){{const sc=document.getElementById('scr');sc.innerHTML=sc._h=screen();}bindHold();}
+  sfxDir();if(isQB(G.phase))qbTick();else if((G.phase==='team'&&G.leadEnd)||(G.phase==='result'&&V.result==='stagger'&&Date.now()-ui.revealStart<700*(G.results.at(-1).cards.length+1))){{const sc=document.getElementById('scr');sc.innerHTML=sc._h=screen();}bindHold();}
 },350);
 render();vfxInit();
 </script>
