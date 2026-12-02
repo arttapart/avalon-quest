@@ -688,11 +688,11 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbOk{height:40px;font-size:15px;margin-top:4px}.qbOk.late{animation:fadeIn .4s var(--t) both}
 .qbLink{background:none;border:0;color:rgba(241,226,191,.7);font-family:var(--body);font-size:12px;text-decoration:underline;cursor:pointer;padding:2px}
 .qcbs{position:relative;height:46px;width:100%;display:flex;justify-content:center}
-.qcb{width:30px;height:43px;margin:0 -6px;border-radius:3px;transform:rotate(var(--r));opacity:0;box-shadow:0 2px 4px rgba(0,0,0,.6)}.qcb.in{animation:qCardIn .4s cubic-bezier(.2,.9,.3,1.2) both}
+.qcb{width:36px;height:36px;margin:0 -5px;border-radius:50%;transform:rotate(var(--r));opacity:0;box-shadow:0 2px 4px rgba(0,0,0,.6)}.qcb.in{animation:qCardIn .4s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes qCardIn{from{opacity:0;transform:translateY(30px) rotate(0)}to{opacity:1}}
 .qcfs{display:flex;justify-content:center;gap:5px;perspective:600px}
-.qcf{position:relative;width:32px;height:46px;transform-style:preserve-3d;animation:qFlip .5s calc(.6s + var(--k)*.55s) cubic-bezier(.3,.7,.3,1) both}
-.qcf img{position:absolute;inset:0;width:100%;height:100%;border-radius:3px;backface-visibility:hidden;box-shadow:0 2px 4px rgba(0,0,0,.6)}.qcf .f{transform:rotateY(180deg)}
+.qcf{position:relative;width:38px;height:38px;transform-style:preserve-3d;animation:qFlip .5s calc(.6s + var(--k)*.55s) cubic-bezier(.3,.7,.3,1) both}
+.qcf img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;backface-visibility:hidden;box-shadow:0 2px 4px rgba(0,0,0,.6)}.qcf .f{transform:rotateY(180deg)}
 @keyframes qFlip{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
 .qbRes{font-family:var(--display);font-size:17px;color:#9fe3e6;text-shadow:0 2px 3px #000;animation:fadeIn .4s var(--t) both}.qbRes.f{color:#ff8f9e}
 .qlc{display:flex;gap:12px}.qlc img{width:44px;height:63px;border-radius:4px;cursor:pointer;box-shadow:0 3px 6px rgba(0,0,0,.6);transition:transform .2s}.qlc img.on{transform:translateY(-8px);box-shadow:0 0 0 2px #ffe3a0,0 6px 12px rgba(0,0,0,.6)}
@@ -706,7 +706,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes qRise{from{opacity:0;transform:translate(10%,60%) rotate(-16deg) scale(.6)}}
 .qPlay{position:absolute;inset:0;z-index:8;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:flex-start;gap:14px 22px;padding:0 8cqw;background:radial-gradient(closest-side,rgba(8,4,12,.72),rgba(8,4,12,.45));animation:fadeIn .3s both}
 .qpc{width:30cqw;max-width:130px;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s}
-.qpc img{width:100%;aspect-ratio:7/10;border-radius:6px;box-shadow:0 6px 12px rgba(0,0,0,.7)}.qpc.on{transform:translateY(-14px)}.qpc.on img{box-shadow:0 0 0 2px #ffe3a0,0 10px 18px rgba(0,0,0,.7)}
+.qpc img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 6px 12px rgba(0,0,0,.7)}.qpc.on{transform:translateY(-14px)}.qpc.on img{box-shadow:0 0 0 3px #ffe3a0,0 0 22px rgba(255,214,120,.6),0 10px 18px rgba(0,0,0,.7)}
 .qpc.dis img{filter:grayscale(.85) brightness(.55)}.qpc.dis{cursor:default}.qpc .stdNote{font-size:10.5px;line-height:1.5;width:100%;white-space:normal;text-align:center}
 .qPlay .qbOk{flex-basis:100%;max-width:max-content;margin:0 auto}
 /* windows */
@@ -720,7 +720,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .wTeam{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 10px;padding-top:4px}
 .qbW .wp{position:relative;font-family:var(--display);font-size:18px;color:#fff;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(227,181,88,.5)}
 .qbW .wpM{position:absolute;left:-10px;top:-12px;width:24px;height:24px}
-.qbW .wCards{display:flex;justify-content:center;gap:6px}.qbW .wc{width:38px;height:54px;border-radius:4px;box-shadow:0 3px 6px rgba(0,0,0,.6);animation:qPop .35s calc(.3s + var(--k)*.12s) both}
+.qbW .wCards{display:flex;justify-content:center;gap:6px}.qbW .wc{width:42px;height:42px;border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,.6);animation:qPop .35s calc(.3s + var(--k)*.12s) both}
 .qbW .wName{font-family:var(--display);font-size:9.5cqw;line-height:1.25;color:#fff;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8)}
 .qbW .wNow{display:flex;gap:6px;justify-content:center}
 .qbW .wTrack{display:flex;gap:7px;justify-content:center;padding-top:8px}
@@ -1477,10 +1477,10 @@ function qbMid(){const ph=G.phase,v=G.view,need=sizes()[G.qi];
     return `${qbName(G.leader)}<div class="stdNote">در حال انتخاب تیم مأموریت ${fa(G.qi+1)}</div>${lt}`;}
   if(ph==='magic'){if(v===G.leader)return `<div class="qbT">توکن جادو را به یکی از اعضای تیم بده</div>${ui.mag!=null?'<button class="rOk qbOk" data-act="magicOk"><span>شروع مأموریت</span></button>':''}<button class="qbLink" data-act="teamBack">تغییر تیم</button>`;
     return `${qbName(G.leader)}<div class="stdNote">در حال گذاشتن توکن جادو</div>`;}
-  if(ph==='quest'){const played=Object.keys(G.plays).length,backs=G.team.map((_,k)=>`<img class="qcb ${k<played?'in':''}" style="--k:${k};--r:${(qbSeed(k+3)*16-8).toFixed(0)}deg" src="img/qback.webp" alt="">`).join('');
+  if(ph==='quest'){const played=Object.keys(G.plays).length,backs=G.team.map((_,k)=>`<img class="qcb ${k<played?'in':''}" style="--k:${k};--r:${(qbSeed(k+3)*16-8).toFixed(0)}deg" src="img/tok-back.webp" alt="">`).join('');
     if(G.team.includes(v)&&G.plays[v]==null)return '';
-    return `<div class="qcbs">${backs}</div><div class="stdNote">${fa(played)} از ${fa(G.team.length)} کارت روی میز</div>`;}
-  if(ph==='result'){const r=G.results.at(-1);const cs=r.cards.map((c,k)=>`<div class="qcf" style="--k:${k}"><img class="b" src="img/qback.webp" alt=""><img class="f" src="img/q${c==='f'?'fail':'ok'}.webp" alt=""></div>`).join('');
+    return `<div class="qcbs">${backs}</div><div class="stdNote">${fa(played)} از ${fa(G.team.length)} توکن روی میز</div>`;}
+  if(ph==='result'){const r=G.results.at(-1);const cs=r.cards.map((c,k)=>`<div class="qcf" style="--k:${k}"><img class="b" src="img/tok-back.webp" alt=""><img class="f" src="img/tok-${c==='f'?'evil':'good'}.webp" alt=""></div>`).join('');
     const tm=.9+r.cards.length*.55;
     return `<div class="qcfs">${cs}</div><div class="qbRes ${r.ok?'ok':'f'}" style="--t:${tm}s">${r.ok?'مأموریت موفق شد':'مأموریت شکست خورد'}</div>${v===G.leader?`<button class="rOk qbOk late" style="--t:${tm+.5}s" data-act="resultOk"><span>ادامه</span></button>`:''}`;}
   if(ph==='transition'){if(v!==G.leader)return `${qbName(G.leader)}<div class="stdNote">در حال انتخاب فرمانده‌ی بعدی</div>`;
@@ -1510,7 +1510,7 @@ function qbCardUp(){const v=G.view,p=P(v),r=ROLES[p.role],s=r.s,inf=nightInfo(v)
 function qbSheet(){const s=ui.sheet;if(!s||!s.qb)return'';const st=ui.mOpen?' still':'';ui.mOpen=true;let body='';
   if(s.k==='q'){const r=G.results[s.i],nxt=G.results[s.i+1]?G.results[s.i+1].leader:(s.i===G.results.length-1&&G.leader!==r.leader?G.leader:null);
     const team=r.team.map(i=>`<span class="wp">${i===r.magic?'<img class="wpM" src="img/tok-magic.webp" alt="جادو">':''}${esc(name(i))}</span>`).join('');
-    const cards=r.cards.map((c,k)=>`<img class="wc" style="--k:${k}" src="img/q${c==='f'?'fail':'ok'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">`).join('');
+    const cards=r.cards.map((c,k)=>`<img class="wc" style="--k:${k}" src="img/tok-${c==='f'?'evil':'good'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">`).join('');
     body=`<div class="wH"><img class="wRes" src="img/tok-${r.ok?'good':'evil'}.webp" alt=""><div><div class="wT">مأموریت ${fa(s.i+1)}</div><div class="stdNote">${r.ok?'موفق':'شکست'} · ${fa(r.cards.length-r.fails)} موفقیت، ${fa(r.fails)} شکست</div></div></div>
     <div class="wSec"><img class="wTok" src="img/tok-lead.webp" alt="فرمانده"><b class="qbN">${esc(name(r.leader))}</b>${nxt!=null?`<span class="wTo"><i></i><img class="wTok s" src="img/tok-lead.webp" alt=""> ${esc(name(nxt))}</span>`:''}</div>
     <div class="wTeam">${team}</div><div class="wCards">${cards}</div>`;}
@@ -1547,7 +1547,7 @@ function qbScreen(){const inn=!!ui.qbIn;
   if(inn)pg(2,3,pageNew);else{pg(1,2,crownHTML(G.leader,0),'old');pg(2,3,pageNew,'new');}
   return `<div class="lob tf qbLob"><div class="orbBox"><div class="orb ${inn?'':'mv qbmv'}" style="--f:${inn?2:1};--t:2">${W.join('')+O.join('')}</div><img class="rim" src="img/rim.webp" alt=""></div><div class="qCard" id="qCard"><img src="img/card-back.webp" alt="کارت نقش"></div>${inn?'':'<div class="qbFade"></div>'}${ui.cardUp?qbCardUp():''}${qbSheet()}</div>`;}
 function qbPlay(){const o=cardOptions(G.view),pick=ui.card;
-  return `<div class="qPlay"><div class="qbT" style="flex-basis:100%;text-align:center">کارت مأموریتت را انتخاب کن${G.magic===G.view?'<div class="stdNote">توکن جادو جلوی توست</div>':''}</div>${['s','f'].map(c=>`<button class="qpc ${pick===c?'on':''} ${o[c]?'':'dis'}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><img src="img/q${c==='f'?'fail':'ok'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">${!o[c]&&o.why?`<span class="stdNote">${o.why}</span>`:''}</button>`).join('')}${pick?'<button class="rOk qbOk" data-act="playOk"><span>گذاشتن روی میز</span></button>':''}</div>`;}
+  return `<div class="qPlay"><div class="qbT" style="flex-basis:100%;text-align:center">توکن مأموریتت را انتخاب کن${G.magic===G.view?'<div class="stdNote">توکن جادو جلوی توست</div>':''}</div>${['s','f'].map(c=>`<button class="qpc ${pick===c?'on':''} ${o[c]?'':'dis'}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><img src="img/tok-${c==='f'?'evil':'good'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">${!o[c]&&o.why?`<span class="stdNote">${o.why}</span>`:''}</button>`).join('')}${pick?'<button class="rOk qbOk" data-act="playOk"><span>گذاشتن روی میز</span></button>':''}</div>`;}
 function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
   const o=q.querySelector('.orb.qbmv');if(o&&!o._q){o._q=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.qbIn=true;render();});}
   const c=document.getElementById('qCard');if(c&&!c._b){c._b=1;let t=null;c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}c.classList.add('press');t=setTimeout(()=>{ui.cardUp=true;render();},450);});
@@ -1562,7 +1562,7 @@ function qbTick(){const el=document.querySelector('.qbTime');if(!el)return;let m
   const s=clockStr(ms);if(el.textContent!==s)el.textContent=s;el.classList.toggle('over',ms<0);}
 
 /* ---------- table lobby ---------- */
-const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','card-back.webp','night-mist.webp','map'+G.n+'.webp','tok-lead.webp','tok-vet.webp','tok-magic.webp','ic-trophy.webp','tok-good.webp','tok-evil.webp','tok-amulet.webp','qback.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
+const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','card-back.webp','night-mist.webp','map'+G.n+'.webp','tok-lead.webp','tok-vet.webp','tok-magic.webp','ic-trophy.webp','tok-good.webp','tok-evil.webp','tok-amulet.webp','tok-back.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
 function paperHTML(host,live){return `<div class="paper"><div class="prow"><span class="ps">${host?'برای جابه‌جایی، اسم را بکش':'ترتیب نشستن دور میز'}</span>${host?`<button class="shufBtn" ${live?'data-act="shuffle"':''}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>چیدمان تصادفی</button>`:''}</div>
      <ol class="names ${live&&ui.shuf?'shuf':''}" ${live?'id="names"':''}>${G.lobby.map((nm,k)=>`<li data-i="${k}" style="--k:${k}"><i>${fa(k+1)}</i>${esc(nm)}${nm===NAMES[0]?'<em>میزبان</em>':''}</li>`).join('')}</ol>
      <div class="pn">${fa(G.n)} نفر حاضرند</div></div>`;}
