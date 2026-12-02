@@ -1107,13 +1107,14 @@ function tokStack(r,n,act,cls){const o=n>1?Math.min(7,24/(n-1)):0;return `<div c
 function rolesModal(host){
   const st=ui.mOpen?' still':'';ui.mOpen=true;const S=G.roleSel||[],cs=comps(),vi=Math.min(G.vi||0,cs.length-1),cc=cs[vi]||{l:[]},c=cc.l,cnt=countsOf(c);
   const ev=c.filter(r=>ROLES[r].s==='e').length;
+  const same=cs.filter(x=>x.src===cc.src),ttl=(SRC_T[cc.src]||'')+(same.length>1?' '+fa(same.indexOf(cc)+1):'');
   const ord=ROLE_ORDER.filter(r=>cnt[r]);
   const opts=optRoles(),rec=recRoles(G.n);
   const oTok=r=>{const on=S.includes(r),ok=on||comps([...S,r]).length>0;return `<div class="ow ${on?'on':''} ${ok?'':'na'}">${tokStack(r,1,host&&ok?`data-act="optTog" data-v="${r}"`:'')}</div>`};
   const og=opts.filter(r=>ROLES[r].s==='g'),oe=opts.filter(r=>ROLES[r].s==='e');
   const info=cc.drop?`${fa(G.n)} بازیکن · یک نقش خیر تصادفی کنار می‌رود`:`${fa(G.n)} بازیکن · ${fa(G.n-ev)} خیر · ${fa(ev)} شر`;
   return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal rmodal${st} dark"><div class="tmIn">
-   <div class="rframe" id="rframe"><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی">${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${SRC_T[cc.src]||''}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی">${ARR(0)}</button>`:''}</div>
+   <div class="rframe" id="rframe"><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی">${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی">${ARR(0)}</button>`:''}</div>
    <div class="rgrid" id="rmG">${ord.map(r=>tokStack(r,cnt[r])).join('')}</div>${cs.length>1?`<div class="rdots">${cs.map((_,k)=>`<i class="${k===vi?'on':''}"></i>`).join('')}</div>`:''}</div>
    ${opts.length?`<div class="rsub">نقش‌های اختیاری</div>${og.length?`<div class="rgrid opt">${og.map(oTok).join('')}</div>`:''}${oe.length?`<div class="rgrid opt">${oe.map(oTok).join('')}</div>`:''}`:''}
    <p class="tmNote">برای دیدن جزئیات هر نقش، انگشتت را روی آن نگه دار.</p>
