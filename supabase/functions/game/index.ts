@@ -28,7 +28,7 @@ async function load(code: string) {
   return data ? data.data : null;
 }
 async function save(room: any, prevVer: number | null) {
-  if (prevVer == null) { const { error } = await sb.from('rooms').insert({ code: room.code, data: room, ver: room.ver }); return !error; }
+  if (prevVer == null) { const { error } = await sb.from('rooms').insert({ code: room.code, data: room, ver: room.ver }); if (error && error.code !== '23505') throw error; return !error; }
   const { data, error } = await sb.from('rooms').update({ data: room, ver: room.ver, touched: new Date().toISOString() }).eq('code', room.code).eq('ver', prevVer).select('code');
   if (error) throw error;
   return data.length === 1;
@@ -88,6 +88,7 @@ Deno.serve(async (req) => {
   } catch (e) {
     if (e instanceof GameError) return json({ ok: false, err: e.code });
     console.error(e);
-    return json({ ok: false, err: 'server' }, 500);
+    const msg = (e && (e.message || e.code)) ? String(e.message || e.code).slice(0, 200) : 'unknown';
+    return json({ ok: false, err: 'server', msg, key: serverKey() ? 'set' : 'missing' }, 500);
   }
 });
