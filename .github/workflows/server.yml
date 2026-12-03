@@ -51,6 +51,9 @@ jobs:
       - name: Install browser
         if: steps.cfg.outputs.on == '1'
         run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - name: Smoke test (sign-in, create room)
+        if: steps.cfg.outputs.on == '1'
+        run: node server/smoke.js
       - name: Multi-phone game against the live server
         if: steps.cfg.outputs.on == '1'
         run: node server/e2e.js 6

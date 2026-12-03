@@ -21,8 +21,8 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
  else if(ph==='lc'&&G.lc.picks[v]==null)go('lcOk',{sel:lcList(v).slice(0,lcNeed(v))});
  else if(ph==='lcShow'&&!(G.lcs.ok||{})[v]&&!G.lcs.steps[G.lcs.k].fin)go('lcGo');
 },400);`;
-(async()=>{const b=await chromium.launch();const P=[],errs=[];
- for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});await p.goto(URL);P.push(p);}
+(async()=>{const b=await chromium.launch();const P=[],errs=[];globalThis.ERRS=errs;
+ for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/functions\/v1|auth\/v1/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
  await P[0].waitForTimeout(2200);
  // host creates
  await P[0].tap('[data-act="create"]');await P[0].waitForSelector('#vname',{timeout:15000});await P[0].fill('#vname',NAMES[0]);await P[0].tap('#vgo');
@@ -53,4 +53,4 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
    if(ph.every(x=>x==='end'))break;}
  const fin=await Promise.all(P.map(p=>p.evaluate(()=>G.phase+':'+G.winner+':'+G.players.filter(x=>x.role==='hidden').length)));console.log('final',fin.join(' '),((Date.now()-t0)/1000|0)+'s');
  await P[0].waitForTimeout(9000);await P[0].screenshot({path:OUT+'end.png'});
- const bad=errs.filter(e=>!/404/.test(e));console.log('errors',bad.slice(0,20));await b.close();process.exit(fin.every(x=>x.startsWith('end'))&&!bad.length?0:1);})().catch(e=>{console.log('FATAL',e.message);process.exit(1)});
+ const bad=errs.filter(e=>!/404/.test(e));console.log('errors',bad.slice(0,20));await b.close();process.exit(fin.every(x=>x.startsWith('end'))&&!bad.length?0:1);})().catch(e=>{console.log('FATAL',e.message);console.log('errors',JSON.stringify(globalThis.ERRS||[]).slice(0,3000));process.exit(1)});
