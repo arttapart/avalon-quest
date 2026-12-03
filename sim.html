@@ -1559,7 +1559,7 @@ function setPar(x,y){const el=document.querySelector('.i2');if(!el)return;x=Math
 let parQ=null,parR=0;function setParQ(x,y){parQ=[x,y];if(!parR)parR=requestAnimationFrame(()=>{parR=0;setPar(parQ[0],parQ[1]);});}
 window.addEventListener('deviceorientation',e=>{if(e.gamma==null)return;setParQ(e.gamma/25,(e.beta-45)/25);});
 document.addEventListener('contextmenu',e=>{if(e.target.closest('.phone'))e.preventDefault();});
-function goFull(){try{if(innerWidth<=600&&document.fullscreenEnabled&&!document.fullscreenElement&&!matchMedia('(display-mode: standalone)').matches)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});}catch(x){}}
+function goFull(){try{if(innerWidth<=600&&document.fullscreenEnabled&&!document.fullscreenElement&&!matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{});}catch(x){}}
 document.addEventListener('pointerup',e=>{if(e.target.closest('.emb,.iGo'))goFull();},true);
 document.addEventListener('pointermove',e=>{const ph=document.querySelector('.phone');if(!ph)return;const r=ph.getBoundingClientRect();if(e.clientX<r.left-60||e.clientX>r.right+60||e.clientY<r.top||e.clientY>r.bottom){setParQ(0,0);return;}setParQ((e.clientX-(r.left+r.width/2))/(r.width/2),(e.clientY-(r.top+r.height/2))/(r.height/2));});
 /* in-place DOM patch: only changed nodes are touched (no image reloads, no replayed animations) */

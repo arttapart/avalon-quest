@@ -3,12 +3,12 @@
  "short_name": "آوالون",
  "lang": "fa",
  "dir": "rtl",
- "start_url": "./",
+ "start_url": "./index.html",
  "scope": "./",
- "display": "standalone",
+ "display": "fullscreen",
  "orientation": "portrait",
- "background_color": "#14111d",
- "theme_color": "#14111d",
+ "background_color": "#0d0a14",
+ "theme_color": "#0d0a14",
  "icons": [
   {
    "src": "icon-192.png",
@@ -20,5 +20,11 @@
    "sizes": "512x512",
    "type": "image/png"
   }
+ ],
+ "id": "./",
+ "description": "بازی گروهی آوالون کوئست؛ هر بازیکن با گوشی خودش، دور یک میز",
+ "display_override": [
+  "fullscreen",
+  "standalone"
  ]
 }
