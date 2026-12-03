@@ -114,10 +114,9 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .i2 .castle{left:-4cqw;top:27cqh;width:50cqw;-webkit-mask:linear-gradient(#000 55%,transparent 92%);mask:linear-gradient(#000 55%,transparent 92%);opacity:.95;animation:rise .9s .35s cubic-bezier(.2,.7,.2,1) both,float 7s 1.3s ease-in-out infinite alternate}
 @keyframes rise{from{opacity:0;transform:translateY(6cqh)}}
 @keyframes float{to{transform:translateY(-.6cqh)}}
-.i2 .mage{left:-23cqw;bottom:3cqh;width:50cqw;animation:fromL .9s .7s cubic-bezier(.2,.8,.2,1) both,float 5s 1.6s ease-in-out infinite alternate}
-.i2 .knight{left:5.2cqw;bottom:3cqh;width:45.8cqw;animation:fromB .9s .85s cubic-bezier(.2,.8,.2,1) both,float 6s 1.75s ease-in-out infinite alternate-reverse}
-.i2 .merlin{left:38.8cqw;bottom:3cqh;width:84.3cqw;animation:fromR 1s .6s cubic-bezier(.2,.8,.2,1) both,float 6.5s 1.6s ease-in-out infinite alternate}
-.i2 .xc{width:auto;filter:drop-shadow(0 8px 14px rgba(10,6,25,.55))}.i2 .xc{-webkit-mask:linear-gradient(to bottom,#000 72%,transparent 97%);mask:linear-gradient(to bottom,#000 72%,transparent 97%)}.i2 .mage.xc{left:-7cqw;bottom:15cqh;height:68cqw}.i2 .knight.xc{left:21cqw;bottom:12cqh;height:58cqw}.i2 .merlin.xc{left:auto;right:-6cqw;bottom:12cqh;height:80cqw}
+.i2 .mage{left:-18cqw;bottom:3cqh;width:40cqw;animation:fromL .9s .7s cubic-bezier(.2,.8,.2,1) both,float 5s 1.6s ease-in-out infinite alternate}
+.i2 .knight{left:9.8cqw;bottom:3cqh;width:36.6cqw;animation:fromB .9s .85s cubic-bezier(.2,.8,.2,1) both,float 6s 1.75s ease-in-out infinite alternate-reverse}
+.i2 .merlin{left:47.3cqw;bottom:3cqh;width:67.4cqw;animation:fromR 1s .6s cubic-bezier(.2,.8,.2,1) both,float 6.5s 1.6s ease-in-out infinite alternate}
 @keyframes fromL{from{opacity:0;transform:translateX(-14cqw)}}
 @keyframes fromR{from{opacity:0;transform:translateX(14cqw)}}
 @keyframes fromB{from{opacity:0;transform:translateY(8cqh)}}
@@ -1275,8 +1274,6 @@ function picker(list,selected,dis,act){
 const ids=()=>G.players.map(p=>p.id);
 
 /* ---------- screens ---------- */
-const X_POOL=['apprentice','archduke','arthur','brute','changeling','cleric','duke','hunter','lunatic','minion','morgana','mutineer','revealer','scion','servant','trickster','troublemaker','youth'];
-function introChars(){if(!ui.iCh){const a=X_POOL.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}ui.iCh=a.slice(0,3);}return ui.iCh;}
 function introScreen(){
   const skip=ui.introDone?'done':'';
   const em=Array.from({length:22},(_,k)=>`<i style="--x:${(k*53)%100}%;--d:${(k*0.37)%4}s;--t:${5+(k%5)}s;--s:${2+(k%3)}px"></i>`).join('');
@@ -1285,7 +1282,9 @@ function introScreen(){
     <img class="L bg" src="img/i-grad.jpg" alt="">
     <img class="L castle" src="img/i-castle.webp" alt="">
     <div class="mist m1"></div>
-    ${introChars().map((r,k)=>`<img class="L ${['mage','merlin','knight'][k]} xc" src="img/x-${r}.webp" alt="">`).join('')}
+    <img class="L mage" src="img/i-mage.webp" alt="">
+    <img class="L knight" src="img/i-knight.webp" alt="">
+    <img class="L merlin" src="img/i-merlin.webp" alt="">
     <div class="L titleW"><img src="img/i-title.webp" alt="Avalon Quest"></div>
     <div class="mist m2"></div><div class="shade"></div><div class="mist m3"></div>
     <button class="sndBtn" data-act="snd" aria-label="صدا">${V.introSnd?'🔊':'🔇'}</button>
