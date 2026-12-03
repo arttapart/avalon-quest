@@ -11,4 +11,11 @@ window.AUDIT=function(tag){const scE=document.querySelector('.screen');if(!scE)r
   if(full&&rad(getComputedStyle(el,'::before')))add('full-cover ::before radius '+el.className);
   if(full&&rad(getComputedStyle(el,'::after')))add('full-cover ::after radius '+el.className);}
 };
-setInterval(()=>{try{AUDIT()}catch(e){}},250);
+/* windows: 1.5s after a window opened, nothing behind it may still be animating (the scene must be frozen) */
+window._modalSince=0;
+window.WINCHECK=function(){const sc=document.getElementById('scr');if(!sc||!sc.querySelector('.smk,.mBg')){_modalSince=0;return;}
+ const now=performance.now();if(!_modalSince){_modalSince=now;return;}if(now-_modalSince<1500)return;
+ for(const a of document.getAnimations()){if(a.playState!=='running')continue;const t=a.effect&&a.effect.target;if(!t||!t.closest||!sc.contains(t))continue;
+  if(t.closest('.smk')&&a.effect.getTiming().iterations===Infinity)_aud.set('window backdrop keeps animating: '+a.animationName,1);
+  if(!t.closest('.smk,.tmodal,.night.isOpen,.bc'))_aud.set('animation behind open window: '+(a.animationName||a.transitionProperty)+' on '+String(t.className).slice(0,30)+' @'+((window.G&&G.phase)||'?'),1);}};
+setInterval(()=>{try{AUDIT();WINCHECK()}catch(e){}},250);

@@ -474,7 +474,16 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes smkIn{to{opacity:var(--o);transform:scale(1) rotate(var(--r1))}}
 @keyframes smkDr{to{transform:scale(1.08) rotate(calc(var(--r1) + 6deg)) translateX(3%)}}
 @keyframes smkPuff{0%{transform:scale(0);opacity:0}100%{transform:scale(52);opacity:1}}
-.smk.still,.smk.still i,.smk.still b{animation-duration:.01s,var(--d,9s)}
+/* window backdrop = ONE pre-baked fog bitmap: opens once with opacity/transform only (GPU), then stays completely still.
+   (was 4 masked, rotating, blend-mode layers animating forever -> the phone re-painted the whole screen every frame) */
+.smk i{display:none!important}
+.smk::before{content:'';position:absolute;inset:0;background:url(img/smk-fog.webp) center/cover no-repeat;opacity:0;transform:scale(1.3) rotate(-4deg);animation:smkF .8s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes smkF{to{opacity:1;transform:none}}
+.smk,.smk.still{animation:none!important;background:none!important}.smk.still::before{animation:none!important;opacity:1;transform:none}.smk.still b{animation:none!important;opacity:1;transform:scale(52)}
+/* while a window is open, everything behind it is frozen (no animation keeps the screen repainting under the window) */
+#scr.modal *,#scr.modal *::before,#scr.modal *::after{animation-play-state:paused!important}
+#scr.modal .smk,#scr.modal .smk *,#scr.modal .smk::before,#scr.modal .tmodal,#scr.modal .tmodal *,#scr.modal .tmodal *::before,#scr.modal .tmodal *::after,#scr.modal .night.isOpen,#scr.modal .night.isOpen *,#scr.modal .night.isOpen *::before,#scr.modal .night.isOpen *::after,#scr.modal .bc,#scr.modal .bc *,#scr.modal .bc *::before,#scr.modal .bc *::after{animation-play-state:running!important}
+
 .tmodal.dark{animation-delay:.32s}
 .tmodal.dark .tmIn{background:none;clip-path:none;color:#f1e2bf;text-shadow:0 1px 6px rgba(0,0,0,.9);--boxf:rgba(255,240,210,.06);--tickc:#ff6a5a;border:0}
 .tmodal.dark{filter:none}
@@ -739,7 +748,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .lcR.act{background:rgba(227,181,88,.14);box-shadow:0 0 0 1px rgba(227,181,88,.4)}
 .lcN{font-family:var(--display);font-size:16px;color:#f1e2bf;transition:color .6s}.lcN.own{font-size:18px;color:#fff;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcC{display:flex;min-width:0;overflow:hidden;white-space:nowrap}.lcC:first-child{justify-content:flex-end}.lcC:last-child{justify-content:flex-start}.lcC .lcN{overflow:hidden;text-overflow:ellipsis}
 .lcH{width:10cqw;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));transition:opacity .6s,transform .6s}.lcH.l{transform:scaleX(-1)}.lcH.no{opacity:0}.lcH.down{opacity:.3;transform:translateY(5px) rotate(28deg)}.lcH.l.down{transform:scaleX(-1) translateY(5px) rotate(28deg)}.lcH.chg{animation:fadeIn .7s both;filter:drop-shadow(0 0 8px rgba(255,214,120,.9))}
-.lcR.act .lcN.own{color:#ffe3a0}.lcR.chgR{background:rgba(227,181,88,.12);box-shadow:0 0 0 1px rgba(227,181,88,.35)}.lcN.hl{color:#ffe3a0;animation:lcPulse 1s ease-in-out infinite alternate}@keyframes lcPulse{to{text-shadow:0 0 12px rgba(255,214,120,1)}}.lcN.ev{color:#ff6a7e}
+.lcR.act .lcN.own{color:#ffe3a0}.lcR.chgR{background:rgba(227,181,88,.12);box-shadow:0 0 0 1px rgba(227,181,88,.35)}.lcN.hl{color:#ffe3a0;animation:lcPulse 1s ease-in-out infinite alternate}@keyframes lcPulse{from{opacity:.7}to{opacity:1}}@keyframes lcPulseX{to{text-shadow:0 0 12px rgba(255,214,120,1)}}.lcN.ev{color:#ff6a7e}
 .lcAr{color:rgba(227,181,88,.7)}.lcP{display:flex;gap:3.5cqw;flex-wrap:nowrap;align-items:center;white-space:nowrap}
 .lcN.drop{opacity:.35;text-decoration:line-through}.lcN.nw,.lcN.swn{animation:fadeIn .7s both;text-shadow:0 0 10px rgba(255,214,120,.9)}.lcSw{display:inline-flex;flex-direction:column;align-items:center;line-height:1.1}.lcP s{line-height:1;color:rgba(241,226,191,.4);font-family:var(--display);font-size:14px}
 .qbLob{overflow:clip}.qbLob .smk{z-index:8}.qbLob .tmodal{z-index:9}.qbLob .orbBox{overflow:visible}
@@ -1570,17 +1579,31 @@ document.addEventListener('pointermove',e=>{const ph=document.querySelector('.ph
 function morphNode(a,b){if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return;}
   if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return;}
   if(a.nodeType!==1)return;if(a.outerHTML===b.outerHTML)return;
+  /* a picture that changes is never blanked: the new picture replaces the old one only once it is decoded */
+  if(a.tagName==='IMG'&&a.getAttribute('src')!==b.getAttribute('src')){a._pend=b;const swap=()=>{if(a._pend===b&&a.isConnected)a.replaceWith(b);};
+    if(b.complete&&b.naturalWidth)swap();else (b.decode?b.decode():Promise.resolve()).then(swap,swap);return;}
   for(const at of [...a.attributes])if(!b.hasAttribute(at.name))a.removeAttribute(at.name);
   for(const at of [...b.attributes])if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);
   if(a.tagName==='svg'&&a.innerHTML!==b.innerHTML){a.innerHTML=b.innerHTML;return;}
   morphKids(a,b);}
+/* children are matched by key (data-key / data-role) when they have one, so a list that changes keeps each item's own element */
+const keyOf=n=>n.nodeType===1?(n.dataset.key||(n.dataset.role?'role:'+n.dataset.role:null)):null;
 function morphKids(a,b){const A=[...a.childNodes],B=[...b.childNodes];
-  for(let i=0;i<B.length;i++){if(i<A.length)morphNode(A[i],B[i]);else a.appendChild(B[i]);}
-  for(let i=B.length;i<A.length;i++)if(!(A[i].dataset&&A[i].dataset.keep))A[i].remove();}
+  if(!A.some(keyOf)||!B.some(keyOf)){
+    for(let i=0;i<B.length;i++){if(i<A.length)morphNode(A[i],B[i]);else a.appendChild(B[i]);}
+    for(let i=B.length;i<A.length;i++)if(!(A[i].dataset&&A[i].dataset.keep))A[i].remove();return;}
+  const byKey=new Map();A.forEach(n=>{const k=keyOf(n);if(k&&!byKey.has(k))byKey.set(k,n);});
+  const free=A.filter(n=>!keyOf(n)),used=new Set(),out=[];
+  for(const bn of B){const k=keyOf(bn);let an=k?byKey.get(k):null;if(an&&used.has(an))an=null;
+    if(!an&&!k){while(free.length&&used.has(free[0]))free.shift();an=free.length&&free[0].nodeName===bn.nodeName?free.shift():null;}
+    if(an){used.add(an);morphNode(an,bn);out.push(an.isConnected?an:bn);}else out.push(bn);}
+  A.forEach(n=>{if(!used.has(n)&&!(n.dataset&&n.dataset.keep))n.remove();});
+  let ref=a.firstChild;for(const n of out){if(n===ref){ref=ref.nextSibling;continue;}a.insertBefore(n,ref);}
+}
 function speedIntro(){const r=document.querySelector('.i2:not(.done)');if(!r||!r.getAnimations)return;const F=.75;
   r.getAnimations({subtree:true}).forEach(a=>{const e=a.effect;if(!e)return;const t=e.getTiming();const inf=t.iterations===Infinity;e.updateTiming(inf?{delay:t.delay*F}:{delay:t.delay*F,duration:t.duration*F});});}
 let _pre=null,_preArt=null;function preQB(){if(!G.players.length||_preArt===G.art)return;_preArt=G.art;_pre=[];const R=[...new Set(G.players.map(p=>p.role))];
-  const L=['tok-good','tok-evil','tok-back','tok-shield','tok-magic','tok-lead','tok-vet','tok-amulet','tok-amuchk','emb-g','emb-e','ic-help','ic-trophy','i-fog1','i-fog2','card-back','pg-3'].map(f=>'img/'+f+'.webp').concat(R.map(r=>'img/r-'+r+'.webp'),['img/mapw'+(G.art||G.n)+'.webp']);
+  const L=['tok-good','tok-evil','tok-back','tok-shield','tok-magic','tok-lead','tok-vet','tok-amulet','tok-amuchk','emb-g','emb-e','ic-help','ic-trophy','smk-fog','card-back','pg-3'].map(f=>'img/'+f+'.webp').concat(R.map(r=>'img/r-'+r+'.webp'),['img/mapw'+(G.art||G.n)+'.webp']);
   const go=k=>{if(k>=L.length)return;const im=new Image();im.src=L[k];_pre.push(im);(im.decode?im.decode():Promise.resolve()).catch(()=>{}).finally(()=>go(k+1));};go(0);}
 function render(){
   const sc=document.getElementById('scr');const html=screen();
@@ -1651,7 +1674,7 @@ function nameBox(){const el=document.getElementById('vcode');
     if(!r.ok||!r.view){go.disabled=false;document.getElementById('vErr').textContent=NET_ERR[r.err]||NET_ERR.net;return;}
     netJoined(r.view);document.getElementById('vc').classList.add('ok');setTimeout(()=>{el.innerHTML='';const t=document.getElementById('tv');t.playbackRate=1.25;t.play().catch(()=>{});},350);};
   go.onclick=e=>{e.stopPropagation();submit();};inp.onkeydown=e=>{if(e.key==='Enter')submit();};}
-const LOBBY_IMG=['t-s1.jpg','t-s2.jpg','t-s3.jpg','o-hourglass.webp','o-hourglass-crown.webp','o-cards.webp','o-book.webp','o-seal.webp'].map(f=>{const im=new Image();im.src='img/'+f;return im;});
+const LOBBY_IMG=['smk-fog.webp','t-s1.jpg','t-s2.jpg','t-s3.jpg','o-hourglass.webp','o-hourglass-crown.webp','o-cards.webp','o-book.webp','o-seal.webp'].map(f=>{const im=new Image();im.src='img/'+f;return im;});
 function vfxEnd(view){if(ONLINE){NET.ready=true;if(NET.lastG)G=NET.lastG;}else{G.phase='lobby';G.view=view;}ui={sec:0};render();const box=document.getElementById('vfx');
   const imgs=[...document.querySelectorAll('.lob img')].map(i=>i.decode?i.decode().catch(()=>{}):0);
   Promise.race([Promise.all(imgs),new Promise(r=>setTimeout(r,1500))]).then(()=>{box.classList.add('fade');setTimeout(()=>{box.className='';VX={};},300);});}
@@ -2443,12 +2466,14 @@ function overNow(){const now=Date.now(),v=G.view;
   if(G.phase==='talk'&&G.talk&&v===speaker()&&G.talk.end<now)return true;
   if(G.phase==='team'&&G.leadEnd&&v===G.leader&&G.leadEnd<now)return true;return false;}
 setInterval(()=>{
-  const al=overNow();document.querySelector('.screen').classList.toggle('alarm',al);
+  const al=overNow(),scE=document.querySelector('.screen');if(scE.classList.contains('alarm')!==al)scE.classList.toggle('alarm',al);
   clockLoop(al&&V.sound!==false&&V.sfx!==false&&G.timers[G.phase==='team'?'lead':'talk'].snd!==false);
-  const d=new Date();document.getElementById('clock').textContent=fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
+  const d=new Date(),ck=document.getElementById('clock'),cs=fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));if(ck&&ck.textContent!==cs)ck.textContent=cs;
   sfxDir();if(isQB(G.phase))qbTick();else if((G.phase==='team'&&G.leadEnd)||(G.phase==='result'&&V.result==='stagger'&&Date.now()-ui.revealStart<700*(G.results.at(-1).cards.length+1))){{const sc=document.getElementById('scr');sc.innerHTML=sc._h=screen();}bindHold();}
 },350);
 render();vfxInit();if(ONLINE)netBoot();
+/* any window (smoke / dim backdrop) anywhere in the screen freezes the scene behind it, however the window was opened */
+{const sc=document.getElementById('scr');const upd=()=>{const on=!!sc.querySelector('.smk,.mBg');if(sc.classList.contains('modal')!==on)sc.classList.toggle('modal',on);};new MutationObserver(upd).observe(sc,{childList:true,subtree:true});upd();}
 </script>
 
 <button id="simBtn" aria-label="sim" onclick="document.body.classList.toggle('simOpen')">⚙</button>
