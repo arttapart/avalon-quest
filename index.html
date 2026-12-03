@@ -1054,7 +1054,7 @@ const MAXC={servant:6,minion:3};
 const ROLE_ORDER=['servant','cleric','duke','archduke','youth','troublemaker','apprentice','arthur','minion','morgana','scion','changeling','hunter','trickster','brute','lunatic','mutineer','revealer'];
 const MINP={troublemaker:6,trickster:6,brute:7,arthur:7,revealer:7};
 /* official line-ups: base, booklet recommended, director's cut (نسخه‌ی طراح), unknown roles */
-const SRC_T={base:'نقش‌های پایه',opt:'پیشنهاد دفترچه',dc:'نسخه‌ی طراح',unk:'نقش‌های ناشناس',mix:'ترکیب دلخواه'};
+const SRC_T={base:'نقش‌های پایه',opt:'پیشنهاد دفترچه',dc:'نسخه‌ی طراح',unk:'نقش‌های ناشناس',mix:'ترکیب پیشنهادی'};
 function dcList(n,x){const M=k=>Array(k).fill('minion');return({4:['servant','cleric','youth','morgana','hunter'],5:['servant','cleric','youth',...M(1),'morgana','hunter'],6:['cleric',x,'duke',...M(1),'morgana','hunter'],7:['cleric',x,'duke',...M(2),'morgana','hunter'],8:['servant','cleric',x,'duke',...M(2),'morgana','hunter'],9:['servant','cleric',x,'archduke',...M(3),'morgana','hunter'],10:['servant','cleric',x,'duke','archduke',...M(3),'morgana','hunter']})[n];}
 function officials(n){const o=[];if(SETUP.base[n])o.push({l:SETUP.base[n],src:'base'});if(SETUP.opt[n])o.push({l:SETUP.opt[n],src:'opt'});
   if(n<=5)o.push({l:dcList(n),src:'dc',drop:1});else if(n<=10){o.push({l:dcList(n,'youth'),src:'dc'});o.push({l:dcList(n,'troublemaker'),src:'dc'});}
@@ -1645,11 +1645,10 @@ function sideRemovals(base,side,need,prot){
   const g1=Math.min(need,gen);combos(spec,need-g1).forEach(c=>out.push([...Array(g1).fill(GEN[side]),...c]));
   for(let g=g1-1;g>=0;g--)combos(spec,need-g).forEach(c=>out.push([...Array(g).fill(GEN[side]),...c]));
   return out;}
-function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||G.roleSel||[];const off=officials(n);if(!S.length)return off.filter(c=>c.l.every(r=>base.includes(r)||r==='servant'||r==='minion'));
+function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||G.roleSel||[];const off=officials(n);if(!S.length)return off;
   const out=[],key=c=>[...c.l].sort().join()+'|'+(c.drop||0);const add=c=>{if(!out.some(o=>key(o)===key(c)))out.push(c)};
   const need=countsOf(S);
-  const okR=new Set([...base,...S,'servant','minion']);
-  off.filter(c=>{const k=countsOf(c.l);return c.l.every(r=>okR.has(r))&&Object.keys(need).every(r=>(k[r]||0)>=need[r]);})
+  off.filter(c=>{const k=countsOf(c.l);return Object.keys(need).every(r=>(k[r]||0)>=need[r]);})
      .sort((a,b)=>a.l.filter(r=>!base.includes(r)).length-b.l.filter(r=>!base.includes(r)).length).forEach(add);
   const prot=[...S,'morgana'];if(S.includes('scion'))prot.push('morgana');if(base.includes('archduke'))prot.push('duke');
   const rg=sideRemovals(base,'g',S.filter(r=>ROLES[r].s==='g').length,prot),re=sideRemovals(base,'e',S.filter(r=>ROLES[r].s==='e').length,prot);
@@ -1664,7 +1663,7 @@ function rolesModal(host){
   const ord=ROLE_ORDER.filter(r=>cnt[r]);
   const opts=optRoles(),rec=recRoles(G.n);
   const oTok=r=>{const on=S.includes(r),ok=on||comps([...S,r]).length>0;return `<div class="ow ${on?'on':''} ${ok?'':'na'}">${tokStack(r,1,host&&ok?`data-act="optTog" data-v="${r}"`:'')}</div>`};
-  const sOn=(a,b)=>S.includes(b)-S.includes(a);const og=opts.filter(r=>ROLES[r].s==='g').sort(sOn),oe=opts.filter(r=>ROLES[r].s==='e').sort(sOn);
+  const og=opts.filter(r=>ROLES[r].s==='g'),oe=opts.filter(r=>ROLES[r].s==='e');
   const info=cc.drop?`${fa(G.n)} بازیکن · یک نقش خیر تصادفی کنار می‌رود`:`${fa(G.n)} بازیکن · ${fa(G.n-ev)} خیر · ${fa(ev)} شر`;
   return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal rmodal${st} dark"><div class="tmIn">
    <div class="rframe" id="rframe"><i class="rfm t"></i><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی" ${vi<=0?'disabled':''}>${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی" ${vi>=cs.length-1?'disabled':''}>${ARR(0)}</button>`:''}</div>
