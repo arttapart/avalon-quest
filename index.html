@@ -114,9 +114,9 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .i2 .castle{left:-4cqw;top:27cqh;width:50cqw;-webkit-mask:linear-gradient(#000 55%,transparent 92%);mask:linear-gradient(#000 55%,transparent 92%);opacity:.95;animation:rise .9s .35s cubic-bezier(.2,.7,.2,1) both,float 7s 1.3s ease-in-out infinite alternate}
 @keyframes rise{from{opacity:0;transform:translateY(6cqh)}}
 @keyframes float{to{transform:translateY(-.6cqh)}}
-.i2 .mage{left:-18cqw;bottom:3cqh;width:40cqw;animation:fromL .9s .7s cubic-bezier(.2,.8,.2,1) both,float 5s 1.6s ease-in-out infinite alternate}
-.i2 .knight{left:9.8cqw;bottom:3cqh;width:36.6cqw;animation:fromB .9s .85s cubic-bezier(.2,.8,.2,1) both,float 6s 1.75s ease-in-out infinite alternate-reverse}
-.i2 .merlin{left:47.3cqw;bottom:3cqh;width:67.4cqw;animation:fromR 1s .6s cubic-bezier(.2,.8,.2,1) both,float 6.5s 1.6s ease-in-out infinite alternate}
+.i2 .mage{left:-23cqw;bottom:3cqh;width:50cqw;animation:fromL .9s .7s cubic-bezier(.2,.8,.2,1) both,float 5s 1.6s ease-in-out infinite alternate}
+.i2 .knight{left:5.2cqw;bottom:3cqh;width:45.8cqw;animation:fromB .9s .85s cubic-bezier(.2,.8,.2,1) both,float 6s 1.75s ease-in-out infinite alternate-reverse}
+.i2 .merlin{left:38.8cqw;bottom:3cqh;width:84.3cqw;animation:fromR 1s .6s cubic-bezier(.2,.8,.2,1) both,float 6.5s 1.6s ease-in-out infinite alternate}
 @keyframes fromL{from{opacity:0;transform:translateX(-14cqw)}}
 @keyframes fromR{from{opacity:0;transform:translateX(14cqw)}}
 @keyframes fromB{from{opacity:0;transform:translateY(8cqh)}}
@@ -551,8 +551,8 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .bc.mg .bcFog{background:#0d0718}
 .lob.cardOn>:not(.bc){visibility:hidden}
 .rframe{position:relative;border:0!important;border-radius:0!important;padding:16px 10px 16px!important;background:linear-gradient(180deg,rgba(70,30,80,.32),rgba(25,10,35,.28) 60%,rgba(70,30,80,.25));box-shadow:inset 0 0 0 1px rgba(227,181,88,.0)}
-.rframe::before{content:'';position:absolute;inset:.8px;pointer-events:none;background:linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 34.3px 0/calc(100% - 68.6px) 1.7px no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 34.3px 100%/calc(100% - 68.6px) 1.7px no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 0 34.3px/1.7px calc(100% - 68.6px) no-repeat,linear-gradient(rgba(227,181,88,.85),rgba(227,181,88,.85)) 100% 34.3px/1.7px calc(100% - 68.6px) no-repeat}
-.rframe::after{content:'';position:absolute;inset:6.6px;pointer-events:none;background:linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 28.6px 0/calc(100% - 57.2px) 0.9px no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 28.6px 100%/calc(100% - 57.2px) 0.9px no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 0 28.6px/0.9px calc(100% - 57.2px) no-repeat,linear-gradient(rgba(227,181,88,.5),rgba(227,181,88,.5)) 100% 28.6px/0.9px calc(100% - 57.2px) no-repeat}
+.rframe::before{content:'';position:absolute;inset:.8px;pointer-events:none;border:1.7px solid rgba(227,181,88,.85)}
+.rframe::after{content:'';position:absolute;inset:6.6px;pointer-events:none;border:.9px solid rgba(227,181,88,.5)}
 .rfc{position:absolute;width:40px;height:40px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2034%2034%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e3b558%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M1.5%2030V9.5Q1.5%201.5%209.5%201.5H30%22%20stroke-width%3D%221.6%22/%3E%3Cpath%20d%3D%22M6%2030V12Q6%206%2012%206H30%22%20stroke-width%3D%22.8%22%20opacity%3D%22.7%22/%3E%3Cpath%20d%3D%22M11%2011c3-4%208-4%2010%200M11%2011c-4%203-4%208%200%2010%22%20stroke-width%3D%221%22/%3E%3C/g%3E%3Cpath%20d%3D%22M11%206.6%2015.4%2011%2011%2015.4%206.6%2011Z%22%20fill%3D%22%23f3d488%22%20stroke%3D%22%238a5f1e%22%20stroke-width%3D%22.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1}
 .rfc.tl{left:0;top:0;transform:scaleX(1)}.rfc.tr{right:0;top:0;transform:scaleX(-1)}.rfc.bl{left:0;bottom:0;transform:scaleY(-1)}.rfc.br{right:0;bottom:0;transform:scale(-1,-1)}
 .rfm{position:absolute;left:50%;width:70px;height:16px;margin-left:-35px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2014%22%3E%3Cg%20stroke%3D%22%23e3b558%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%207h16M42%207h16%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4-5%208-5%2012%200c4%205%208%205%2012%200%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4%205%208%205%2012%200c4-5%208-5%2012%200%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30%202.5%2034.5%207%2030%2011.5%2025.5%207Z%22%20fill%3D%22%23f3d488%22%20stroke%3D%22%238a5f1e%22%20stroke-width%3D%22.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1}
@@ -700,7 +700,21 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qOv.lc{background:radial-gradient(ellipse at 50% 50%,rgba(14,6,26,.93) 35%,rgba(58,26,104,.95) 100%)}
 .qOv.lc.show{justify-content:flex-start;gap:3cqh;padding-top:9cqh}
 .lcMsg{min-height:3.2em;display:block;text-align:center;max-width:84cqw;animation:fadeIn .5s both}.lcMsg.fin{font-size:24px!important}.lcMsg.fin.e{color:#ff8f9e}.lcMsg.fin.g{color:#8fe1e5}
-.lcTab{display:flex;flex-direction:column;gap:.9cqh;width:94cqw}.lcTtl{font-size:24px!important;color:#ffe3a0}.lcLow{width:86cqw;margin-top:2cqh;text-align:center}
+.lcTab{display:flex;flex-direction:column;gap:.9cqh;width:94cqw}
+.lcLow{width:90cqw;margin-top:4.5cqh;text-align:center}
+.lcCard{display:flex;flex-direction:column;align-items:center;gap:.9cqh;animation:lcIn .55s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes lcIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.lcAv{width:21cqw;height:21cqw;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7));animation:qPop .5s .1s both}
+.lcEm{width:22cqw;filter:drop-shadow(0 4px 10px rgba(0,0,0,.7));animation:qPop .5s .1s both}.lcEm.sm{width:15cqw}
+.lcAN{font-family:var(--display);font-size:9.5cqw;line-height:1.2;color:#fff;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8),0 10px 9px rgba(0,0,0,.5)}
+.lcCard.fin.g .lcAN{color:#c8f4f4}.lcCard.fin.e .lcAN{color:#ffc8cf}
+.lcRole{font-family:var(--display);font-size:5.4cqw;color:#ffe3a0;margin-top:-.6cqh}
+.lcAb{font-family:var(--body);font-size:12.5px;line-height:1.8;color:rgba(241,226,191,.82);max-width:80cqw;animation:fadeIn .5s .5s both}
+.lcDet{font-family:var(--display);font-size:5cqw;line-height:1.7;color:#f1e2bf;max-width:86cqw;animation:fadeIn .6s 1s both;text-shadow:0 1px 3px #000}.lcDet.big{font-size:6cqw;animation-delay:.15s}
+.lcB{font-weight:normal;color:#fff;font-size:1.12em}.lcE{color:#ff8f9e}.lcG{color:#8fe1e5}
+.lcH.blink{animation:lcBlink .45s ease-in-out 1.6s 4 alternate;filter:drop-shadow(0 0 9px rgba(255,214,120,1))}
+@keyframes lcBlink{from{opacity:1}to{opacity:.2}}
+.lcTtl{font-size:24px!important;color:#ffe3a0}
 .lcR{display:grid;grid-template-columns:1fr 10cqw 25cqw 10cqw 1fr;direction:ltr;align-items:center;line-height:1.5;gap:2.2cqw;padding:.5cqh 1.5cqw;border-radius:10px;transition:opacity .6s,max-height .6s .4s,padding .6s .4s,margin .6s .4s;max-height:8cqh;overflow:hidden}
 .lcR.gone{opacity:0;max-height:0;padding-block:0;margin-block:-.55cqh}.lcR.act{background:rgba(227,181,88,.14);box-shadow:0 0 0 1px rgba(227,181,88,.4)}
 .lcN{font-family:var(--display);font-size:16px;color:#f1e2bf;transition:color .6s}.lcN.own{font-size:18px;color:#fff;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcC{display:flex;min-width:0;overflow:hidden;white-space:nowrap}.lcC:first-child{justify-content:flex-end}.lcC:last-child{justify-content:flex-start}.lcC .lcN{overflow:hidden;text-overflow:ellipsis}
@@ -1823,16 +1837,24 @@ function lcPlan(){const E=G.players.filter(p=>ROLES[p.role].s==='e'&&p.role!=='r
     for(const op of opts(actors[k],live(hs)))rec(k+1,apply(actors[k],live(hs),op),[...ops,op]);};
   rec(0,H,[]);
   let cur=H;(best?best.ops:[]).forEach((op,k)=>{const a=actors[k],r=P(a).role;const L=live(cur);const nx=apply(a,L,op);
-    let msg;if(!op)msg=r==='apprentice'?`${qbName(a)} کارآموز بود؛ به دست دومش نیازی نبود`:`${qbName(a)} ${ROLES[r].n} بود؛ اقدام او نتیجه را تغییر نمی‌داد`;
-    else if(op.type==='add')msg=`${qbName(a)} کارآموز بود و دست دومش را به سمت ${qbName(op.t)} بالا برد`;
-    else if(op.type==='drop')msg=`${qbName(a)} دوک بود و دست ${qbName(L[op.k].from)} را که به ${qbName(L[op.k].t)} اشاره می‌کرد پایین آورد`;
-    else msg=`${qbName(a)} دوک اعظم بود و دست ${qbName(L[op.k].from)} را از ${qbName(L[op.k].t)} به سمت ${qbName(op.t)} برد`;
-    snap(nx,{red:true,gone:true,msg,act:a});cur=live(nx).map(h=>{const c={...h};delete c.nw;delete c.sw;delete c.was;return c;});});
+    const N=i=>`<b class="lcB">${esc(name(i))}</b>`,SD=i=>isE(i)?'<span class="lcE">از سپاهیان شر</span>':'<span class="lcG">از سپاهیان خیر</span>',HD=h=>h.k===0?'راست':'چپ';
+    const ab={duke:'می‌تواند یک دست را که به اشتباه اشاره کرده پایین بیاورد',archduke:'می‌تواند یک دست را به سمت بازیکن دیگری ببرد',apprentice:'می‌تواند دست دومش را بالا ببرد و به یک نفر دیگر اشاره کند'}[r];
+    let det;if(!op)det=r==='apprentice'?'اشاره‌ی دیگری نتیجه را بهتر نمی‌کرد، پس دست دومش پایین می‌ماند':'هیچ تغییری نتیجه را بهتر نمی‌کرد، پس از توانایی‌اش استفاده نمی‌کند';
+    else if(op.type==='add')det=`${N(op.t)} ${SD(op.t)} است، پس ${N(a)} دست دومش را به سمت ${N(op.t)} بالا می‌برد`;
+    else if(op.type==='drop'){const h=L[op.k];det=`${N(h.from)} به اشتباه به ${N(h.t)} که ${SD(h.t)} است اشاره کرده، پس ${N(a)} دست ${HD(h)} ${N(h.from)} را پایین می‌آورد`;}
+    else{const h=L[op.k];det=`دست ${HD(h)} ${N(h.from)} به سمت ${N(h.t)} ${SD(h.t)} بود، پس ${N(a)} آن را به سمت ${N(op.t)} ${SD(op.t)} می‌برد`;}
+    const msg=det;
+    snap(nx,{red:true,gone:true,msg,act:a,role:r,ab,det});cur=live(nx).map(h=>{const c={...h};delete c.nw;delete c.sw;delete c.was;return c;});});
   const fin=score(cur),leadersEvil=G.results.length&&G.results.every(r=>isEvil(r.leader));
   const win=fin.win?'g':leadersEvil?'g':'e';
   const why=fin.win?'همه‌ی سپاهیان شر نشان داده شدند و هیچ دستی به سمت سپاهیان خیر نیست':leadersEvil?'فرمانده‌ی همه‌ی مأموریت‌ها از سپاهیان شر بود (استثنای کتاب قوانین)':(E.every(e=>new Set(cur.map(h=>h.t)).has(e))?'برخی از سپاهیان خیر به هم‌تیمی‌های خود اتهام زده‌اند':'تمامی سپاهیان شر نشان داده نشدند');
   snap(cur,{red:true,gone:true,msg:why+'، پس…',pre:1});snap(cur,{red:true,gone:true,msg:win==='g'?'جبهه‌ی خیر پیروز شد':'سپاهیان شر پیروز شدند',fin:win,why});
   G.mutGood=muGood;G.lcs={steps,k:0,win,why};}
+function lcCard(st,k,sub){
+  if(st.act!=null)return `<div class="lcCard act" data-k="${k}"><img class="lcAv" src="img/r-${st.role}.webp" alt=""><div class="lcAN">${esc(name(st.act))}</div><div class="lcRole">${ROLES[st.role].n} بود</div><div class="lcAb">${st.ab}</div><div class="lcDet">${st.det}</div></div>`;
+  if(st.fin)return `<div class="lcCard fin ${st.fin}" data-k="${k}"><img class="lcEm" src="img/emb-${st.fin}.webp" alt=""><div class="lcAN">${st.msg}</div></div>`;
+  if(st.pre)return `<div class="lcCard pre" data-k="${k}"><div class="lcDet big">${st.msg}</div></div>`;
+  return `<div class="lcCard" data-k="${k}">${st.red&&!st.gone?'<img class="lcEm sm" src="img/emb-e.webp" alt="">':''}<div class="lcDet big">${st.msg}</div></div>`;}
 function lcAllIn(){log('دست سپاهیان شر پایین آمد.');lcPlan();G.phase='lcShow';ui.lcT=null;}
 function lcEnd(){if(G.phase!=='lcShow')return;endGame(G.lcs.win,G.lcs.why+'.');}
 function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow')return revOv();
@@ -1862,14 +1884,14 @@ function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow'
       ${qbNames(lcList(v),'lcPick',i=>sel.includes(i)?qtTok('evilp'):'')}<div class="qoLow">${sel.length===nd?`<button class="rOk qbOk xl" data-act="lcOk"><span>ثبت انتخاب</span></button>`:`<div class="qsMsg"><b class="qbN">${fa(nd-sel.length)}</b> نفر دیگر را انتخاب کن</div>`}</div></div>`;}
   if(ph==='lcShow'){const S=G.lcs.steps,k=Math.min(G.lcs.k,S.length-1),st=S[k];const isE=i=>ROLES[P(i).role].s==='e'&&P(i).role!=='revealer';
     const nm=(i,c)=>`<span class="lcN ${st.red&&isE(i)?'ev':''} ${c||''}">${esc(name(i))}</span>`;
-    const sub=st.act!=null&&ui.lcSub!==k&&k>0;if(sub&&!ui.lcSubT)ui.lcSubT=setTimeout(()=>{ui.lcSubT=null;ui.lcSub=k;render();},1900);
+    const sub=st.act!=null&&ui.lcSub!==k&&k>0;if(sub&&!ui.lcSubT)ui.lcSubT=setTimeout(()=>{ui.lcSubT=null;ui.lcSub=k;render();},3800);
     const HS=sub?S[k-1].hands.filter(h=>!h.drop):st.hands,CH=st.act!=null?st.hands.filter(h=>h.nw||h.sw||h.drop):[];
     const pk=(h,hl)=>!h?'<span class="lcC"></span>':hl?`<span class="lcC">${nm(h.t,'hl')}</span>`:h.sw?`<span class="lcC"><span class="lcSw"><s>${esc(name(h.was))}</s>${nm(h.t,'swn')}</span></span>`:`<span class="lcC">${nm(h.t,(h.drop?'drop':'')+(h.nw?' nw':''))}</span>`;
-    const hand=(h,dir)=>`<img class="lcH ${dir} ${!h?'no':h.drop?'down':''} ${h&&(h.nw||h.sw||h.drop)&&st.act!=null?'chg':''}" src="img/ic-hand.webp" alt="">`;
+    const hand=(h,dir)=>`<img class="lcH ${dir} ${!h?'no':h.drop?'down':''} ${h&&sub&&CH.some(c=>c.from===h.from&&c.k===h.k)?'blink':''} ${h&&!sub&&(h.nw||h.sw)&&st.act!=null?'chg':''}" src="img/ic-hand.webp" alt="">`;
     const rows=G.players.filter(p=>!(G.revealed&&p.role==='revealer')).map(p=>{const i=p.id;const gone=st.gone&&ROLES[p.role].s==='e';
       const hs=HS.filter(h=>h.from===i);const a=hs[0],b=hs[1];const hl=h=>h&&sub&&CH.some(c=>c.from===h.from&&c.k===h.k);
       return `<div class="lcR ${gone?'gone':''} ${st.act===i?'act':''} ${CH.some(c=>c.from===i)?'chgR':''}">${pk(b,hl(b))}${hand(b,'l')}${nm(i,'own')}${hand(a,'r')}${pk(a,hl(a))}</div>`;}).join('');
-    return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcTtl">نبرد نهایی</div></div><div class="lcTab">${rows}</div><div class="lcLow"><div class="qsMsg lcMsg ${st.fin?'fin '+st.fin:''}" data-k="${k}">${st.msg}</div></div></div>`;}
+    return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcTtl">نبرد نهایی</div></div><div class="lcTab">${rows}</div><div class="lcLow">${lcCard(st,k,sub)}</div></div>`;}
   return '';}
 /* ---------- sound effects (Magnific SFX, WebAudio) ---------- */
 const SFXN=['tok_drop','tok_flip','success','fail','win_good','win_evil','mist','horn','bow','stamp','reveal','swish','drums','tap','card','pull','tick','click','confirm','magic'];
@@ -1884,7 +1906,7 @@ const E_T0=3.9,E_DT=.45;
 const SP={ph:null,lk:-1};
 function sfxDir(){const ph=G.phase;if(ph!==SP.ph){const pr=SP.ph;SP.ph=ph;sfxEnter(ph,pr);}
   if(ph==='lcShow'&&G.lcs){if(SP.lk!==G.lcs.k){const S=G.lcs.steps,k=G.lcs.k,st=S[k],pv=S[k-1];SP.lk=k;
-    if(pv){if(st.fin)sfx(st.fin==='g'?'success':'fail',.3);else if(st.act!=null)sfx('swish',1.95);else if(st.gone&&!pv.gone)sfx('swish',.2);else if(st.red&&!pv.red)sfx('reveal',.05);}}}else SP.lk=-1;
+    if(pv){if(st.fin)sfx(st.fin==='g'?'success':'fail',.3);else if(st.act!=null)sfx('swish',3.85);else if(st.gone&&!pv.gone)sfx('swish',.2);else if(st.red&&!pv.red)sfx('reveal',.05);}}}else SP.lk=-1;
   drums(['huntDecide','hunt','lc'].includes(ph));}
 function sfxEnter(ph,pr){
   if(ph==='result'){const r=G.results.at(-1);if(!r)return;r.cards.forEach((c,k)=>sfx('tok_flip',R_T0+k*R_DT+R_FLIP));sfx(r.ok?'success':'fail',R_T0+r.cards.length*R_DT+.1);}
@@ -2043,7 +2065,7 @@ function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
   if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
   if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;hsNext();follow();render();},G.hd.hunt?4200:3200);}
   if(G.phase==='huntRes'&&!ui.hrT){ui.hrT=setTimeout(()=>{ui.hrT=null;huntEnd();render();},14800);}
-  if(G.phase==='lcShow'&&!ui.lcT){const last=G.lcs.k>=G.lcs.steps.length-1;ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow')return;if(last)lcEnd();else G.lcs.k++;render();},G.lcs.k===0?2600:last?4200:(G.lcs.steps[G.lcs.k].act!=null?5200:G.lcs.steps[G.lcs.k].pre?4200:3800));}
+  if(G.phase==='lcShow'&&!ui.lcT){const last=G.lcs.k>=G.lcs.steps.length-1;ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow')return;if(last)lcEnd();else G.lcs.k++;render();},G.lcs.k===0?2600:last?4200:(G.lcs.steps[G.lcs.k].act!=null?7800:G.lcs.steps[G.lcs.k].pre?4200:3800));}
   /* my turn to talk: chime + vibration once */
   if(G.phase==='talk'&&speaker()===G.view){const k=G.qi+'-'+G.talk.k+'-'+G.view;if(ui.cue!==k){ui.cue=k;chime();try{navigator.vibrate&&navigator.vibrate([90,60,140])}catch(e){}}}}
 function chime(){if(!V.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;
