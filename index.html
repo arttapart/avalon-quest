@@ -117,6 +117,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .i2 .mage{left:-23cqw;bottom:3cqh;width:50cqw;animation:fromL .9s .7s cubic-bezier(.2,.8,.2,1) both,float 5s 1.6s ease-in-out infinite alternate}
 .i2 .knight{left:5.2cqw;bottom:3cqh;width:45.8cqw;animation:fromB .9s .85s cubic-bezier(.2,.8,.2,1) both,float 6s 1.75s ease-in-out infinite alternate-reverse}
 .i2 .merlin{left:38.8cqw;bottom:3cqh;width:84.3cqw;animation:fromR 1s .6s cubic-bezier(.2,.8,.2,1) both,float 6.5s 1.6s ease-in-out infinite alternate}
+.i2 .xc{width:auto;filter:drop-shadow(0 8px 14px rgba(10,6,25,.55))}.i2 .xc{-webkit-mask:linear-gradient(to bottom,#000 72%,transparent 97%);mask:linear-gradient(to bottom,#000 72%,transparent 97%)}.i2 .mage.xc{left:-7cqw;bottom:15cqh;height:68cqw}.i2 .knight.xc{left:21cqw;bottom:12cqh;height:58cqw}.i2 .merlin.xc{left:auto;right:-6cqw;bottom:12cqh;height:80cqw}
 @keyframes fromL{from{opacity:0;transform:translateX(-14cqw)}}
 @keyframes fromR{from{opacity:0;transform:translateX(14cqw)}}
 @keyframes fromB{from{opacity:0;transform:translateY(8cqh)}}
@@ -431,6 +432,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .trw .tlb{font-family:var(--display);font-size:16px;grid-row:1}
 .trw .tval{grid-column:2;grid-row:2;display:flex;align-items:center;gap:8px}
 .trw.off .tic,.trw.off .tlb,.trw.off .tval{opacity:.38}
+.trw .tsnd{margin-inline-start:auto;width:38px;height:38px;border:0;background:none;padding:0;color:inherit;cursor:pointer}.trw .tsnd svg{width:100%;height:100%;overflow:visible}.trw .tsnd .mx{display:none}.trw .tsnd.mute .mx{display:inline}.trw .tsnd.mute .wv{display:none}.trw .tsnd.mute{opacity:.55}.trw .tsnd:active{scale:.88}
 .tbox{position:relative;width:118px;height:48px;display:flex;align-items:baseline;justify-content:center;gap:5px;padding-top:9px}
 .tbg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .tbox b{position:relative;font-family:var(--display);font-weight:400;font-size:26px;line-height:1}
@@ -444,6 +446,9 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .tmOk{position:relative;align-self:center;width:110px;height:44px;border:0;background:none;padding:0;cursor:pointer;font-family:var(--display);font-size:19px;color:#8a1f1f}
 .tmOk span{position:relative}.tmOk:active{transform:scale(.94)}
 .mBg.still,.tmodal.still{animation:none}
+.tmodal:not(.still):not(.qPickW) .tmIn>*{animation:wcIn .34s cubic-bezier(.2,.8,.3,1) both;animation-delay:.12s}
+.tmodal:not(.still):not(.qPickW) .tmIn>:nth-child(2){animation-delay:.16s}.tmodal:not(.still):not(.qPickW) .tmIn>:nth-child(3){animation-delay:.2s}.tmodal:not(.still):not(.qPickW) .tmIn>:nth-child(4){animation-delay:.24s}.tmodal:not(.still):not(.qPickW) .tmIn>:nth-child(5){animation-delay:.28s}.tmodal:not(.still):not(.qPickW) .tmIn>:nth-child(n+6){animation-delay:.32s}
+@keyframes wcIn{from{opacity:0;transform:translateY(10px)}}
 .smk{position:absolute;inset:0;z-index:5;overflow:hidden;background:rgba(24,16,46,0);animation:smkBg .6s ease-out forwards}
 @keyframes smkBg{to{background:rgba(14,8,28,.8)}}
 .smk i{position:absolute;inset:-30%;-webkit-mask:var(--m) center/var(--ms) repeat;mask:var(--m) center/var(--ms) repeat;background:var(--c);opacity:0;transform:scale(2) rotate(var(--r0));animation:smkIn .8s cubic-bezier(.15,.7,.3,1) forwards,smkDr var(--d) ease-in-out .8s infinite alternate}
@@ -462,11 +467,11 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .tmodal.dark .tmHead{color:var(--gold2)}
 .tmodal.dark .tmOk{color:var(--gold2)}
 @keyframes tmOut{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-50%,-48%) scale(.96)}}
-.smk.closing{animation:smkBgOut .78s ease-in forwards!important}
+.smk.closing{animation:smkBgOut .39s ease-in forwards!important}
 @keyframes smkBgOut{from{background:rgba(14,8,28,.8)}to{background:rgba(14,8,28,0)}}
-.smk.closing i{animation:smkOut .75s cubic-bezier(.7,0,.85,.3) forwards!important}
+.smk.closing i{animation:smkOut .38s cubic-bezier(.7,0,.85,.3) forwards!important}
 @keyframes smkOut{from{opacity:var(--o);transform:scale(1) rotate(var(--r1))}to{opacity:0;transform:scale(2) rotate(var(--r0))}}
-.smk.closing b{animation:smkPuffOut .7s ease-in forwards!important}
+.smk.closing b{animation:smkPuffOut .35s ease-in forwards!important}
 @keyframes smkPuffOut{from{transform:scale(52);opacity:1}to{transform:scale(0);opacity:0}}
 .rolesBtn{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
 .rolesBtn img{width:84px;transition:transform .2s}.rolesBtn:active img{transform:scale(.9)}
@@ -481,7 +486,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .rarr.R{transform:rotate(90deg)}.rarr.L{transform:rotate(-90deg)}
 .rframe{border:1.5px solid rgba(227,181,88,.72);border-radius:16px;padding:10px 6px 12px;display:flex;flex-direction:column;gap:12px;touch-action:pan-y}
 .rdots{display:flex;gap:8px;justify-content:center}.rdots i{width:7px;height:7px;border-radius:50%;border:1.2px solid rgba(246,213,142,.85);transition:background .2s}.rdots i.on{background:#f6d58e}
-.rarr svg{width:100%;height:100%;overflow:visible}.rarr:active{scale:.85}
+.rarr svg{width:100%;height:100%;overflow:visible}.rarr:active{scale:.85}.rarr:disabled{opacity:.22;cursor:default;pointer-events:none;transition:opacity .2s}
 .rgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px}.rgrid>*{flex:0 0 calc(33.33% - 4px);min-width:0;display:flex;justify-content:center}
 .rtok{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .rst{position:relative;width:calc(68px + (var(--n) - 1) * var(--o));height:calc(68px + (var(--n) - 1) * var(--o) * .55)}
@@ -515,7 +520,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes txIn{from{opacity:0;transform:translateY(14px) scale(.96)}}
 .bcGlow{position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,235,180,.45) 48%,transparent 60%);transform:translateX(-120%);animation:bcG .55s ease-out .22s forwards;pointer-events:none}
 @keyframes bcG{to{transform:translateX(120%)}}
-.bc.out{pointer-events:none}.bc.out .bcCard{animation:bcOut .18s ease-in forwards}.bc.out .bcFog,.bc.out .bcVid{animation:bcFo .18s ease-in forwards}
+.bc.out{pointer-events:none}.bc.out .bcCard{animation:bcOut .42s cubic-bezier(.4,0,.6,1) forwards!important}.bc.out .bcFog,.bc.out .bcVid{animation:bcFo .45s ease-in-out forwards!important}
 @keyframes bcOut{to{opacity:0;transform:translate(-50%,-50%) scale(.85)}}
 @keyframes bcFo{to{opacity:0}}
 .bcVid{position:absolute;left:50%;top:50%;width:175%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:#0d0718}
@@ -553,7 +558,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .rfc.tl{left:0;top:0;transform:scaleX(1)}.rfc.tr{right:0;top:0;transform:scaleX(-1)}.rfc.bl{left:0;bottom:0;transform:scaleY(-1)}.rfc.br{right:0;bottom:0;transform:scale(-1,-1)}
 .rfm{position:absolute;left:50%;width:70px;height:16px;margin-left:-35px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2060%2014%22%3E%3Cg%20stroke%3D%22%23e3b558%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M2%207h16M42%207h16%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4-5%208-5%2012%200c4%205%208%205%2012%200%22%20stroke-width%3D%221%22/%3E%3Cpath%20d%3D%22M18%207c4%205%208%205%2012%200c4-5%208-5%2012%200%22%20stroke-width%3D%22.7%22%20opacity%3D%22.7%22/%3E%3C/g%3E%3Cpath%20d%3D%22M30%202.5%2034.5%207%2030%2011.5%2025.5%207Z%22%20fill%3D%22%23f3d488%22%20stroke%3D%22%238a5f1e%22%20stroke-width%3D%22.5%22/%3E%3C/svg%3E") center/100% 100% no-repeat;pointer-events:none;z-index:1}
 .rfm.t{top:-6.5px}.rfm.b{bottom:-6.5px}
-.rline{position:absolute;left:calc(50% - 18.64cqh);right:calc(50% - 18.64cqh);bottom:calc(13.5cqh + 58px);transform:translateY(50%);text-align:center;font-family:var(--display);font-size:11px;line-height:1.7;color:var(--gold2);text-shadow:0 1px 3px rgba(0,0,0,.9);z-index:2;pointer-events:none;animation:fadeIn .5s both}
+.rline{position:absolute;left:calc(50% - 18.64cqh);right:calc(50% - 18.64cqh);bottom:calc(13.5cqh + 58px);transform:translateY(50%);text-align:center;font-family:var(--display);font-size:12px;line-height:1.7;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.9);z-index:2;pointer-events:none;animation:fadeIn .5s both}
 
 /* table flow */
 .tf{container-type:size}
@@ -661,15 +666,20 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbLob .smk.still i{animation-duration:.01s}
 .qbLob.shOn .qn.cur::after{animation-play-state:paused}
 .qbW .tmIn{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.wGuess.out{opacity:0;transition:opacity .25s}
+.wGuess.out,.wTop.out{opacity:0;transition:opacity .2s}
 .qbNote{max-width:80cqw;text-align:center}.qsGrp{display:flex;flex-direction:column;align-items:center;gap:1cqh}
 .qOv.hd .qoHead .qsMsg.big{font-size:26px}
 .qOv.hd .qoHead{display:flex;flex-direction:column;align-items:center;gap:1.2cqh;text-align:center}
 .hdRing{width:40cqw;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid rgba(227,181,88,.55);box-shadow:inset 0 0 30px rgba(227,181,88,.15),0 0 30px rgba(0,0,0,.6)}.hdRing .qbTime{font-size:12cqw}
 .hdBtns{gap:2.2cqh}
 .qOv.red{background:radial-gradient(ellipse at 50% 50%,rgba(20,4,8,.92) 35%,rgba(90,10,18,.95) 100%)}
-.hsCard{width:52cqw;aspect-ratio:420/600;perspective:900px}.hsIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:hsFlip 1.1s .6s cubic-bezier(.3,.1,.2,1) both}
-.hsIn img{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;backface-visibility:hidden;box-shadow:0 12px 30px rgba(0,0,0,.8)}.hsIn .f{transform:rotateY(180deg)}
+.hsCard{position:relative;width:66cqw;aspect-ratio:420/600;perspective:900px}.hsIn{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:hsFlip 1.1s .6s cubic-bezier(.3,.1,.2,1) both}
+.hsIn>img,.hsIn>.f{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;backface-visibility:hidden;box-shadow:0 0 0 2px rgba(200,40,40,.7),0 12px 30px rgba(0,0,0,.8)}.hsIn .f{transform:rotateY(180deg);overflow:hidden;container-type:inline-size}
+.hsF>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hsT{position:absolute;left:5%;right:5%;bottom:5%;text-align:center;font-family:var(--display);font-size:11cqw;line-height:1.2;color:#ffe9b8;text-shadow:0 0 1px #000,0 2px 2px rgba(0,0,0,.8),0 0 14px rgba(255,40,30,.55)}
+.hsIn{z-index:2}.hsAura{position:absolute;inset:-16% -22%;z-index:0;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(255,90,30,.95) 52%,rgba(160,0,10,.75) 68%,rgba(10,0,0,.6) 82%,transparent 96%);filter:blur(12px);opacity:0;animation:hsAuraIn 1.2s 1.2s ease-out forwards,hsPulse 3.4s 2.4s ease-in-out infinite alternate}
+.hsAura.b{inset:-9% -15%;border-radius:46% 54% 42% 58%;background:conic-gradient(from 0deg,rgba(0,0,0,.9),rgba(255,80,20,.85) 9%,rgba(0,0,0,.85) 20%,rgba(200,20,10,.8) 31%,rgba(0,0,0,.9) 43%,rgba(255,110,30,.8) 55%,rgba(10,0,0,.9) 67%,rgba(220,30,10,.8) 80%,rgba(0,0,0,.9));filter:blur(16px);animation:hsAuraIn 1.4s 1.3s ease-out forwards,hsSpin 9s linear infinite}
+@keyframes hsAuraIn{to{opacity:1}}@keyframes hsPulse{from{transform:scale(.95)}to{transform:scale(1.07)}}@keyframes hsSpin{to{transform:rotate(360deg)}}
 @keyframes hsFlip{from{transform:rotateY(0) scale(.85)}to{transform:rotateY(180deg) scale(1)}}
 .qOv.hs .qoLow{animation:fadeIn .5s 1.5s both}.qOv.hs:not(.red) .qoLow{animation-delay:.2s}
 .hpRoles{display:flex;flex-wrap:wrap;justify-content:center;gap:3cqh 4cqw;max-width:88cqw}.hpRoles button{background:none;border:0;padding:0;cursor:pointer;width:24cqw;display:flex;flex-direction:column;align-items:center;gap:6px;color:#f1e2bf;font-family:var(--display);font-size:14px;animation:qoDrop .6s calc(.1s + var(--k)*.08s) cubic-bezier(.25,1.45,.45,1) both}.hpRoles img{width:20cqw;height:20cqw;border-radius:50%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
@@ -749,7 +759,12 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qCard{position:absolute;z-index:7;right:-8cqw;top:81.5cqh;width:25cqw;aspect-ratio:420/600;transform:rotate(-22deg);border-radius:8px;overflow:hidden;box-shadow:0 -4px 14px rgba(0,0,0,.65);cursor:pointer;transition:transform .25s;touch-action:none;-webkit-touch-callout:none;user-select:none}
 .qCard img{width:100%;height:100%;display:block;pointer-events:none}.qCard.press{transform:rotate(-18deg) translateY(-10px)}
 .qUp{position:absolute;inset:0;z-index:12}.qUp .nDark{animation:fadeIn .3s both}.qUp .nFlip{animation:qRise .45s cubic-bezier(.2,.9,.3,1) both}
-@keyframes qRise{from{opacity:0;transform:translate(10%,60%) rotate(-16deg) scale(.6)}}
+@keyframes qRise{from{opacity:0;transform:translate(70%,95%) rotate(-24deg) scale(.4)}}
+.qUp{pointer-events:none}.qUp .nFlip{pointer-events:auto}.qUp:not(.fr) .nFlip{top:46%}.qUp .nFlip{transition:top .45s cubic-bezier(.3,.1,.25,1)}
+.qUp.fr .nLow{animation:fadeIn .4s .55s both}
+.qUp.down .nFlip{animation:qDown .45s cubic-bezier(.55,0,.8,.45) forwards!important}.qUp.down .nSide,.qUp.down .nLow{transition:opacity .2s;opacity:0}
+@keyframes qDown{to{opacity:0;transform:translate(70%,95%) rotate(-24deg) scale(.4)}}
+.qCard.up{opacity:0;transition:opacity .2s}
 .qPlay{position:absolute;inset:0;z-index:8;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:flex-start;gap:14px 22px;padding:0 8cqw;background:radial-gradient(closest-side,rgba(8,4,12,.72),rgba(8,4,12,.45));animation:fadeIn .3s both}
 .qpc{width:30cqw;max-width:130px;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .2s}
 .qpc img{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:0 6px 12px rgba(0,0,0,.7)}.qpc.on{transform:translateY(-14px)}.qpc.on img{box-shadow:0 0 0 3px #ffe3a0,0 0 22px rgba(255,214,120,.6),0 10px 18px rgba(0,0,0,.7)}
@@ -766,24 +781,35 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qtn span{display:block;padding:.15em .6em;border-radius:999px;background:rgba(10,5,2,.38);box-shadow:inset 0 0 0 1px rgba(255,227,160,.35)}
 .qtn.on span{color:#ffe3a0;box-shadow:inset 0 0 0 1.5px #e3b558,0 0 12px rgba(227,181,88,.5)}
 .qtS{height:var(--tk);width:auto;margin:-3cqw 0;filter:drop-shadow(0 3px 3px rgba(0,0,0,.7));animation:qtDrop .45s cubic-bezier(.3,1.5,.5,1) both}.qtS.lead{height:calc(var(--tk)*1.5)}
+.qtList .qtn{margin-inline:calc(var(--tk)*.32)}.qtn .qtS.shield,.qtn .qtS.magic{position:absolute;top:calc(50% - var(--tk)/2);margin:0;z-index:2;pointer-events:none}.qtn .qtS.shield{right:calc(var(--tk)*-.5)}.qtn .qtS.magic{right:calc(var(--tk)*-1.05)}.qtList .qtn.mg{margin-inline-start:calc(var(--tk)*.85)}
 @keyframes qtDrop{from{opacity:0;transform:translateY(-70%) scale(1.7) rotate(-25deg)}to{transform:rotate(-8deg)}}
 .qPile{position:relative;width:80cqw;height:16cqh;flex:none}
 .qpT{position:absolute;width:19cqw;height:19cqw;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 4px rgba(0,0,0,.65));animation:qPileIn .5s cubic-bezier(.3,1.3,.5,1) both}
 @keyframes qPileIn{from{opacity:0;transform:translate(-50%,-90%) scale(1.5) rotate(calc(var(--r) - 40deg))}}
 .qpT.flip{perspective:600px;filter:none;animation:none}.qpT.flip img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;filter:drop-shadow(0 4px 4px rgba(0,0,0,.65))}
-.qpT.flip .b{animation:qpB .5s var(--d) both}.qpT.flip .f{transform:rotateY(180deg);animation:qpF .5s var(--d) both}
-@keyframes qpB{to{transform:rotateY(180deg)}}@keyframes qpF{to{transform:rotateY(0)}}
+.qpT.flip .b{animation:qpB 1.15s var(--d) both}.qpT.flip .f{transform:rotateY(180deg);animation:qpF 1.15s var(--d) both}
+@keyframes qpB{0%{transform:none}20%{transform:translateY(-3%) rotate(-3deg)}32%{transform:translateY(-3%) rotate(3deg)}48%{transform:translateY(-14%) scale(1.14)}100%{transform:rotateY(180deg)}}@keyframes qpF{0%,48%{transform:translateY(-14%) scale(1.14) rotateY(180deg)}100%{transform:rotateY(0)}}
 .qRes{animation:fadeIn .4s var(--t) both}.qRes.ok{color:#9fe3e6}.qRes.f{color:#ff8f9e}
-.qtk{position:absolute;height:var(--tk);width:auto;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 4px rgba(0,0,0,.65));animation:qPop .4s both}.qtk.tok-lead{height:calc(var(--tk)*1.5)}
+.qtk{position:absolute;height:var(--tk);width:auto;transform:translate(-50%,-50%) rotate(var(--r));filter:drop-shadow(0 4px 4px rgba(0,0,0,.65));animation:qPop .4s both}.qtk.tok-lead,.qtk.tok-magic{height:calc(var(--tk)*1.5)}.qtk.tok-shield,.qtk.tok-vet{height:calc(var(--tk)*1.25)}
 .qOv{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:6cqh 0 7cqh;background:rgba(6,3,10,.9);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:fadeIn .35s both}
 .qoBox{display:flex;flex-direction:column;align-items:center;gap:2.5cqh}
 .qoT,.qoL{border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1cqh;animation:qoDrop .7s calc(.15s + var(--k,0)*.22s) cubic-bezier(.25,1.45,.45,1) both;transition:transform .25s,opacity .25s,filter .25s}
 .qoT img{width:62.5cqw;aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.75))}
 .qoL img{width:40cqw;filter:drop-shadow(0 10px 14px rgba(0,0,0,.75))}.qoL span{font-family:var(--display);font-size:19px;color:#ffe3a0;text-shadow:0 2px 3px #000}
-.qoT.on,.qoL.on{transform:scale(1.06)}.qoT.on img{box-shadow:0 0 0 4px #ffe3a0,0 0 30px rgba(255,214,120,.7)}.qoL.on img{filter:drop-shadow(0 0 14px rgba(255,214,120,.8)) drop-shadow(0 10px 14px rgba(0,0,0,.75))}
+.qoT.on,.qoL.on{transform:scale(1.06)}.qoT.on img{box-shadow:0 0 0 4px #ffe3a0,0 0 30px rgba(255,214,120,.7)}.dRow{display:flex;direction:ltr;align-items:center;justify-content:center;gap:7cqw;margin-left:4cqw}.dRow .qbTime{margin:0}.dRow .dEnd{transform:scale(1.14);margin:0}
+.qoL.on img{filter:drop-shadow(0 0 7px rgba(255,214,120,.4)) drop-shadow(0 10px 14px rgba(0,0,0,.75))}.qoL.on.g img{filter:drop-shadow(0 0 7px rgba(95,208,214,.42)) drop-shadow(0 10px 14px rgba(0,0,0,.75))}.qoL.on.e img{filter:drop-shadow(0 0 7px rgba(240,90,130,.42)) drop-shadow(0 10px 14px rgba(0,0,0,.75))}
 .qoT.off,.qoL.off{opacity:.45;transform:scale(.94)}.qoT.dis,.qoL.dis{cursor:default;filter:grayscale(.9) brightness(.45)}
 .qoL.show img{width:52cqw}
 @keyframes qoDrop{from{opacity:0;transform:translateY(-110cqh) rotate(-18deg)}70%{opacity:1}}
+.qPickW .qoBox{gap:2cqh}.qPickW .qoT img{width:46cqw}.qPickW .qoLow{min-height:13cqh}
+.qoT{position:relative}.qoMg{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.4);border-radius:50%;pointer-events:none;opacity:0;animation:qoMgIn 1.1s calc(.55s + var(--k,0)*.22s) ease-out both}
+.qoT.s .qoMg{background:radial-gradient(circle,rgba(255,226,120,.55) 0%,rgba(255,200,80,.22) 35%,rgba(255,200,80,0) 62%)}
+.qoT.f .qoMg{background:radial-gradient(circle,rgba(255,60,90,.55) 0%,rgba(200,30,70,.22) 35%,rgba(200,30,70,0) 62%)}
+@keyframes qoMgIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}35%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+.qoT.on .qoMg{animation:qoMgOn 1.6s ease-in-out infinite alternate;opacity:.9;transform:translate(-50%,-50%) scale(.95)}
+@keyframes qoMgOn{from{opacity:.55;transform:translate(-50%,-50%) scale(.88)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+.qoT img{position:relative}
+.qoT.on img{box-shadow:none!important}
 .qoLow{min-height:16cqh;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:1.5cqh;text-align:center}
 .qoHead{margin-top:-2cqh}
 .qbW .w2r{align-self:stretch;display:flex;align-items:center;gap:4cqw;text-align:right}
@@ -793,7 +819,9 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .w2hr{align-self:stretch;height:1px;background:linear-gradient(90deg,transparent,rgba(227,181,88,.55),transparent);margin:1cqh 0}
 .qbW .w2res{display:flex;justify-content:center;gap:3cqw}.qbW .w2res img{width:15cqw;height:15cqw;filter:drop-shadow(0 3px 5px rgba(0,0,0,.6));animation:qPop .35s calc(.3s + var(--k)*.15s) both}
 .qbW .w2q{align-self:stretch;display:grid;grid-template-columns:19cqw repeat(4,1fr);align-items:center;gap:1.5cqw;padding:.6cqh 0}
-.qbW .w2q+.w2q{border-top:1px solid rgba(227,181,88,.22);padding-top:1.6cqh}
+.qbW .w2q+.w2q{position:relative;margin-top:1cqh;padding-top:2.2cqh}.qbW .w2q+.w2q::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(227,181,88,.55),transparent)}
+.qbW .wLine{align-self:center;width:62%;height:2px;margin:-6px 0 1.4cqh;background:linear-gradient(90deg,transparent,#e3b558 18%,#f6d27a 50%,#e3b558 82%,transparent);box-shadow:0 0 6px rgba(227,181,88,.45)}
+.wGuess.wBot{top:auto;bottom:118px;left:50%;margin-left:-25.5px}.wGuess.wBot img{width:51px;height:51px;display:block}
 .qbW .w2qt{font-family:var(--display);font-size:4.8cqw;color:#ffe3a0;text-align:right;line-height:1.3}
 .qbW .w2c{display:flex;flex-direction:column;align-items:center;gap:.6cqh;min-height:16cqw}.qbW .w2c .w2t{height:11cqw}.qbW .w2c small{font-family:var(--body);font-size:9.5px;line-height:1.3;color:rgba(241,226,191,.82)}
 .qbW .w2cr{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:2cqw;direction:ltr}
@@ -832,7 +860,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .wqR{position:absolute;inset:3px;width:38px;height:38px}.qbW .wqL{position:absolute;top:-14px;left:50%;width:20px;height:20px;transform:translateX(-50%);z-index:1}.qbW .wqM{position:absolute;bottom:-6px;left:-6px;width:20px;height:20px}
 .wGuess{position:absolute;top:48px;left:75px;width:51px;z-index:60;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;background:none;border:0;cursor:pointer;color:#f1e2bf;font-family:var(--display);font-size:12px;white-space:nowrap;filter:drop-shadow(0 2px 3px rgba(0,0,0,.8));animation:wgIn .4s ease-out .3s both}
 .wGuess svg{width:51px;height:51px;fill:none;stroke:#f1e2bf;stroke-width:3.2;stroke-linecap:round}.wGuess svg .q{stroke-width:2.8}.wGuess svg .d{fill:#f1e2bf;stroke:none}
-.qbLob:has(.wGuess) .qIc[data-act="qbTrophy"]{visibility:hidden}
+.qbLob:has(.wGuess:not(.wBot)) .qIc[data-act="qbTrophy"]{visibility:hidden}
 .wGuess.off{opacity:.3;cursor:default}.wGuess em{position:absolute;top:0;right:-2px;width:11px;height:11px;border-radius:50%;background:#5fd0d6}.wGuess em.e{background:#ff6a7e}
 @keyframes wgIn{from{opacity:0;transform:scale(.8)}}
 .qbW .wGs{display:flex;gap:18px;justify-content:center}.qbW .wGs button,.qbW .wRoles button{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#f1e2bf;font-family:var(--display);font-size:13px;opacity:.6;transition:opacity .2s,transform .2s}
@@ -843,7 +871,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qbW .wsh{font-family:var(--display);font-size:16px;color:#ffe3a0;margin-top:12px;padding-bottom:4px;border-bottom:1px solid rgba(227,181,88,.28)}.qbW .wsh:first-child{margin-top:0}
 .qbW .wHelp{position:absolute;top:14px;left:14px;width:51px;height:51px;padding:0;border:0;background:none}.qbW .wHelp img{width:100%;height:100%}
 .qbW .wsr{display:flex;justify-content:space-between;font-family:var(--display);font-size:14px;color:#f7e9c8}.qbW .wsr b{font-weight:normal;color:#9fe3e6;direction:ltr}.qbW .wsr b.m{color:#ff8f9e}
-.qbW .wHelp{display:flex;flex-direction:column;gap:8px;text-align:right}
+.wHelp.wTop{position:absolute;top:48px;left:14px;width:51px;height:51px;z-index:60;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7));animation:wgIn .4s ease-out .3s both}.wHelp.wTop img{width:100%;height:100%;display:block}.qbW .wSub{margin-top:-4px;text-align:center}
 .qbW .tmIn{position:relative;max-height:78cqh;overflow:auto}
 
 /* revealer reveal */
@@ -903,6 +931,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .endS .qbW .w2res img{width:11cqw;height:11cqw}
 .endS .qbW .eFin{align-self:stretch;display:flex;flex-direction:column;gap:1cqh;text-align:center}
 @media (min-width:761px){header.top{display:none}body{padding-block:12px}.phoneCol{top:12px}}
+.must{color:#f2c75c;font-weight:inherit}
 </style>
 
 <header class="top" dir="rtl">
@@ -945,7 +974,7 @@ const ROLES={
  revealer:{n:'افشاگر',s:'e',img:['revealer'],d:'پس از سومین شکست، هویت خود را آشکار می‌کند.'}
 };
 const CARD_D={servant:'',minion:''};
-const cardText=r=>r in CARD_D?CARD_D[r]:ROLES[r].d;
+const MUST=t=>(t||'').replace(/باید/g,'<b class="must">باید</b>');const cardText=r=>MUST(r in CARD_D?CARD_D[r]:ROLES[r].d);
 const S4=['servant','servant'];
 const SETUP={
  base:{4:[...S4,'morgana','scion'],5:[...S4,'servant','morgana','scion'],6:[...S4,'servant','minion','morgana','changeling'],7:[...S4,'servant','duke','minion','morgana','changeling'],8:[...S4,...S4,'duke','minion','morgana','changeling'],9:[...S4,...S4,'duke','archduke','minion','morgana','changeling'],10:[...S4,...S4,'duke','archduke','minion','minion','morgana','changeling']},
@@ -958,7 +987,7 @@ const MAXC={servant:6,minion:3};
 const ROLE_ORDER=['servant','cleric','duke','archduke','youth','troublemaker','apprentice','arthur','minion','morgana','scion','changeling','hunter','trickster','brute','lunatic','mutineer','revealer'];
 const MINP={troublemaker:6,trickster:6,brute:7,arthur:7,revealer:7};
 /* official line-ups: base, booklet recommended, director's cut (نسخه‌ی طراح), unknown roles */
-const SRC_T={base:'نقش‌های پایه',opt:'پیشنهاد دفترچه',dc:'نسخه‌ی طراح',unk:'نقش‌های ناشناس',mix:'ترکیب پیشنهادی'};
+const SRC_T={base:'نقش‌های پایه',opt:'پیشنهاد دفترچه',dc:'نسخه‌ی طراح',unk:'نقش‌های ناشناس',mix:'ترکیب دلخواه'};
 function dcList(n,x){const M=k=>Array(k).fill('minion');return({4:['servant','cleric','youth','morgana','hunter'],5:['servant','cleric','youth',...M(1),'morgana','hunter'],6:['cleric',x,'duke',...M(1),'morgana','hunter'],7:['cleric',x,'duke',...M(2),'morgana','hunter'],8:['servant','cleric',x,'duke',...M(2),'morgana','hunter'],9:['servant','cleric',x,'archduke',...M(3),'morgana','hunter'],10:['servant','cleric',x,'duke','archduke',...M(3),'morgana','hunter']})[n];}
 function officials(n){const o=[];if(SETUP.base[n])o.push({l:SETUP.base[n],src:'base'});if(SETUP.opt[n])o.push({l:SETUP.opt[n],src:'opt'});
   if(n<=5)o.push({l:dcList(n),src:'dc',drop:1});else if(n<=10){o.push({l:dcList(n,'youth'),src:'dc'});o.push({l:dcList(n,'troublemaker'),src:'dc'});}
@@ -1056,7 +1085,7 @@ function nightScreen(){const v=G.view,p=P(v),r=ROLES[p.role],open=ui.open===v&&!
   let low;
   if(p.ready)low=`<div class="nMsg stdNote">آماده‌ای. منتظر بقیه‌ی بازیکنان… (${fa(nr)} از ${fa(G.n)})</div>`;
   else if(!open)low=`<div class="nMsg stdNote">برای دیدن نقش خود مطمئن شوید کسی صفحه‌ی گوشی شما را نمی‌بیند و کارت را لمس کنید.</div>`;
-  else low=`<div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${(s==='e'&&p.role!=='revealer'||inf.mates.length)&&s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join('، '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:''}${inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>x.n?`<div class="nInfo" style="--kc:${x.c}"><b>${esc(x.n)}</b> <span>${esc(x.r)}</span></div>`:`<div class="nInfo" style="--kc:${x.c}"><span>${esc(x.t)}</span></div>`).join('')}</div>`:''}<div class="nGap"></div><button class="rOk wide nOk" data-act="ready">${RBTN}<span>دیدم، آماده‌ام</span></button></div>`;
+  else low=`<div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${(s==='e'&&p.role!=='revealer'||inf.mates.length)&&s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join(' - '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:''}${inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>x.n?`<div class="nInfo" style="--kc:${x.c}"><b>${esc(x.n)}</b> <span>${esc(x.r)}</span></div>`:`<div class="nInfo" style="--kc:${x.c}"><span>${esc(x.t)}</span></div>`).join('')}</div>`:''}<div class="nGap"></div><button class="rOk wide nOk" data-act="ready">${RBTN}<span>دیدم، آماده‌ام</span></button></div>`;
   return `<div class="lob tf night ${open?'isOpen':''}"><div class="orbBox"><div class="orb" style="--f:1;--t:1"><div class="pg pw" style="--k:1"><img class="tb" src="img/pg-2.webp" alt=""></div><div class="pg po" style="--k:1">${crownHTML(G.leader,0)}</div></div><img class="rim" src="img/rim.webp" alt=""></div>
   <div class="nDark"></div><div class="nBurst"></div><img class="nMist m1" src="img/night-mist.webp" alt=""><img class="nMist m2" src="img/night-mist.webp" alt=""><img class="nMist m3" src="img/night-mist.webp" alt="">
   <div class="nFlip" data-act="flip"><div class="nIn ${open?'open':''}"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard ${s}"><img class="bcImg" src="img/c-${p.role}.jpg" alt="${r.n}"><i class="bcShade"></i><img class="bcEmb ${s}" src="img/emb-${s}.webp" alt=""><div class="bcTxt"><b>${r.n}</b></div></div></div></div>
@@ -1246,6 +1275,8 @@ function picker(list,selected,dis,act){
 const ids=()=>G.players.map(p=>p.id);
 
 /* ---------- screens ---------- */
+const X_POOL=['apprentice','archduke','arthur','brute','changeling','cleric','duke','hunter','lunatic','minion','morgana','mutineer','revealer','scion','servant','trickster','troublemaker','youth'];
+function introChars(){if(!ui.iCh){const a=X_POOL.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}ui.iCh=a.slice(0,3);}return ui.iCh;}
 function introScreen(){
   const skip=ui.introDone?'done':'';
   const em=Array.from({length:22},(_,k)=>`<i style="--x:${(k*53)%100}%;--d:${(k*0.37)%4}s;--t:${5+(k%5)}s;--s:${2+(k%3)}px"></i>`).join('');
@@ -1254,9 +1285,7 @@ function introScreen(){
     <img class="L bg" src="img/i-grad.jpg" alt="">
     <img class="L castle" src="img/i-castle.webp" alt="">
     <div class="mist m1"></div>
-    <img class="L mage" src="img/i-mage.webp" alt="">
-    <img class="L knight" src="img/i-knight.webp" alt="">
-    <img class="L merlin" src="img/i-merlin.webp" alt="">
+    ${introChars().map((r,k)=>`<img class="L ${['mage','merlin','knight'][k]} xc" src="img/x-${r}.webp" alt="">`).join('')}
     <div class="L titleW"><img src="img/i-title.webp" alt="Avalon Quest"></div>
     <div class="mist m2"></div><div class="shade"></div><div class="mist m3"></div>
     <button class="sndBtn" data-act="snd" aria-label="صدا">${V.introSnd?'🔊':'🔇'}</button>
@@ -1274,7 +1303,7 @@ function roleSummary(){const c=countsOf(roleList());
 function timerTxt(){const t=G.timers;return `صحبت هر بازیکن: ${t.talk.on?fa(t.talk.s)+' ثانیه':'خاموش'} · فرمانده: ${t.lead.on?fa(t.lead.s)+' ثانیه':'خاموش'}`;}
 function timerRow(k,label){const t=G.timers[k];return `<div class="trow ${t.on?'':'off'}"><button class="tg ${t.on?'on':''}" data-act="tmOn" data-v="${k}">${t.on?'روشن':'خاموش'}</button><span class="tl">${label}</span><div class="rpc"><button data-act="tm-" data-v="${k}" ${t.on?'':'disabled'}>−</button><b>${fa(t.s)}<small> ثانیه</small></b><button data-act="tm+" data-v="${k}" ${t.on?'':'disabled'}>+</button></div></div>`;}
 function rolePicker(){const c=G.custom,chk=customCheck();
-  const row=r=>{const k=c[r]||0,mx=MAXC[r]||1,R=ROLES[r];return `<div class="rp ${k?'on':''}"><img src="img/${R.img[0]}.jpg" alt=""><div class="rpt"><b>${R.n}</b><span>${R.d}</span></div>${mx>1?`<div class="rpc"><button data-act="rc-" data-v="${r}" ${k?'':'disabled'}>−</button><b>${fa(k)}</b><button data-act="rc+" data-v="${r}" ${k<mx?'':'disabled'}>+</button></div>`:`<button class="rpt-tg" data-act="rc" data-v="${r}">${k?'✓':'+'}</button>`}</div>`};
+  const row=r=>{const k=c[r]||0,mx=MAXC[r]||1,R=ROLES[r];return `<div class="rp ${k?'on':''}"><img src="img/${R.img[0]}.jpg" alt=""><div class="rpt"><b>${R.n}</b><span>${MUST(R.d)}</span></div>${mx>1?`<div class="rpc"><button data-act="rc-" data-v="${r}" ${k?'':'disabled'}>−</button><b>${fa(k)}</b><button data-act="rc+" data-v="${r}" ${k<mx?'':'disabled'}>+</button></div>`:`<button class="rpt-tg" data-act="rc" data-v="${r}">${k?'✓':'+'}</button>`}</div>`};
   const grp=(s,t)=>`<div class="rph ${s}">${t}</div>`+ROLE_ORDER.filter(r=>ROLES[r].s===s).map(row).join('');
   return `<div class="rpsum"><span class="g">خیر ${fa(chk.g)}</span><span class="e">شر ${fa(chk.e)}</span><span>از ${fa(G.n)}</span><button class="btn sm" data-act="rcReset">پیشنهاد دفترچه</button></div>${grp('g','جبهه‌ی خیر')}${grp('e','سپاهیان شر')}${chk.errs.map(x=>`<p class="rperr">${x}</p>`).join('')}${chk.warn?`<p class="rpwarn">${chk.warn}</p>`:''}`;}
 
@@ -1486,13 +1515,13 @@ function vfxInit(){const box=document.getElementById('vfx');if(box.querySelector
   box.innerHTML='<video id="tv" src="img/travel.mp4" playsinline preload="auto"></video><div id="vcode"></div>';}
 function leaveIntro(mode){const ib=document.querySelector('.ibt');if(ib)ib.classList.add('out');
   vfxInit();const tv=document.getElementById('tv');tv.muted=!V.introSnd;tv.currentTime=0;
-  setTimeout(()=>{introAudio.pause();vfxStart(mode);},460);}
+  setTimeout(()=>{introAudio.pause();vfxStart(mode);},370);}
 function vfxStart(mode){
   const box=document.getElementById('vfx'),tv=document.getElementById('tv');VX={mode};
   box.className='on';requestAnimationFrame(()=>box.classList.add('show'));
   tv.onended=()=>vfxEnd(mode==='join'?1:0);
-  tv.play().catch(()=>{tv.muted=true;tv.play().catch(()=>{});});
-  setTimeout(()=>{G.phase='travel';ui={};render();},320);
+  tv.playbackRate=1.25;tv.preservesPitch=true;tv.play().catch(()=>{tv.muted=true;tv.play().catch(()=>{});});
+  setTimeout(()=>{G.phase='travel';ui={};render();},256);
   if(mode==='join'){const chk=()=>{if(VX.mode!=='join')return;if(tv.currentTime>=PAUSE_A){tv.pause();codeBox();}else requestAnimationFrame(chk)};requestAnimationFrame(chk);}
 }
 function codeBox(){const el=document.getElementById('vcode');
@@ -1500,14 +1529,14 @@ function codeBox(){const el=document.getElementById('vcode');
   const inp=document.getElementById('vin'),sp=el.querySelectorAll('.jcode span');inp.focus();
   inp.oninput=()=>{const c=inp.value.replace(/\D/g,'').slice(0,4);inp.value=c;
     sp.forEach((s,k)=>{s.textContent=fa(c[k]||'');s.classList.toggle('cur',k===c.length);s.classList.toggle('fill',k<c.length);});
-    if(c.length===4){if(c===ROOM){el.querySelector('.vc').classList.add('ok');setTimeout(()=>{el.innerHTML='';document.getElementById('tv').play().catch(()=>{});},350);}
+    if(c.length===4){if(c===ROOM){el.querySelector('.vc').classList.add('ok');setTimeout(()=>{el.innerHTML='';const t=document.getElementById('tv');t.playbackRate=1.25;t.play().catch(()=>{});},350);}
       else{const v=document.getElementById('vc');v.classList.remove('bad');void v.offsetWidth;v.classList.add('bad');inp.disabled=true;
         setTimeout(()=>{inp.disabled=false;inp.value='';inp.oninput();inp.focus();},500);}}};
 }
 const LOBBY_IMG=['t-s1.jpg','t-s2.jpg','t-s3.jpg','o-hourglass.webp','o-hourglass-crown.webp','o-cards.webp','o-book.webp','o-seal.webp'].map(f=>{const im=new Image();im.src='img/'+f;return im;});
 function vfxEnd(view){G.phase='lobby';G.view=view;ui={sec:0};render();const box=document.getElementById('vfx');
   const imgs=[...document.querySelectorAll('.lob img')].map(i=>i.decode?i.decode().catch(()=>{}):0);
-  Promise.race([Promise.all(imgs),new Promise(r=>setTimeout(r,1500))]).then(()=>{box.classList.add('fade');setTimeout(()=>{box.className='';VX={};},380);});}
+  Promise.race([Promise.all(imgs),new Promise(r=>setTimeout(r,1500))]).then(()=>{box.classList.add('fade');setTimeout(()=>{box.className='';VX={};},300);});}
 function vkey(){}function vfxAbort(){}
 
 /* ---------- hand-inked timer window ---------- */
@@ -1516,12 +1545,13 @@ const CK_SVG=`<svg viewBox="0 0 44 44" aria-hidden="true"><g filter="url(#ink)" 
 const ARR=d=>`<svg viewBox="0 0 30 22" aria-hidden="true"><path d="${d?'M4 5 L26 4 L15 19 Z':'M4 18 L15 3 L26 17 Z'}" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" filter="url(#ink)"/></svg>`;
 const RBTN='';
 const TBOX='<svg class="tbg" viewBox="0 0 100 52" preserveAspectRatio="none" aria-hidden="true"><path d="M5 7 L91 2.5 L97 43 L10 49 L3 30 Z" fill="var(--boxf,rgba(255,248,225,.45))" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" filter="url(#ink)"/></svg>';
+const SPK_SVG=`<svg viewBox="0 0 44 44" aria-hidden="true"><g filter="url(#ink)" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17 L13 16.5 L23 8 L22.5 36 L13 28 L6.5 27.5 Z" fill="currentColor" fill-opacity=".18"/><g class="wv"><path d="M28 16 C31 19 31 25 28 28"/><path d="M32.5 11.5 C38.5 17 38.5 27 32.5 32.5"/></g><g class="mx"><path d="M29 16 L39 28"/><path d="M39 16 L29 28"/></g></g></svg>`;
 function timerModal(host){const t=G.timers;
   const row=(k,label,ic)=>`<div class="trw ${t[k].on?'':'off'}" data-k="${k}">
     <button class="ck ${t[k].on?'on':''}" ${host?`data-act="tmOn" data-v="${k}"`:'disabled'} aria-label="فعال">${CK_SVG}</button>
     <span class="tlb">${label}</span>
     <div class="tval"><div class="tbox">${TBOX}<b>${fa(t[k].s)}</b><small>ثانیه</small></div>
-    ${host?`<div class="arr"><button data-act="tm+" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="بیشتر">${ARR(0)}</button><button data-act="tm-" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="کمتر">${ARR(1)}</button></div>`:''}</div></div>`;
+    ${host?`<div class="arr"><button data-act="tm+" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="بیشتر">${ARR(0)}</button><button data-act="tm-" data-v="${k}" ${t[k].on?'':'disabled'} aria-label="کمتر">${ARR(1)}</button></div>`:''}<button class="tsnd ${t[k].snd===false?'mute':''}" ${host?`data-act="tmSnd" data-v="${k}"`:'disabled'} aria-label="هشدار اتمام وقت">${SPK_SVG}</button></div></div>`;
   const st=sheetSt();const sm=V.mfx==='smoke';
   return `${sm?`<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div>`:`<div class="mBg${st}" data-act="lsheetClose"></div>`}<div class="tmodal${st}${sm?' dark':''}"><div class="tmIn">
     <div class="tmHead">زمان‌بندی صحبت</div>
@@ -1531,7 +1561,7 @@ function timerModal(host){const t=G.timers;
     <button class="tmOk" data-act="lsheetClose">${TBOX}<span>تأیید</span></button></div></div>`;
 }
 
-function tmRow(k){const r=document.querySelector(`.trw[data-k="${k}"]`);if(!r)return;const t=G.timers[k];
+function tmRow(k){const r=document.querySelector(`.trw[data-k="${k}"]`);if(!r)return;const t=G.timers[k];const sp=r.querySelector('.tsnd');if(sp)sp.classList.toggle('mute',t.snd===false);
   r.classList.toggle('off',!t.on);r.querySelector('.ck').classList.toggle('on',t.on);r.querySelector('.tbox b').textContent=fa(t.s);
   r.querySelectorAll('.arr button').forEach(b=>b.disabled=!t.on);}
 /* ---------- role selection (tokens, compositions, big card) ---------- */
@@ -1545,10 +1575,11 @@ function sideRemovals(base,side,need,prot){
   const g1=Math.min(need,gen);combos(spec,need-g1).forEach(c=>out.push([...Array(g1).fill(GEN[side]),...c]));
   for(let g=g1-1;g>=0;g--)combos(spec,need-g).forEach(c=>out.push([...Array(g).fill(GEN[side]),...c]));
   return out;}
-function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||G.roleSel||[];const off=officials(n);if(!S.length)return off;
+function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||G.roleSel||[];const off=officials(n);if(!S.length)return off.filter(c=>c.l.every(r=>base.includes(r)||r==='servant'||r==='minion'));
   const out=[],key=c=>[...c.l].sort().join()+'|'+(c.drop||0);const add=c=>{if(!out.some(o=>key(o)===key(c)))out.push(c)};
   const need=countsOf(S);
-  off.filter(c=>{const k=countsOf(c.l);return Object.keys(need).every(r=>(k[r]||0)>=need[r]);})
+  const okR=new Set([...base,...S,'servant','minion']);
+  off.filter(c=>{const k=countsOf(c.l);return c.l.every(r=>okR.has(r))&&Object.keys(need).every(r=>(k[r]||0)>=need[r]);})
      .sort((a,b)=>a.l.filter(r=>!base.includes(r)).length-b.l.filter(r=>!base.includes(r)).length).forEach(add);
   const prot=[...S,'morgana'];if(S.includes('scion'))prot.push('morgana');if(base.includes('archduke'))prot.push('duke');
   const rg=sideRemovals(base,'g',S.filter(r=>ROLES[r].s==='g').length,prot),re=sideRemovals(base,'e',S.filter(r=>ROLES[r].s==='e').length,prot);
@@ -1563,13 +1594,13 @@ function rolesModal(host){
   const ord=ROLE_ORDER.filter(r=>cnt[r]);
   const opts=optRoles(),rec=recRoles(G.n);
   const oTok=r=>{const on=S.includes(r),ok=on||comps([...S,r]).length>0;return `<div class="ow ${on?'on':''} ${ok?'':'na'}">${tokStack(r,1,host&&ok?`data-act="optTog" data-v="${r}"`:'')}</div>`};
-  const og=opts.filter(r=>ROLES[r].s==='g'),oe=opts.filter(r=>ROLES[r].s==='e');
+  const sOn=(a,b)=>S.includes(b)-S.includes(a);const og=opts.filter(r=>ROLES[r].s==='g').sort(sOn),oe=opts.filter(r=>ROLES[r].s==='e').sort(sOn);
   const info=cc.drop?`${fa(G.n)} بازیکن · یک نقش خیر تصادفی کنار می‌رود`:`${fa(G.n)} بازیکن · ${fa(G.n-ev)} خیر · ${fa(ev)} شر`;
   return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal rmodal${st} dark"><div class="tmIn">
-   <div class="rframe" id="rframe"><i class="rfc tl"></i><i class="rfc tr"></i><i class="rfc bl"></i><i class="rfc br"></i><i class="rfm t"></i><i class="rfm b"></i><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی">${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی">${ARR(0)}</button>`:''}</div>
+   <div class="rframe" id="rframe"><i class="rfm t"></i><div class="rmHead">${cs.length>1?`<button class="rarr R" data-act="vi" data-v="-1" aria-label="قبلی" ${vi<=0?'disabled':''}>${ARR(0)}</button>`:''}<div><div class="tmHead" id="rmT">${ttl}</div><small id="rmI">${info}</small></div>${cs.length>1?`<button class="rarr L" data-act="vi" data-v="1" aria-label="بعدی" ${vi>=cs.length-1?'disabled':''}>${ARR(0)}</button>`:''}</div>
    <div class="rgrid" id="rmG">${ord.map(r=>tokStack(r,cnt[r])).join('')}</div>${cs.length>1?`<div class="rdots">${cs.map((_,k)=>`<i class="${k===vi?'on':''}"></i>`).join('')}</div>`:''}</div>
    <p class="tmNote">برای دیدن جزئیات هر نقش، انگشتت را روی آن نگه دار.</p>
-   ${host?`<button class="rOk" data-act="rolesOk">${RBTN}<span>تأیید ترکیب</span></button>`:`<button class="rOk" data-act="lsheetClose">${RBTN}<span>بستن</span></button>`}
+   ${host?`<button class="rOk" data-act="rolesOk">${RBTN}<span>تأیید نقش‌ها</span></button>`:`<button class="rOk" data-act="lsheetClose">${RBTN}<span>بستن</span></button>`}
    ${opts.length?`<div class="rsub">نقش‌های اختیاری</div>${og.length?`<div class="rgrid opt">${og.map(oTok).join('')}</div>`:''}${oe.length?`<div class="rgrid opt">${oe.map(oTok).join('')}</div>`:''}`:''}</div></div>`;
 }
 /* ---------- big card ---------- */
@@ -1583,23 +1614,23 @@ function showCard(r,el){const lob=document.querySelector('.lob');if(!lob)return;
   const d=document.createElement('div');d.className='bc '+(V.cfx==='mg'?'mg':'css');d.style.cssText=`--x:${x}px;--y:${y}px;--cx:${T.left+T.width/2-L.left}px;--cy:${T.top+T.height/2-L.top}px`;
   d.innerHTML=`<div class="bcFog"></div>${cardInner(r)}`;if(V.cfx==='mg'){const bv=burstEl();bv.pause();bv.currentTime=0;d.insertBefore(bv,d.querySelector('.bcCard'));}
   d._t0=performance.now();d.onclick=e=>{e.stopPropagation();if(performance.now()-d._t0>400)hideCard();};
-  lob.appendChild(d);clearTimeout(lob._co);lob._co=setTimeout(()=>{if(d.isConnected&&!d.classList.contains('out'))lob.classList.add('cardOn');},260);
+  lob.appendChild(d);sfx('card');clearTimeout(lob._co);lob._co=setTimeout(()=>{if(d.isConnected&&!d.classList.contains('out'))lob.classList.add('cardOn');},260);
   if(V.cfx==='mg'){BV._live=1;BV.play().catch(()=>{});}
 }
-function hideCard(now){if(BV)BV._live=0;const lob=document.querySelector('.lob');if(lob){clearTimeout(lob._co);lob.classList.remove('cardOn');}document.querySelectorAll('.bc').forEach(d=>{if(now){d.remove();return;}if(d.classList.contains('out'))return;d.classList.add('out');setTimeout(()=>d.remove(),200);});}
+function hideCard(now){if(BV)BV._live=0;const lob=document.querySelector('.lob');if(lob){clearTimeout(lob._co);lob.classList.remove('cardOn');}document.querySelectorAll('.bc').forEach(d=>{if(now){d.remove();return;}if(d.classList.contains('out'))return;sfx('card',0,.7);d.classList.add('out');setTimeout(()=>d.remove(),470);});}
 const CPRE={};function bindRoles(){if(document.querySelector('.rmodal'))warmBurst();const fr=document.getElementById('rframe');if(fr&&!fr._b&&document.querySelectorAll('.rdots i').length){fr._b=1;let x0=null,y0=0;
   fr.addEventListener('pointerdown',e=>{x0=e.clientX;y0=e.clientY;},true);
   fr.addEventListener('pointermove',e=>{if(x0!=null&&Math.abs(e.clientX-x0)>14)document.querySelectorAll('.rmodal [data-role]').forEach(t=>clearTimeout(t._t));},true);
-  fr.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){const n=comps().length;G.vi=((G.vi||0)+(dx>0?1:-1)+n)%n;render();}},true);}
+  fr.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0,dy=e.clientY-y0;x0=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){const n=comps().length,nv=Math.max(0,Math.min(n-1,(G.vi||0)+(dx>0?1:-1)));if(nv!==(G.vi||0)){G.vi=nv;render();}}},true);}
 document.querySelectorAll('.rmodal [data-role]').forEach(el=>{const rr=el.dataset.role;if(!CPRE[rr]){CPRE[rr]=new Image();CPRE[rr].src='img/c-'+rr+'.jpg';}
   el.onpointerdown=e=>{el._lp=false;try{CPRE[rr].decode&&CPRE[rr].decode().catch(()=>{})}catch(x){}warmBurst();clearTimeout(el._t);try{el.setPointerCapture(e.pointerId)}catch(x){}el._t=setTimeout(()=>{el._lp=true;showCard(el.dataset.role,el);},300);};
   el.onpointerup=el.onpointercancel=()=>{clearTimeout(el._t);};
   el.oncontextmenu=e=>e.preventDefault();});}
 function sheetSt(){const now=Date.now();if(!ui.mOpen){ui.mOpen=true;ui.mOpenAt=now;return'';}return now-(ui.mOpenAt||0)>1400?' still':'';}
-function closeSheet(){const wg=document.querySelector('.wGuess');if(wg)wg.classList.add('out');const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.mOpen=false;render();return;}
+function closeSheet(){document.querySelectorAll('.wGuess,.wTop').forEach(wg=>wg.classList.add('out'));const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.mOpen=false;render();return;}
   if(ui.closing)return;ui.closing=true;const tm=document.querySelector('.tmodal');
-  if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-in',fill:'forwards'});}
-  setTimeout(()=>sm.classList.add('closing'),280);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},1160);}
+  if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'});}
+  setTimeout(()=>sm.classList.add('closing'),140);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},580);}
 
 /* ---------- quest board (main game screen) ---------- */
 const QB_PH=['talk','team','magic','quest','result','transition','amuPick','amuCard','amuSee','newRound','discuss','huntDecide','huntShow','hunt','huntRes','lc','lcShow','revShow'];
@@ -1622,7 +1653,7 @@ const QMID=[];function qbRoute(P){const sd=G.rseed||7;let k=0;const rnd=()=>{con
   return out;}
 function qbMap(){const sz=sizes(),P=QPOS[sz.length],cur=G.qi;ui.resSeen=ui.resSeen||0;
   const nodes=sz.map((s,k)=>{const r=G.results[k],[x,y]=P[k];const isCur=!r&&k===cur;
-    const late=G.phase==='result'&&k===G.results.length-1?(1.1+r.cards.length*.6):0;const tok=r?`<img class="qnTok ${k>=ui.resSeen?'drop':''}" style="--r:${(qbSeed(k)*40-20).toFixed(0)}deg;--d:${late.toFixed(2)}s" src="img/tok-${r.ok?'good':'evil'}.webp" alt="">`:'';
+    const late=G.phase==='result'&&k===G.results.length-1?(R_T0+r.cards.length*R_DT+.5):0;const tok=r?`<img class="qnTok ${k>=ui.resSeen?'drop':''}" style="--r:${(qbSeed(k)*12-6).toFixed(0)}deg;--d:${late.toFixed(2)}s" src="img/tok-${r.ok?'good':'evil'}.webp" alt="">`:'';
     return `<div class="qn ${isCur?'cur':''} ${r?'done':''}" style="left:${x}%;top:${y}%" ${r?`data-act="qbQuest" data-i="${k}"`:''}><svg viewBox="0 0 100 100"><path d="M50 6c25 0 44 18 44 44S75 95 50 95 6 76 6 50 26 5 52 6" class="qr1"/><path d="M47 9c24-2 42 17 43 40s-17 43-41 43S9 74 9 50 24 10 47 9" class="qr2"/></svg><b>${fa(s)}</b>${twoFail(k)?'<small class="q2f">دو شکست</small>':''}${tok}</div>`;}).join('');
   const route=qbRoute(P);const amu=(AMU[G.n]||[]).map(k=>{const b=P[k+1];if(!b)return'';const used=G.amuUsed&&G.amuUsed.includes(k);const [x,y]=QMID[k];
     return `<div class="qAmuH" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"><img class="qAmu ${used?'gone':''}" src="img/tok-amulet.webp" alt=""></div>`;}).join('');
@@ -1652,31 +1683,33 @@ function qbRing(sel){const n=G.n,ph=G.phase;const scr=document.querySelector('.s
   return `<div class="qRing"><svg class="qEll" viewBox="0 0 ${W.toFixed(1)} ${H.toFixed(1)}"><rect x=".8" y=".8" width="${(W-1.6).toFixed(1)}" height="${(H-1.6).toFixed(1)}" rx="${(H/2-.8).toFixed(1)}"/></svg>${arr}${lab}<div class="qMid">${qbMid()}</div></div>`;}
 /* ===== stage: everything that happens under the map outside the talk round ===== */
 const joinN=a=>a.map(i=>`<b class="qbN sm">${esc(name(i))}</b>`).join(' و ');
-function qbNames(ids,act,badge){return `<div class="qtList">${ids.map(i=>{const b=badge(i);return `<button class="qtn ${b?'on':''}" data-act="${act}" data-i="${i}">${b}<span>${esc(name(i))}</span></button>`;}).join('')}</div>`;}
+function qbNames(ids,act,badge){return `<div class="qtList">${ids.map(i=>{const b=badge(i);return `<button class="qtn ${b?'on':''} ${b.includes('magic')?'mg':''}" data-act="${act}" data-i="${i}">${b}<span>${esc(name(i))}</span></button>`;}).join('')}</div>`;}
 const TKI={shield:'tok-shield',magic:'tok-magic',lead:'tok-lead',amu:'tok-amulet',chk:'tok-amuchk',evilp:'emb-e'};
 const qtTok=k=>`<img class="qtS ${k}" src="img/${TKI[k]}.webp" alt="">`;
 function qbPile(n,res,t0){/* face-down tokens lying irregularly where the table was; not tied to any player */
-  let h='';for(let k=0;k<n;k++){const x=50+(qbSeed(k*3+1)-.5)*62,y=50+(qbSeed(k*7+2)-.5)*46,r=(qbSeed(k*5+3)-.5)*70;
-    h+=res?`<div class="qpT flip" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${r.toFixed(0)}deg;--d:${(t0+k*.6).toFixed(2)}s"><img class="b" src="img/tok-back.webp" alt=""><img class="f" src="img/tok-${res[k]==='f'?'evil':'good'}.webp" alt=""></div>`
+  let h='';for(let k=0;k<n;k++){const x=50+(qbSeed(k*3+1)-.5)*62,y=50+(qbSeed(k*7+2)-.5)*46,r=(qbSeed(k*5+3)-.5)*16;
+    h+=res?`<div class="qpT flip" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${r.toFixed(0)}deg;--d:${(t0+k*R_DT).toFixed(2)}s"><img class="b" src="img/tok-back.webp" alt=""><img class="f" src="img/tok-${res[k]==='f'?'evil':'good'}.webp" alt=""></div>`
            :`<img class="qpT" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--r:${r.toFixed(0)}deg" src="img/tok-back.webp" alt="">`;}
   return `<div class="qPile">${h}</div>`;}
 function qbStage(){const ph=G.phase,v=G.view,L=G.leader,need=sizes()[G.qi];const tm=(ph==='team'&&G.leadEnd)?qbTime(G.leadEnd-Date.now()):'';
   const msg=t=>`<div class="qsMsg">${t}</div>`,big=t=>`<div class="qsMsg big">${t}</div>`;
   if(ph==='team'){if(v!==L)return{h:tm+big('فرمانده در حال انتخاب جهت ارسال به مأموریت است')};
     const sel=ui.sel||[],mag=ui.mag,full=sel.length===need;
-    const top=!full?msg(`<b class="qbN">${fa(need-sel.length)}</b> نفر را برای رفتن به مأموریت انتخاب کن`):mag==null?msg('توکن جادو را جلوی یکی از اعضای تیم بگذار'):`<button class="rOk qbOk" data-act="qbSend"><span>ارسال به مأموریت</span></button>`;
-    return{lead:1,h:tm+top+qbNames(G.players.map(p=>p.id),'qbTeamTap',i=>(sel.includes(i)?qtTok('shield'):'')+(mag===i?qtTok('magic'):''))};}
+    if(!ui.tOk||!full){const top=!full?msg(`<b class="qbN">${fa(need-sel.length)}</b> نفر را برای رفتن به مأموریت انتخاب کن`):`<button class="rOk qbOk" data-act="qbTeamOk"><span>تأیید</span></button>`;
+      return{lead:1,h:tm+top+qbNames(G.players.map(p=>p.id),'qbTeamTap',i=>sel.includes(i)?qtTok('shield'):'')};}
+    const top=mag==null?msg('توکن جادو را جلوی یکی از اعضای تیم بگذار'):`<button class="rOk qbOk" data-act="qbSend"><span>اعزام به مأموریت</span></button>`;
+    return{lead:1,h:tm+top+qbNames(sel,'qbTeamTap',i=>qtTok('shield')+(mag===i?qtTok('magic'):''))};}
   if(ph==='quest'){const played=Object.keys(G.plays).length,mine=G.team.includes(v)&&G.plays[v]==null;
-    if(mine)return{h:msg(`تو و ${joinN(G.team.filter(i=>i!==v))} به مأموریت اعزام شدید. هر وقت آماده بودی روی دکمه‌ی شروع مأموریت کلیک کن`)+`<button class="rOk qbOk" data-act="qbGo"><span>شروع مأموریت</span></button>`};
+    if(mine)return{h:msg(`تو و ${joinN(G.team.filter(i=>i!==v))} به مأموریت اعزام شدید. هر وقت آماده بودی مأموریت را شروع کن`)+`<button class="rOk qbOk" data-act="qbGo"><span>شروع مأموریت</span></button>`};
     if(!played)return{h:msg(`${joinN(G.team)} به مأموریت اعزام شدند و توکن جادو جلوی ${joinN([G.magic])} قرار داده شد. منتظر باش تا نتیجه‌ی مأموریت مشخص شود`)};
     return{h:big('منتظر بازگشت بقیه‌ی بازیکنان از مأموریت')+qbPile(played)};}
-  if(ph==='result'){const r=G.results.at(-1),t=.5+r.cards.length*.6+.4;
-    return{h:`<div class="qsMsg big qRes ${r.ok?'ok':'f'}" style="--t:${t}s">${r.ok?'مأموریت موفق شد':'مأموریت شکست خورد'}</div>`+qbPile(r.cards.length,r.cards,.5)};}
+  if(ph==='result'){const r=G.results.at(-1),t=R_T0+r.cards.length*R_DT+.15;
+    return{h:`<div class="qsMsg big qRes ${r.ok?'ok':'f'}" style="--t:${t}s">${r.ok?'مأموریت موفق شد':'مأموریت شکست خورد'}</div>`+qbPile(r.cards.length,r.cards,R_T0)};}
   if(ph==='transition'){if(v!==L)return{h:big('در انتظار تعیین فرمانده‌ی جدید')};
     const nl=G.nextLeader,amuC=G.players.map(p=>p.id).filter(canAmu),needA=G.amuNow&&amuC.length>0;
     let step=nl==null?'L':(needA&&G.amuTo==null?'A':'D');
     const ids=step==='L'?G.players.map(p=>p.id).filter(canLead):needA?[nl,...amuC]:G.players.map(p=>p.id).filter(canLead);
-    const top=step==='L'?msg('فرمانده‌ی بعدی را انتخاب کن'):step==='A'?msg('امولت را به یک نفر بده تا استعلام بگیرد'):`<button class="rOk qbOk" data-act="transOk"><span>اعلام نتیجه</span></button>`;
+    const top=step==='L'?msg('فرمانده‌ی بعدی را انتخاب کن'):step==='A'?msg('امولت را به یک نفر بده تا استعلام بگیرد'):`<button class="rOk qbOk" data-act="transOk"><span>تأیید انتخاب</span></button>`;
     return{lead:1,h:top+qbNames(ids,'qbTransTap',i=>(i===nl?qtTok('lead'):'')+(i===G.amuTo?qtTok('amu'):''))};}
   if(ph==='amuPick'){const H=G.amuHolder;if(v!==H)return{h:big(`<b class="qbN">${esc(name(H))}</b> در حال گرفتن استعلام است`)};
     const c=ui.chk;const top=c==null?msg('تو به عنوان استعلام‌گیرنده انتخاب شدی، یک نفر را انتخاب کن تا استعلامش را بگیری'):`<button class="rOk qbOk" data-act="qbCheckOk"><span>استعلام بگیر</span></button>`;
@@ -1685,19 +1718,20 @@ function qbStage(){const ph=G.phase,v=G.view,L=G.leader,need=sizes()[G.qi];const
     if(ph==='amuCard'&&v!==T)return{h:big(`<b class="qbN">${esc(name(H))}،</b> <b class="qbN">${esc(name(T))}</b> را برای استعلام انتخاب کرد`)};
     if(ph==='amuSee'&&v!==H)return{h:big(`<b class="qbN">${esc(name(H))}</b> در حال دیدن نتیجه‌ی استعلام است`)};return{h:''};}
   if(ph==='discuss'){const tm=qbTime(G.discussEnd-Date.now());
-    return{h:`<div class="qsGrp">${big('نبرد نهایی')}<div class="stdNote qbNote">سپاهیان شر سه مأموریت را شکست دادند. پنج دقیقه برای گفتگو دارید: شرها می‌توانند گیج کنند یا پنهان شوند.</div></div>`+tm+(v===L?`<button class="rOk qbOk" data-act="discussOk"><span>پایان گفتگو</span></button>`:msg(`${qbName(L)} می‌تواند گفتگو را زودتر تمام کند`))};}
+    return{h:`<div class="qsGrp">${big('نبرد نهایی')}<div class="stdNote qbNote">سپاهیان شر سه مأموریت را شکست دادند. پنج دقیقه برای گفتگو دارید: شرها می‌توانند گیج کنند یا پنهان شوند.</div></div>`+(v===L?`<div class="dRow"><button class="rOk qbOk dEnd" data-act="discussOk"><span>پایان گفتگو</span></button>${tm}</div>`:tm+msg(`${qbName(L)} می‌تواند گفتگو را زودتر تمام کند`))};}
   if(['huntDecide','huntShow','hunt','huntRes','lc','lcShow','revShow'].includes(ph))return{h:''};
   return{h:''};}
 /* full-screen choice overlays: quest token, loyalty side, inquiry result */
 function qbOverlay(){const ph=G.phase,v=G.view;
   if(ph==='quest'&&ui.qGo===G.qi&&G.team.includes(v)&&G.plays[v]==null){const o=cardOptions(v),pick=ui.card;const ord=ui.qOrd||['s','f'];
-    const tk=ord.map((c,k)=>`<button class="qoT ${pick===c?'on':''} ${pick&&pick!==c?'off':''} ${o[c]?'':'dis'}" style="--k:${k}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><img src="img/tok-${c==='f'?'evil':'good'}.webp" alt=""></button>`).join('');
-    return `<div class="qOv"><div class="qoBox">${tk}</div><div class="qoLow">${pick?`<div class="qsMsg">تو رأی به <b class="${pick==='f'?'cf':'cs'}">${pick==='f'?'شکست':'موفقیت'}</b> مأموریت را انتخاب کردی</div><button class="rOk qbOk" data-act="playOk"><span>تأیید</span></button>`:''}</div></div>`;}
+    const tk=ord.map((c,k)=>`<button class="qoT ${c} ${pick===c?'on':''} ${pick&&pick!==c?'off':''} ${o[c]?'':'dis'}" style="--k:${k}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><i class="qoMg"></i><img src="img/tok-${c==='f'?'evil':'good'}.webp" alt=""></button>`).join('');
+    let st='';if(ui.qwAt!==G.qi+'-'+v){ui.qwAt=G.qi+'-'+v;ui.qwT=Date.now();sfx('magic',.35,.8);sfx('magic',.57,.6);}else st=Date.now()-ui.qwT>1600?' still':'';
+    return `<div class="smk${st}"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal qbW qPickW${st} dark"><div class="tmIn"><div class="qoBox">${tk}</div><div class="qoLow">${pick?`<div class="qsMsg">تو برای <b class="${pick==='f'?'cf':'cs'}">${pick==='f'?'شکست':'موفقیت'}</b> مأموریت تلاش کردی</div><button class="rOk qbOk" data-act="playOk"><span>تأیید</span></button>`:'<div class="stdNote">یکی از دو توکن را انتخاب کن</div>'}</div></div></div>`;}
   if(ph==='amuCard'&&v===G.amuTarget){const ch=cardChoices(v),pick=ui.amuC,ord=ui.lOrd||['g','e'];
-    const tk=ord.map((c,k)=>`<button class="qoL ${pick===c?'on':''} ${pick&&pick!==c?'off':''} ${ch.includes(c)?'':'dis'}" style="--k:${k}" ${ch.includes(c)?`data-act="qbLoy" data-v="${c}"`:''}><img src="img/emb-${c}.webp" alt=""><span>${c==='g'?'سپاهیان خیر':'سپاهیان شر'}</span></button>`).join('');
+    const tk=ord.map((c,k)=>`<button class="qoL ${c} ${pick===c?'on':''} ${pick&&pick!==c?'off':''} ${ch.includes(c)?'':'dis'}" style="--k:${k}" ${ch.includes(c)?`data-act="qbLoy" data-v="${c}"`:''}><img src="img/emb-${c}.webp" alt=""><span>${c==='g'?'سپاهیان خیر':'سپاهیان شر'}</span></button>`).join('');
     return `<div class="qOv"><div class="qsMsg big qoHead"><b class="qbN">${esc(name(G.amuHolder))}</b> از تو استعلام می‌گیرد</div><div class="qoBox">${tk}</div><div class="qoLow">${pick?`<button class="rOk qbOk" data-act="qbLoyOk"><span>تأیید</span></button>`:''}</div></div>`;}
   if(ph==='amuSee'&&v===G.amuHolder){const c=G.amuCard;
-    return `<div class="qOv"><div class="qoBox one"><div class="qoL on show"><img src="img/emb-${c}.webp" alt=""></div></div><div class="qoLow"><div class="qsMsg big"><b class="qbN">${esc(name(G.amuTarget))}</b> از ${c==='g'?'سپاهیان خیر':'سپاهیان شر'} است</div><button class="rOk qbOk" data-act="seeOk"><span>تأیید</span></button></div></div>`;}
+    return `<div class="qOv"><div class="qoBox one"><div class="qoL ${c} on show"><img src="img/emb-${c}.webp" alt=""></div></div><div class="qoLow"><div class="qsMsg big"><b class="qbN">${esc(name(G.amuTarget))}</b> از ${c==='g'?'سپاهیان خیر':'سپاهیان شر'} است</div><button class="rOk qbOk" data-act="seeOk"><span>تأیید</span></button></div></div>`;}
   {const ov=qbFinalOv();if(ov)return ov;}
   return '';}
 /* ---------- final battle: hunt + Good's Last Chance (QB style) ---------- */
@@ -1708,7 +1742,7 @@ function huntNotes(){const rl=roleList(),n=[];
   if(rl.some(x=>['duke','archduke','apprentice'].includes(x)))n.push(`${['duke','archduke','apprentice'].filter(x=>rl.includes(x)).map(x=>ROLES[x].n).join('، ')} را می‌توانی <b>یار وفادار آرتور</b> اعلام کنی.`);
   if(rl.includes('arthur'))n.push('اگر <b>آرتور</b> را در حدس اول درست بشناسی، سپاهیان شر پیروزند و حدس دوم لازم نیست درست باشد.');
   n.push('اگر هر دو حدس درست باشد سپاهیان شر پیروز می‌شوند؛ با یک اشتباه، جبهه‌ی خیر پیروز است.');
-  n.push('در زمان شکار فقط تو حق صحبت داری.');return n;}
+  return n;}
 function lcList(i){const me=P(i),mates=ROLES[me.role].s==='e'?nightInfo(i).mates:[];
   return G.players.map(p=>p.id).filter(j=>j!==i&&!(G.revealed&&P(j).role==='revealer')&&!mates.includes(name(j)));}
 const lcNeed=i=>P(i).role==='apprentice'?1:2;
@@ -1746,7 +1780,7 @@ function lcPlan(){const E=G.players.filter(p=>ROLES[p.role].s==='e'&&p.role!=='r
 function lcAllIn(){log('دست سپاهیان شر پایین آمد.');lcPlan();G.phase='lcShow';ui.lcT=null;}
 function lcEnd(){if(G.phase!=='lcShow')return;endGame(G.lcs.win,G.lcs.why+'.');}
 function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow')return revOv();
-  const card=(still)=>`<div class="hsCard"><div class="hsIn ${still?'still':''}"><img class="b" src="img/card-back.webp" alt=""><img class="f" src="img/c-hunter.jpg" alt=""></div></div>`;
+  const card=(still)=>`<div class="hsCard"><div class="hsIn ${still?'still':''}"><img class="b" src="img/card-back.webp" alt=""><div class="f hsF"><img src="img/c-hunter.jpg" alt=""><i class="bcShade"></i><img class="bcEmb e" src="img/emb-e.webp" alt=""><div class="hsT">${ROLES.hunter.n}</div></div></div><i class="hsAura"></i><i class="hsAura b"></i></div>`;
   if(ph==='huntDecide'){const isH=P(v).role==='hunter',done=G.hd.tap[v];
     const btn=(t,val)=>`<button class="rOk qbOk xl" data-act="hdTap" data-v="${val}"><span>${t}</span></button>`;
     const note=isH?'تو شکارچی نابینا هستی. اگر شکار کنی، هویتت برای همه آشکار می‌شود و باید دو بازیکن از سپاهیان خیر را با نقش دقیقشان نام ببری. اگر هر دو درست باشد سپاهیان شر پیروز می‌شوند و با یک اشتباه، جبهه‌ی خیر. اگر شکار نکنی، بازی به آخرین فرصت خیر می‌رود.'
@@ -1777,8 +1811,8 @@ function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow'
     return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcMsg ${st.fin?'fin '+st.fin:''}" data-k="${k}">${st.msg}</div>${st.why?`<div class="stdNote qbNote">${st.why}</div>`:''}</div><div class="lcTab">${rows}</div><div class="qoLow"></div></div>`;}
   return '';}
 /* ---------- sound effects (Magnific SFX, WebAudio) ---------- */
-const SFXN=['tok_drop','tok_flip','success','fail','win_good','win_evil','mist','horn','bow','stamp','reveal','swish','drums','tap','card','pull'];
-const SFXV={tap:.5,card:.8,tok_drop:.85,tok_flip:.7,mist:.75,swish:.8,stamp:.75,drums:.55,horn:.85};
+const SFXN=['tok_drop','tok_flip','success','fail','win_good','win_evil','mist','horn','bow','stamp','reveal','swish','drums','tap','card','pull','tick','click','confirm','magic'];
+const SFXV={tap:.5,click:.45,confirm:.8,card:.85,tok_drop:.85,tok_flip:.8,mist:.75,swish:.8,stamp:.75,drums:.55,horn:.85,tick:.7,magic:.6,success:.85,fail:.9};
 const SB={};let sfxLd=false;
 function sfxCtx(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();return actx;}catch(e){return null;}}
 function sfxLoad(){if(sfxLd)return;const c=sfxCtx();if(!c)return;sfxLd=true;SFXN.forEach(n=>fetch('img/sfx-'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>c.decodeAudioData(b,ok,no))).then(buf=>{SB[n]=buf;}).catch(()=>{}));}
@@ -1792,14 +1826,14 @@ function sfxDir(){const ph=G.phase;if(ph!==SP.ph){const pr=SP.ph;SP.ph=ph;sfxEnt
     if(pv){if(st.fin)sfx(st.fin==='g'?'success':'fail',.3);else if(st.act!=null)sfx('swish',.3);else if(st.gone&&!pv.gone)sfx('swish',.2);else if(st.red&&!pv.red)sfx('reveal',.05);}}}else SP.lk=-1;
   drums(['huntDecide','hunt','lc'].includes(ph));}
 function sfxEnter(ph,pr){
-  if(ph==='result'){const r=G.results.at(-1);if(!r)return;r.cards.forEach((c,k)=>sfx('tok_flip',.5+k*.6+.12));sfx(r.ok?'success':'fail',.5+r.cards.length*.6+.4);}
+  if(ph==='result'){const r=G.results.at(-1);if(!r)return;r.cards.forEach((c,k)=>sfx('tok_flip',R_T0+k*R_DT+R_FLIP));sfx(r.ok?'success':'fail',R_T0+r.cards.length*R_DT+.1);}
   if(ph==='huntShow'){if(G.hd&&G.hd.hunt){sfx('horn',0);sfx('card',.75);}else sfx('mist',0);}
   if(ph==='huntRes'){sfx('bow',.1);[0,1].forEach(k=>sfx('stamp',2+k*2.4));sfx(G.hunt&&G.hunt.win?'fail':'success',5.6);}
   if(ph==='lc')sfx('mist',0);
   if(ph==='revShow'){sfx('card',1.3);sfx('reveal',1.3);}
   if(ph==='end'){sfx('pull',0);sfx(G.winner==='g'?'win_good':'win_evil',2.2);G.players.forEach((p,k)=>sfx('card',E_T0+k*E_DT+.08,.6));}
 }
-const SFX_ACT={qbTeamTap:'tap',lcPick:'tap',qbHuntTap:'tap',qbHuntRole:'tap',qbGRole:'tap',qbTransTap:'tap',qbChkTap:'tap',appPick:'tap',swTo:'tap',ready:'tap',qbGSide:'tok_flip',pickCard:'tok_flip',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'tok_drop',hdTap:'stamp',lvote:'stamp',qbSend:'stamp',lcOk:'stamp',qbGSave:'stamp',discussOk:'stamp',qbCheckOk:'stamp',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'swish',qbNewRound:'tap',transOk:'stamp'};
+const SFX_ACT={qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tok_flip',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
 document.addEventListener('pointerdown',()=>{sfxCtx();sfxLoad();},{passive:true,capture:true});
 setTimeout(sfxLoad,600);
 
@@ -1843,18 +1877,19 @@ function qbMid(){const ph=G.phase,v=G.view,need=sizes()[G.qi];
     return `<div class="qbT2">نوبت صحبت <b class="qbN">${esc(name(sp))}</b></div>${qbTime(left)}`;}
   return '';}
 /* my tokens, scattered as if dropped on the table */
-const QTS=[[12,40,-14],[40,62,12],[66,34,-6],[90,66,18],[26,80,-20],[56,86,8]];
+const R_T0=.9,R_DT=1.75,R_FLIP=.62;const QTS=[[77,52,-10],[61,36,14],[47,64,-18],[33,40,8],[19,62,-6],[6,42,16]];
 function qbMine(){const v=G.view,p=P(v),t=[];
   if(v===G.leader)t.push(['tok-lead','فرمانده']);else if(p.vet)t.push(['tok-vet','کهنه‌سرباز']);
   if(p.gotAmu)t.push(['tok-amulet','امولت']);if(p.checked)t.push(['tok-amuchk','استعلام شده']);
   if(['quest','result'].includes(G.phase)&&G.magic===v)t.push(['tok-magic','جادو']);
   if(['magic','quest','result'].includes(G.phase)&&G.team.includes(v))t.push(['tok-shield','تیم']);
-  const toks=t.map(([f,l],k)=>{const[x,y,r]=QTS[(k+v)%QTS.length];const[img,cl]=f.split(' ');return `<img class="qtk ${img}" style="left:${x}%;top:${y}%;--r:${r}deg" src="img/${img}.webp" alt="${l}">`;}).join('');
+  const toks=t.map(([f,l],k)=>{const[x,y,r]=QTS[k%QTS.length];const[img,cl]=f.split(' ');return `<img class="qtk ${img}" style="left:${x}%;top:${y}%;--r:${r}deg" src="img/${img}.webp" alt="${l}">`;}).join('');
   return `<div class="qMine">${toks}</div>`;}
 function qbCardUp(){const v=G.view,p=P(v),r=ROLES[p.role],s=r.s,inf=nightInfo(v),desc=cardText(p.role);
-  const mates=s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join('، '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:'';
+  const mates=s==='e'?`<div class="nMates"><div class="nH stdNote">هم‌تیمی‌های تو:</div><div class="nNames">${inf.mates.length?inf.mates.map(esc).join(' - '):'<span class="stdNote">هیچ هم‌تیمی‌ای را نمی‌شناسی.</span>'}</div></div>`:'';
   const info=inf.info.length?`<div class="nMates"><div class="nH stdNote">نتیجه‌ی استعلام:</div>${inf.info.map(x=>x.n?`<div class="nInfo" style="--kc:${x.c}"><b>${esc(x.n)}</b> <span>${esc(x.r)}</span></div>`:`<div class="nInfo" style="--kc:${x.c}"><span>${esc(x.t)}</span></div>`).join('')}</div>`:'';
-  return `<div class="night isOpen qUp" data-act="qbCardDown"><div class="nDark"></div><div class="nSide ${s}">${s==='e'?'سپاهیان شر':'سپاهیان خیر'}</div><div class="nFlip"><div class="nIn open"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard ${s}"><img class="bcImg" src="img/c-${p.role}.jpg" alt="${r.n}"><i class="bcShade"></i><img class="bcEmb ${s}" src="img/emb-${s}.webp" alt=""><div class="bcTxt"><b>${r.n}</b></div></div></div></div><div class="nLow"><div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${mates}${info}</div></div></div>`;}
+  const fr=ui.cardUp==='front';let st='';if(!ui.cuT){ui.cuT=Date.now();}else st=Date.now()-ui.cuT>1600?' still':'';
+  return `<div class="smk${st}" data-act="qbCardDown"><i></i><i></i><i></i><i></i><b></b></div><div class="night isOpen qUp ${fr?'fr':''}">${fr?`<div class="nSide ${s}">${s==='e'?'سپاهیان شر':'سپاهیان خیر'}</div>`:''}<div class="nFlip" data-act="qbCardFlip"><div class="nIn ${fr?'open':''}"><div class="nFace nBack"><img src="img/card-back.webp" alt=""></div><div class="nFace nFront bcCard ${s}"><img class="bcImg" src="img/c-${p.role}.jpg" alt="${r.n}"><i class="bcShade"></i><img class="bcEmb ${s}" src="img/emb-${s}.webp" alt=""><div class="bcTxt"><b>${r.n}</b></div></div></div></div>${fr?`<div class="nLow"><div class="nKnow">${desc?`<div class="nDesc">${desc}</div>`:''}${mates}${info}</div></div>`:''}</div>`;}
 /* windows */
 function qbSheet(){let top='';const s=ui.sheet;if(!s||!s.qb)return'';const st=sheetSt();let body='';
   if(s.k==='q'){const r=G.results[s.i];const tk=(f,t)=>`<div class="w2r"><img class="w2t" src="img/${f}.webp" alt=""><div class="w2n">${t}</div></div>`;
@@ -1874,25 +1909,26 @@ function qbSheet(){let top='';const s=ui.sheet;if(!s||!s.qb)return'';const st=sh
       +(G.checks||[]).filter(c=>c.t===i).map(c=>`<div class="w2r"><img class="w2t" src="img/tok-amuchk.webp" alt=""><div class="w2n"><b>${esc(name(c.by))}</b> استعلامش را گرفت</div></div>`).join('');
     const g=qbGuessable(i);const gs=(G.guess&&G.guess[G.view]||{})[i];
     const secs=[rows,crown,ch].filter(Boolean);
-    top=i!==G.view?`<button class="wGuess ${g?'':'off'}" ${g?`data-act="qbGuess" data-i="${i}"`:''}><svg viewBox="0 0 48 48"><circle cx="20" cy="20" r="14"/><path d="M30.5 30.5 44 44"/><path class="q" d="M15.5 16.5c0-3 2-5 4.5-5s4.5 2 4.5 4.5c0 3.5-4.5 3.5-4.5 7"/><circle class="d" cx="20" cy="28" r="1.6"/></svg><span>حدس نقش</span>${gs?`<em class="${gs.s}"></em>`:''}</button>`:'';
+    top=i!==G.view?`<button class="wGuess wBot ${g?'':'off'}" ${g?`data-act="qbGuess" data-i="${i}"`:''}><img src="img/ic-guess.webp" alt=""><span>حدس نقش</span>${gs?`<em class="${gs.s}"></em>`:''}</button>`:'';
     body=`
-    <div class="wName">${esc(P(i).name)}</div>${secs.length?secs.join('<div class="w2hr"></div>'):'<div class="w2none">اطلاعاتی در خصوص این بازیکن در دسترس نیست</div>'}`;}
+    <div class="wName">${esc(P(i).name)}</div><div class="wLine"></div>${secs.length?secs.join('<div class="w2hr"></div>'):'<div class="w2none">اطلاعاتی در خصوص این بازیکن در دسترس نیست</div>'}`;}
   if(s.k==='g'){const i=s.i,cur=(G.guess&&G.guess[G.view]||{})[i]||{},sOK=qbSideOK(G.view),side=sOK?(ui.gSide||cur.s):'g';const roles=[...new Set(roleList())].filter(r=>!side||ROLES[r].s===side);
     body=`<div class="wName">${esc(name(s.i))}</div>${sOK?'':'<div class="stdNote">همه‌ی هم‌تیمی‌هایت را می‌شناسی؛ فقط نقش را حدس بزن.</div>'}${sOK?`<div class="wGs">${['g','e'].map(sd=>`<button class="${side===sd?'on':''}" data-act="qbGSide" data-v="${sd}"><img src="img/tok-${sd==='g'?'good':'evil'}.webp" alt=""><span>${sd==='g'?'سپاهیان خیر':'سپاهیان شر'}</span></button>`).join('')}</div>`:''}
     ${side?`<div class="stdNote">نقش را هم حدس می‌زنی؟ (اختیاری)</div><div class="wRoles">${roles.map(r=>`<button class="${(ui.gRole||cur.r)===r?'on':''}" data-act="qbGRole" data-v="${r}"><img src="img/r-${r}.webp" alt=""><span>${ROLES[r].n}</span></button>`).join('')}</div><button class="rOk qbOk" data-act="qbGSave"><span>ثبت حدس</span></button>`:''}`;}
   if(s.k==='t'){const gs=G.guess&&G.guess[G.view]||{};
     const rows=G.players.filter(p=>p.id!==G.view).map(p=>{const i=p.id,ok=qbGuessable(i),x=gs[i];
       return `<button class="w2g ${ok?'':'off'}" ${ok?`data-act="qbGuess" data-i="${i}"`:''}><span class="w2gn">${esc(p.name)}</span><span class="w2gv">${x?`<img src="img/tok-${x.s==='g'?'good':'evil'}.webp" alt="">${x.r?`<img class="r" src="img/r-${x.r}.webp" alt="">`:''}`:'<i>حدس نزده‌ای</i>'}</span></button>`;}).join('');
-    body=`<button class="wHelp" data-act="qbTHelp"><img src="img/ic-help.webp" alt="راهنمای امتیاز"></button><div class="wName">${ui.tHelp?'راهنمای امتیاز':'مسابقه‌ی حدس'}</div>${ui.tHelp?QSCORE_HTML():`<div class="w2gl">${rows}</div>`}`;}
+    top=`<button class="wHelp wTop" data-act="qbTHelp"><img src="img/ic-help.webp" alt="راهنمای امتیاز"></button>`;
+    body=`<div class="wName">${ui.tHelp?'راهنمای امتیاز':'حدس نقش'}</div>${ui.tHelp?QSCORE_HTML():`<div class="stdNote wSub">جبهه و نقش بازیکنان را حدس بزن و برای حدس درست امتیاز کسب کن. فراموش نکن که حدس غلط می‌تواند امتیاز منفی داشته باشد. نتایج پایان بازی اعلام خواهد شد.</div><div class="w2gl">${rows}</div>`}`;}
   if(s.k==='h'){const it=(img,t,cls)=>`<div class="w2h"><img class="${cls||''}" src="img/${img}.webp" alt=""><div class="stdNote">${t}</div></div>`;
     body=`<div class="wName">راهنما</div><div class="w2hl">
     ${it('tok-good','روی نقشه، عدد هر دایره تعداد نفرات مأموریت است. روی مأموریت انجام‌شده بزن تا جزئیاتش را ببینی. «دو شکست» یعنی این مأموریت فقط با دو توکن شکست می‌سوزد.')}
     ${it('tok-amulet','امولت روی مسیر: بعد از این مأموریت فرمانده امولت را به یک نفر می‌دهد تا وفاداری یک بازیکن را استعلام کند.')}
     ${it('tok-shield','دور میز اسم بازیکن‌ها به ترتیب نشستن است و فلش‌ها ترتیب صحبت را نشان می‌دهند. روی اسم هر بازیکن بزن تا سابقه‌اش را ببینی.')}
-    ${it('card-back','انگشتت را روی کارت گوشه‌ی صفحه نگه دار تا کارت بالا بیاید؛ با لمس دوباره نقشت را می‌بینی.','cd')}
+    ${it('card-back','روی کارت گوشه‌ی صفحه بزن تا کارت بالا بیاید؛ با لمس دوباره نقشت را می‌بینی و با لمس بیرون کارت، کارت سر جایش برمی‌گردد.','cd')}
     ${it('tok-lead','توکن‌های جلوی تو: تاج یعنی فرمانده‌ای، کهنه‌سرباز یعنی قبلاً فرمانده بوده‌ای، سپر یعنی در تیم مأموریتی، شعله توکن جادوست و امولت کم‌رنگ یعنی استعلام شده‌ای.')}
-    ${it('ic-trophy','مسابقه‌ی حدس: ساید و نقش بقیه را حدس بزن. هرچه زودتر و درست‌تر، امتیاز بیشتر. جدول امتیازها آخر بازی نمایش داده می‌شود.')}</div>`;}
-  return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal qbW${st} dark"><div class="tmIn">${body}</div></div>${top}`;}
+    ${it('ic-trophy','حدس نقش: ساید و نقش بقیه را حدس بزن. هرچه زودتر و درست‌تر، امتیاز بیشتر. جدول امتیازها آخر بازی نمایش داده می‌شود.')}</div>`;}
+  return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal qbW qbW-${s.k}${st} dark"><div class="tmIn">${body}</div></div>${top}`;}
 const QSCORE_HTML=()=>{const n=G.n,r=(t,v,m)=>`<div class="wsr"><span>${t}</span><b class="${m?'m':''}">${v}</b></div>`,h=t=>`<div class="wsh">${t}</div>`;
  return `<div class="wScore">
  ${h('پیروزی')}${r('هر عضو تیم برنده','+'+fa(n))}<div class="stdNote">برابر تعداد بازیکنان این بازی</div>
@@ -1927,14 +1963,14 @@ function qbScreen(){const inn=!!ui.qbIn;const st=['talk','newRound'].includes(G.
   const pageNew=`<div class="qb"><div class="qTop"><button class="qIc" data-act="qbHelp"><img src="img/ic-help.webp" alt="راهنما"></button><button class="qIc" data-act="qbTrophy"><img src="img/ic-trophy.webp" alt="مسابقه"></button></div>${qbMap()}${['talk','newRound'].includes(G.phase)?qbRing(null):`<div class="qStage ${st.lead?'lead':''}">${st.h}</div>`}${qbMine()}</div>`;
   const W=[],O=[];const pg=(k,img,inner,cls)=>{W.push(`<div class="pg pw ${cls||''}" style="--k:${k}"><img class="tb" src="img/pg-${img}.webp" alt=""></div>`);O.push(`<div class="pg po ${cls||''}" style="--k:${k}">${inner}</div>`);};
   if(inn)pg(2,3,pageNew);else{pg(1,2,crownHTML(G.leader,0),'old');pg(2,3,pageNew,'new');}
-  return `<div class="lob tf qbLob ${st.lead?'leadOut':''} ${ui.sheet&&ui.sheet.qb?'shOn':''}"><div class="orbBox"><div class="orb ${inn?'':'mv qbmv'}" style="--f:${inn?2:1};--t:2">${W.join('')+O.join('')}</div><img class="rim" src="img/rim.webp" alt=""></div><div class="qCard" id="qCard"><img src="img/card-back.webp" alt="کارت نقش"></div>${inn?'':'<div class="qbFade"></div>'}${qbOverlay()}${ui.cardUp?qbCardUp():''}${qbSheet()}</div>`;}
+  return `<div class="lob tf qbLob ${st.lead?'leadOut':''} ${ui.sheet&&ui.sheet.qb?'shOn':''}"><div class="orbBox"><div class="orb ${inn?'':'mv qbmv'}" style="--f:${inn?2:1};--t:2">${W.join('')+O.join('')}</div><img class="rim" src="img/rim.webp" alt=""></div><div class="qCard ${ui.cardUp?'up':''}" id="qCard" data-act="qbCardTap"><img src="img/card-back.webp" alt="کارت نقش"></div>${inn?'':'<div class="qbFade"></div>'}${qbOverlay()}${ui.cardUp?qbCardUp():''}${qbSheet()}</div>`;}
 function qbPlay(){const o=cardOptions(G.view),pick=ui.card;
   return `<div class="qPlay"><div class="qbT" style="flex-basis:100%;text-align:center">توکن مأموریتت را انتخاب کن${G.magic===G.view?'<div class="stdNote">توکن جادو جلوی توست</div>':''}</div>${['s','f'].map(c=>`<button class="qpc ${pick===c?'on':''} ${o[c]?'':'dis'}" ${o[c]?`data-act="pickCard" data-v="${c}"`:''}><img src="img/tok-${c==='f'?'evil':'good'}.webp" alt="${c==='f'?'شکست':'موفقیت'}">${!o[c]&&o.why?`<span class="stdNote">${o.why}</span>`:''}</button>`).join('')}${pick?'<button class="rOk qbOk" data-act="playOk"><span>گذاشتن روی میز</span></button>':''}</div>`;}
 function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
   const o=q.querySelector('.orb.qbmv');if(o&&!o._q){o._q=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.qbIn=true;render();});}
-  const c=document.getElementById('qCard');if(c&&!c._b){c._b=1;let t=null;c.addEventListener('pointerdown',e=>{try{c.setPointerCapture(e.pointerId)}catch(x){}c.classList.add('press');t=setTimeout(()=>{ui.cardUp=true;render();},450);});
+  const c=document.getElementById('qCard');if(c&&!c._b){c._b=1;let t=null;c.addEventListener('pointerdown',e=>{c.classList.add('press');});
     ['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>{clearTimeout(t);c.classList.remove('press');}));c.oncontextmenu=e=>e.preventDefault();}
-  if(G.phase==='result'&&ui.resT!==G.qi){ui.resT=G.qi;const q=G.qi,n=G.results.at(-1).cards.length;setTimeout(()=>{if(G.phase==='result'&&G.qi===q){afterResult();follow();render();}},(1.4+n*.6+2.2)*1000);}
+  if(G.phase==='result'&&ui.resT!==G.qi){ui.resT=G.qi;const q=G.qi,n=G.results.at(-1).cards.length;setTimeout(()=>{if(G.phase==='result'&&G.qi===q){afterResult();follow();render();}},(R_T0+n*R_DT+.5+3.2)*1000);}
   if(G.phase!=='result')ui.resSeen=G.results.length;
   if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
   if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;hsNext();follow();render();},G.hd.hunt?4200:3200);}
@@ -2003,7 +2039,7 @@ function bindLobby(){const pan=document.getElementById('pan');if(!pan)return;pre
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
   const a=b.dataset.act,i=+b.dataset.i,v=b.dataset.v;
-  const ph=G.phase;if(SFX_ACT[a])sfx(SFX_ACT[a]);
+  const ph=G.phase;{const sn=SFX_ACT[a]||(b.closest('.screen')?'click':null);if(sn&&sn!=='none')sfx(sn);}
   switch(a){
    case 'create':G.view=0;leaveIntro('host');return;
    case 'vkey':vkey(v);return;
@@ -2012,7 +2048,7 @@ document.addEventListener('click',e=>{
    case 'lsheet':ui.sheet=v;break;
    case 'lsheetClose':closeSheet();return;
    case 'optTog':{if(b._lp){b._lp=false;return;}const S=G.roleSel||[];G.roleSel=S.includes(v)?S.filter(x=>x!==v):[...S,v];G.vi=0;break;}
-   case 'vi':{const n=comps().length;G.vi=((G.vi||0)+(+v)+n)%n;break;}
+   case 'vi':{const n=comps().length;G.vi=Math.max(0,Math.min(n-1,(G.vi||0)+(+v)));break;}
    case 'rolesOk':{const cs=comps(),c=cs[Math.min(G.vi||0,cs.length-1)];G.preset='custom';G.custom=countsOf(c.l);G.drop=c.drop||0;G.mode=c.src;G.rolesOk=true;closeSheet();return;}
    case 'sec':{const pan=document.getElementById('pan');if(pan)pan.scrollTo({left:i*pan.clientWidth,behavior:'smooth'});return;}
    case 'introSkip':ui.introDone=true;break;
@@ -2026,22 +2062,27 @@ document.addEventListener('click',e=>{
    case 'leave':if(G.n>1){G.rolesOk=false;G.roleSel=[];G.vi=0;const nm=G.lobby.pop();G.n=G.lobby.length;if(G.view>=G.n)G.view=0;log(`${nm} از اتاق خارج شد.`);}break;
    case 'seatUp':{const L=G.lobby;[L[i-1],L[i]]=[L[i],L[i-1]];break;}
    case 'tmOn':G.timers[v].on=!G.timers[v].on;hgState();if(ui.sheet==='timers'){tmRow(v);return;}break;
+   case 'tmSnd':G.timers[v].snd=G.timers[v].snd===false;if(ui.sheet==='timers'){tmRow(v);return;}break;
    case 'tm+':G.timers[v].s=Math.min(300,G.timers[v].s+15);if(ui.sheet==='timers'){tmRow(v);return;}break;
    case 'tm-':G.timers[v].s=Math.max(15,G.timers[v].s-15);if(ui.sheet==='timers'){tmRow(v);return;}break;
    case 'talkDone':talkNext();break;
    case 'qbQuest':ui.sheet={qb:1,k:'q',i};ui.mOpen=false;break;
    case 'qbPlayer':ui.sheet={qb:1,k:'p',i};ui.mOpen=false;break;
-   case 'qbGuess':ui.sheet={qb:1,k:'g',i};ui.mOpen=true;ui.gSide=null;ui.gRole=null;break;
+   case 'qbGuess':ui.gFrom=ui.sheet&&ui.sheet.k;ui.sheet={qb:1,k:'g',i};ui.mOpen=true;ui.gSide=null;ui.gRole=null;break;
    case 'qbGSide':ui.gSide=v;ui.gRole=null;break;
    case 'qbGRole':ui.gRole=ui.gRole===v?null:v;break;
-   case 'qbGSave':{const t=ui.sheet.i,cur=((G.guess||{})[G.view]||{})[t]||{};G.guess=G.guess||{};G.guess[G.view]=G.guess[G.view]||{};G.guess[G.view][t]={s:qbSideOK(G.view)?(ui.gSide||cur.s):'g',r:ui.gSide?ui.gRole:(ui.gRole||cur.r),t:Date.now()-(G.t0||Date.now())};ui.sheet={qb:1,k:'p',i:t};break;}
+   case 'qbGSave':{const t=ui.sheet.i,cur=((G.guess||{})[G.view]||{})[t]||{};G.guess=G.guess||{};G.guess[G.view]=G.guess[G.view]||{};G.guess[G.view][t]={s:qbSideOK(G.view)?(ui.gSide||cur.s):'g',r:ui.gSide?ui.gRole:(ui.gRole||cur.r),t:Date.now()-(G.t0||Date.now())};ui.sheet=ui.gFrom==='t'?{qb:1,k:'t'}:{qb:1,k:'p',i:t};break;}
    case 'qbTrophy':ui.sheet={qb:1,k:'t'};ui.tHelp=false;ui.mOpen=false;break;
    case 'qbTHelp':ui.tHelp=!ui.tHelp;break;
    case 'qbHelp':ui.sheet={qb:1,k:'h'};ui.mOpen=false;break;
-   case 'qbCardDown':ui.cardUp=false;break;
-   case 'qbTeamTap':{const sel=ui.sel||[],need=sizes()[G.qi];if(sel.length<need||!sel.includes(i)){if(sel.includes(i)){ui.sel=sel.filter(x=>x!==i);if(ui.mag===i)ui.mag=null;}else if(sel.length<need)ui.sel=[...sel,i];}
-     else{if(ui.mag==null)ui.mag=i;else if(ui.mag===i){ui.mag=null;ui.sel=sel.filter(x=>x!==i);}else ui.mag=i;}break;}
-   case 'qbSend':G.team=ui.sel;G.magic=ui.mag;ui.sel=null;ui.mag=null;confirmTeam();break;
+   case 'qbCardTap':if(ui.cardUp)break;ui.cardUp='back';ui.cuT=0;sfx('card');break;
+   case 'qbCardFlip':if(ui.cardUp!=='back')return;ui.cardUp='front';break;
+   case 'qbCardDown':{if(!ui.cardUp||ui.cuClosing)return;ui.cuClosing=true;const q=document.querySelector('.qUp'),sm=document.querySelector('.smk');if(q)q.classList.add('down');sfx('card',0,.6);
+     setTimeout(()=>sm&&sm.classList.add('closing'),60);setTimeout(()=>{ui.cardUp=false;ui.cuClosing=false;ui.cuT=0;render();},520);return;}
+   case 'qbTeamTap':{const sel=ui.sel||[],need=sizes()[G.qi];if(ui.tOk&&sel.length===need){if(sel.includes(i))ui.mag=ui.mag===i?null:i;break;}
+     ui.tOk=false;if(sel.includes(i)){ui.sel=sel.filter(x=>x!==i);if(ui.mag===i)ui.mag=null;}else if(sel.length<need)ui.sel=[...sel,i];break;}
+   case 'qbTeamOk':ui.tOk=true;ui.mag=null;break;
+   case 'qbSend':G.team=ui.sel;G.magic=ui.mag;ui.sel=null;ui.mag=null;ui.tOk=false;confirmTeam();break;
    case 'qbGo':ui.qGo=G.qi;ui.card=null;ui.qOrd=Math.random()<.5?['s','f']:['f','s'];break;
    case 'qbTransTap':{const needA=G.amuNow&&G.players.some(p=>canAmu(p.id));if(i===G.nextLeader){G.nextLeader=null;G.amuTo=null;}else if(G.nextLeader==null){if(canLead(i))G.nextLeader=i;}else if(needA){if(canAmu(i))G.amuTo=i;}else if(canLead(i))G.nextLeader=i;break;}
    case 'qbChkTap':ui.chk=ui.chk===i?null:i;break;
@@ -2067,7 +2108,9 @@ document.addEventListener('click',e=>{
    case 'pickMagic':ui.mag=i;break;
    case 'magicOk':G.magic=ui.mag;ui.mag=null;confirmTeam();break;
    case 'pickCard':ui.card=v;break;
-   case 'playOk':play(G.view,ui.card);ui.card=null;ui.qGo=null;break;
+   case 'playOk':{if(ui.qClosing)return;const c=ui.card;ui.qClosing=true;const tm=document.querySelector('.qPickW'),sm=document.querySelector('.smk');
+     if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'});}
+     setTimeout(()=>sm&&sm.classList.add('closing'),140);setTimeout(()=>{ui.qClosing=false;play(G.view,c);ui.card=null;ui.qGo=null;follow();render();},580);return;}
    case 'playNow':play(G.view,v);break;
    case 'resultOk':afterResult();break;
    case 'pickLeader':G.nextLeader=i;if(G.amuTo===i)G.amuTo=null;break;
@@ -2115,7 +2158,9 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-act="huntRole"]');if(s){G.hunt.picks[+s.dataset.k].r=s.value;render();}});
-let actx=null,lastTick=0;
+let actx=null,lastTick=0,CLK=null;
+function clockLoop(on){if(on){if(CLK)return;const c=sfxCtx();if(!c||!SB.tick||c.state!=='running')return;try{const s=c.createBufferSource(),g=c.createGain();s.buffer=SB.tick;s.loop=true;g.gain.value=SFXV.tick||.9;s.connect(g).connect(c.destination);s.start();CLK={s,g};}catch(e){}}
+  else if(CLK){const {s,g}=CLK;CLK=null;try{const t=actx.currentTime;g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+.15);s.stop(t+.2);}catch(e){}}}
 function tick(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;
   [0,0.5].forEach((d,k)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.value=k?1500:1900;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.12,t+d+0.004);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.05);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+0.06);});}catch(e){}}
 function overNow(){const now=Date.now(),v=G.view;
@@ -2123,7 +2168,7 @@ function overNow(){const now=Date.now(),v=G.view;
   if(G.phase==='team'&&G.leadEnd&&v===G.leader&&G.leadEnd<now)return true;return false;}
 setInterval(()=>{
   const al=overNow();document.querySelector('.screen').classList.toggle('alarm',al);
-  if(al&&V.sound&&Date.now()-lastTick>=1000){lastTick=Date.now();tick();}
+  clockLoop(al&&V.sound!==false&&V.sfx!==false&&G.timers[G.phase==='team'?'lead':'talk'].snd!==false);
   const d=new Date();document.getElementById('clock').textContent=fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
   sfxDir();if(isQB(G.phase))qbTick();else if((G.phase==='team'&&G.leadEnd)||(G.phase==='result'&&V.result==='stagger'&&Date.now()-ui.revealStart<700*(G.results.at(-1).cards.length+1))){{const sc=document.getElementById('scr');sc.innerHTML=sc._h=screen();}bindHold();}
 },350);
