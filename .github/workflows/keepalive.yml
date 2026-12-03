@@ -1,0 +1,25 @@
+name: Keep Supabase awake
+# Free Supabase projects pause after 7 days without database activity.
+# This pings the database every 3 days (twice as often as needed, in case one run fails).
+on:
+  schedule:
+    - cron: '17 5 */3 * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Query the database through the public API
+        run: |
+          URL=$(grep -o "url:'[^']*'" config.js | cut -d"'" -f2)
+          KEY=$(grep -o "anon:'[^']*'" config.js | cut -d"'" -f2)
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/rest/v1/views?select=code&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY")
+          echo "Supabase answered HTTP $code"
+          if [ "$code" != "200" ]; then echo "::error::Supabase did not answer (HTTP $code)"; exit 1; fi
+      - name: Stop GitHub from disabling this schedule after 60 quiet days
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keepalive.yml/enable" || true
