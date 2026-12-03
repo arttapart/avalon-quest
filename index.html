@@ -36,7 +36,7 @@ html,body{background:var(--night);color:var(--ink)}
 body{font-family:var(--body);font-size:14px;line-height:1.7;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
 button{font-family:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
-.wrap{max-width:1380px;margin:0 auto;display:grid;grid-template-columns:270px 400px minmax(0,1fr);gap:24px;align-items:start}
+.notes{display:none!important}.wrap{max-width:720px;margin:0 auto;display:grid;grid-template-columns:270px 400px;justify-content:center;gap:24px;align-items:start}
 header.top{max-width:1380px;margin:0 auto 18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
 header.top h1{font-family:var(--display);font-weight:400;font-size:30px;margin:0;color:var(--gold2);letter-spacing:0}
 header.top p{margin:0;color:var(--muted);max-width:70ch}
@@ -61,7 +61,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .phoneCol{display:flex;flex-direction:column;align-items:center;gap:10px;position:sticky;top:12px}
 .viewing{font-size:13px;color:var(--muted)}
 .viewing b{color:var(--gold2)}
-.phone{width:380px;max-width:100%;height:780px;border-radius:46px;background:#07060b;padding:12px;box-shadow:0 0 0 2px #2b2638,0 30px 80px rgba(0,0,0,.6)}
+.phone{width:auto;aspect-ratio:380/780;max-width:100%;height:min(780px,calc(100vh - 74px));height:min(780px,calc(100dvh - 74px));border-radius:46px;background:#07060b;padding:12px;box-shadow:0 0 0 2px #2b2638,0 30px 80px rgba(0,0,0,.6)}
 .screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#2a2140 0%,#15111f 60%,#0f0c17 100%);display:flex;flex-direction:column}
 .screen::after{content:'';position:absolute;inset:0;border-radius:36px;pointer-events:none;z-index:6;box-shadow:inset 0 0 0 4px #ff3b55,inset 0 0 38px 10px rgba(255,40,70,.55);opacity:0;transition:opacity .3s}
 .screen.alarm::after{animation:alarm 1.6s ease-in-out infinite}
@@ -902,11 +902,11 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .endS .qbW .eQh{display:flex;justify-content:space-between;align-items:center}.endS .qbW .eQr{font-family:var(--display);font-size:5cqw}.eQr.ok{color:#9fe3e6}.eQr.f{color:#ff8f9e}
 .endS .qbW .w2res img{width:11cqw;height:11cqw}
 .endS .qbW .eFin{align-self:stretch;display:flex;flex-direction:column;gap:1cqh;text-align:center}
+@media (min-width:761px){header.top{display:none}body{padding-block:12px}.phoneCol{top:12px}}
 </style>
 
 <header class="top" dir="rtl">
   <h1>شبیه‌ساز Avalon Quest</h1>
-  <p>هر گوشی همان چیزی را نشان می‌دهد که آن بازیکن در بازی آنلاین دور میز می‌بیند. از ستون کنترل گوشی بازیکن را عوض کنید یا بگذارید بقیه خودکار بازی کنند.</p>
 </header>
 
 <div class="wrap" dir="rtl">
@@ -915,7 +915,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
     <div class="viewing" id="viewing"></div>
     <div class="phone"><div class="screen"><div class="notch"></div><div class="status"><span id="clock">۲۲:۴۸</span><span>اتاق ۷۲۴۱</span></div><div class="body" id="scr"></div><div id="vfx"></div><svg width="0" height="0" style="position:absolute"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg></div></div>
   </div>
-  <aside class="side notes" id="notes"></aside>
+  <aside class="side notes" id="notes" hidden></aside>
 </div>
 
 <script>
@@ -1413,22 +1413,12 @@ function ctrl(){
   const pd=pending();
   const ppl=G.players.length?G.players:G.lobby.map((n,i)=>({id:i,name:n}));
   return `<h2>کنترل شبیه‌ساز</h2>
-  <div><h3>گوشیِ چه کسی را ببینیم؟</h3><div class="chips">${ppl.map(p=>`<button class="chip ${p.id===G.view?'on':''}" data-act="view" data-i="${p.id}">${pd.includes(p.id)?'<span class="dot"></span>':''}${esc(p.name)}${(V.peek&&G.players.length)?` · <span class="rolePeek ${ROLES[p.role].s}">${ROLES[p.role].n}</span>`:''}</button>`).join('')}</div><p class="hint" style="text-align:start;margin:6px 0 0">نقطه‌ی نارنجی یعنی این بازیکن باید کاری انجام دهد.</p></div>
-  ${G.phase==='lobby'||G.phase==='home'?`<div><h3>ورود و خروج بازیکنان (شبیه‌سازی)</h3><div class="row"><button class="btn" data-act="join" ${G.n>=10?'disabled':''}>یک نفر وارد شود</button><button class="btn" data-act="leave" ${G.n<=1?'disabled':''}>آخرین نفر خارج شود</button></div></div>`:''}
-  <label class="toggle"><input type="checkbox" id="follow" ${V.follow?'checked':''} data-act="follow"> رفتن خودکار به گوشی کسی که نوبتش است</label>
-  <div class="row"><button class="btn" data-act="auto">بقیه خودکار بازی کنند</button><button class="btn" data-act="restart">از اول</button><button class="btn" data-act="replayIntro">پخش دوباره‌ی اینترو</button></div>
-  <label class="toggle"><input type="checkbox" ${V.sfx!==false?'checked':''} data-act="sfx"> جلوه‌های صوتی بازی</label>
-  <label class="toggle"><input type="checkbox" ${V.sound?'checked':''} data-act="sound"> صدای تیک‌تاک وقتی زمان کسی تمام می‌شود</label>
-  <label class="toggle"><input type="checkbox" id="peek" ${V.peek?'checked':''} data-act="peek"> نمایش نقش‌ها (فقط برای طراحی)</label>
-  <div><h3>گزینه‌های طراحی</h3>
-   <div class="nsec" style="gap:8px">
-    <div><span class="muted big">باز شدن پنجره‌ها</span><div class="seg"><button class="${V.mfx==='smoke'?'on':''}" data-act="var" data-k="mfx" data-v="smoke">مه جادویی</button><button class="${V.mfx==='paper'?'on':''}" data-act="var" data-k="mfx" data-v="paper">کاغذ پوستی</button></div></div>
-    <div><span class="muted big">دیدن نقش</span><div class="seg"><button class="${V.reveal==='flip'?'on':''}" data-act="var" data-k="reveal" data-v="flip">لمس و چرخش</button><button class="${V.reveal==='hold'?'on':''}" data-act="var" data-k="reveal" data-v="hold">نگه‌داشتن</button></div></div>
-    <div><span class="muted big">کارت مأموریت</span><div class="seg"><button class="${V.play==='cards'?'on':''}" data-act="var" data-k="play" data-v="cards">انتخاب و تأیید</button><button class="${V.play==='buttons'?'on':''}" data-act="var" data-k="play" data-v="buttons">یک لمس</button></div></div>
-    
-    <div><span class="muted big">رو شدن نتیجه</span><div class="seg"><button class="${V.result==='stagger'?'on':''}" data-act="var" data-k="result" data-v="stagger">یکی‌یکی</button><button class="${V.result==='all'?'on':''}" data-act="var" data-k="result" data-v="all">همه با هم</button></div></div>
-   </div></div>
-  <div><h3>رویدادها</h3><ul class="log">${G.log.map(l=>`<li>${esc(l)}</li>`).join('')||'<li>هنوز رویدادی نیست.</li>'}</ul></div>`;
+  <div><h3>گوشیِ چه کسی را ببینیم؟</h3><div class="chips">${ppl.map(p=>`<button class="chip ${p.id===G.view?'on':''}" data-act="view" data-i="${p.id}">${pd.includes(p.id)?'<span class="dot"></span>':''}${esc(p.name)}${(V.peek&&G.players.length)?` · <span class="rolePeek ${ROLES[p.role].s}">${ROLES[p.role].n}</span>`:''}</button>`).join('')}</div></div>
+  ${G.phase==='lobby'||G.phase==='home'?`<div class="row"><button class="btn" data-act="join" ${G.n>=10?'disabled':''}>یک نفر وارد شود</button><button class="btn" data-act="leave" ${G.n<=1?'disabled':''}>یک نفر خارج شود</button></div>`:''}
+  <div class="row"><button class="btn" data-act="auto">بقیه خودکار بازی کنند</button><button class="btn" data-act="restart">از اول</button></div>
+  <label class="toggle"><input type="checkbox" id="follow" ${V.follow?'checked':''} data-act="follow"> رفتن به گوشی کسی که نوبتش است</label>
+  <label class="toggle"><input type="checkbox" ${V.sfx!==false?'checked':''} data-act="sfx"> صدای بازی</label>
+  <label class="toggle"><input type="checkbox" id="peek" ${V.peek?'checked':''} data-act="peek"> نمایش نقش‌ها</label>`;
 }
 function notes(){
   const key=notePin||PHASE_NOTE[G.phase];const N=NOTES[key];
