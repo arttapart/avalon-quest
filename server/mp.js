@@ -22,7 +22,7 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
  else if(ph==='lcShow'&&!(G.lcs.ok||{})[v]&&!G.lcs.steps[G.lcs.k].fin)go('lcGo');
 },400);`;
 (async()=>{const b=await chromium.launch();const P=[],errs=[];globalThis.ERRS=errs;
- for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/functions\/v1|auth\/v1/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
+ for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();await p.addInitScript({path:__dirname+'/audit.js'});p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/functions\/v1|auth\/v1/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
  await P[0].waitForTimeout(2200);
  // host creates
  const named=async(p,nm)=>{await p.waitForSelector('#iName',{timeout:15000});await p.fill('#iName',nm);await p.tap('.iGo');await p.waitForSelector('.ibt:not(.hold) .emb',{timeout:5000});await p.waitForTimeout(900);};
@@ -54,4 +54,4 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
    if(ph.every(x=>x==='end'))break;}
  const fin=await Promise.all(P.map(p=>p.evaluate(()=>G.phase+':'+G.winner+':'+G.players.filter(x=>x.role==='hidden').length)));console.log('final',fin.join(' '),((Date.now()-t0)/1000|0)+'s');
  await P[0].waitForTimeout(9000);await P[0].screenshot({path:OUT+'end.png'});
- const bad=errs.filter(e=>!/404/.test(e));console.log('errors',bad.slice(0,20));await b.close();process.exit(fin.every(x=>x.startsWith('end'))&&!bad.length?0:1);})().catch(e=>{console.log('FATAL',e.message);console.log('errors',JSON.stringify(globalThis.ERRS||[]).slice(0,3000));process.exit(1)});
+ const AUD=new Set();for(const p of P){try{(await p.evaluate(()=>[..._aud.keys()])).forEach(k=>AUD.add(k));}catch(e){}}console.log('AUDIT',JSON.stringify([...AUD]));AUD.forEach(k=>errs.push('layout: '+k));const bad=errs.filter(e=>!/404/.test(e));console.log('errors',bad.slice(0,20));await b.close();process.exit(fin.every(x=>x.startsWith('end'))&&!bad.length?0:1);})().catch(e=>{console.log('FATAL',e.message);console.log('errors',JSON.stringify(globalThis.ERRS||[]).slice(0,3000));process.exit(1)});

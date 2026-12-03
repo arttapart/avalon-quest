@@ -10,14 +10,14 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
-<style>@media (max-width:600px){body{padding:0!important}header.top,.viewing{display:none!important}.screen{border-radius:0!important}.phoneCol{position:static!important;gap:0!important}.phone{width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border-radius:0!important;padding:var(--sat,env(safe-area-inset-top,0px)) 0 var(--sab,env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;background:#0d0a14!important;box-shadow:none!important}.notch{display:none!important}.wrap{gap:12px!important}
+<style>@media (max-width:600px){:root{--scrR:0px}body{padding:0!important}header.top,.viewing{display:none!important}.screen{border-radius:0!important}.phoneCol{position:static!important;gap:0!important}.phone{width:100vw!important;max-width:none!important;height:100vh!important;height:100dvh!important;border-radius:0!important;padding:var(--sat,env(safe-area-inset-top,0px)) 0 var(--sab,env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;background:#0d0a14!important;box-shadow:none!important}.notch{display:none!important}.wrap{gap:12px!important}
 html,body{height:100%!important;overflow:hidden!important;overscroll-behavior:none!important}
 .side{position:fixed!important;top:0;bottom:0;right:0;width:86vw;max-width:380px;z-index:999;overflow:auto;overscroll-behavior:contain;background:#14111d;padding:16px;box-shadow:-8px 0 30px rgba(0,0,0,.7);transform:translateX(110%);transition:transform .3s ease}
 .side.notes{display:none!important}
 body.simOpen #ctrl{transform:none}
 #simBtn{display:block!important}}
 #simBtn{display:none;position:fixed;left:8px;bottom:8px;z-index:1000;width:30px;height:30px;border-radius:50%;border:1px solid rgba(227,181,88,.35);background:rgba(20,17,29,.45);color:rgba(241,226,191,.6);font-size:15px;line-height:28px;padding:0}</style>
-<style>html,body{height:100%!important;margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:#0d0a14!important}body{padding:0!important}header.top,.viewing,.side,.notes,.notch,#simBtn{display:none!important}.wrap{display:block!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}.phoneCol{position:static!important;display:block!important;gap:0!important}.phone{position:fixed!important;inset:0!important;margin:0 auto!important;width:100vw!important;max-width:calc(100dvh * .62)!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;padding:var(--sat,env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) var(--sab,env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)!important;box-sizing:border-box!important;background:#0d0a14!important;box-shadow:none!important}.screen{border-radius:0!important}@media (max-width:600px){.phone{max-width:none!important}}</style>
+<style>:root{--scrR:0px}html,body{height:100%!important;margin:0!important;overflow:hidden!important;overscroll-behavior:none!important;background:#0d0a14!important}body{padding:0!important}header.top,.viewing,.side,.notes,.notch,#simBtn{display:none!important}.wrap{display:block!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important}.phoneCol{position:static!important;display:block!important;gap:0!important}.phone{position:fixed!important;inset:0!important;margin:0 auto!important;width:100vw!important;max-width:calc(100dvh * .62)!important;height:100vh!important;height:100dvh!important;aspect-ratio:auto!important;border-radius:0!important;padding:var(--sat,env(safe-area-inset-top,0px)) env(safe-area-inset-right,0px) var(--sab,env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)!important;box-sizing:border-box!important;background:#0d0a14!important;box-shadow:none!important}.screen{border-radius:0!important}@media (max-width:600px){.phone{max-width:none!important}}</style>
 <style>body.online .side,body.online #simBtn{display:none!important}@media (min-width:601px){body.online header.top,body.online .viewing{display:none!important}body.online .wrap{justify-content:center}}</style>
 <script src="config.js"></script>
 <script>if(window.AQ_NET){document.write('<script src="vendor/supabase-2.120.0.js"><\/script>');document.documentElement.classList.add("online");addEventListener("DOMContentLoaded",()=>document.body.classList.add("online"));}</script>
@@ -66,8 +66,8 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .viewing{font-size:13px;color:var(--muted)}
 .viewing b{color:var(--gold2)}
 .phone{width:auto;aspect-ratio:380/780;max-width:100%;height:min(780px,calc(100vh - 74px));height:min(780px,calc(100dvh - 74px));border-radius:46px;background:#07060b;padding:12px;box-shadow:0 0 0 2px #2b2638,0 30px 80px rgba(0,0,0,.6)}
-.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#2a2140 0%,#15111f 60%,#0f0c17 100%);display:flex;flex-direction:column}
-.screen::after{content:'';position:absolute;inset:0;border-radius:36px;pointer-events:none;z-index:6;box-shadow:inset 0 0 0 4px #ff3b55,inset 0 0 38px 10px rgba(255,40,70,.55);opacity:0;transition:opacity .3s}
+.screen{position:relative;height:100%;border-radius:var(--scrR,36px);overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#2a2140 0%,#15111f 60%,#0f0c17 100%);display:flex;flex-direction:column}
+.screen::after{content:'';position:absolute;inset:0;border-radius:var(--scrR,36px);pointer-events:none;z-index:6;box-shadow:inset 0 0 0 4px #ff3b55,inset 0 0 38px 10px rgba(255,40,70,.55);opacity:0;transition:opacity .3s}
 .screen.alarm::after{animation:alarm 1.6s ease-in-out infinite}
 @keyframes alarm{0%,100%{opacity:.15}50%{opacity:1}}
 .intro{position:absolute;inset:0;z-index:4;background:#120e1f;overflow:hidden;cursor:pointer}
@@ -334,7 +334,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .i2 .ibt.out .emb{animation:bout .45s cubic-bezier(.5,0,.8,.4) forwards!important;animation-duration:.45s!important;animation-delay:0s!important;animation-iteration-count:1!important}
 @keyframes bout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(40px) scale(.85)}}
 .travel{position:absolute;inset:0;background:#120e1f;z-index:4}
-#vfx{position:absolute;inset:0;z-index:20;display:none;opacity:0;transition:opacity .3s;background:#120e1f;border-radius:36px;overflow:hidden}
+#vfx{position:absolute;inset:0;z-index:20;display:none;opacity:0;transition:opacity .3s;background:#120e1f;border-radius:var(--scrR,36px);overflow:hidden}
 #vfx.on{display:block}#vfx.show{opacity:1}#vfx.fade{opacity:0}
 .vc{position:absolute;left:0;right:0;top:calc((100% - var(--kb,0px)) * .46);transition:top .2s ease-out;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;animation:vcIn .5s ease-out both}
 @keyframes vcIn{from{opacity:0;transform:translateY(-44%)}}
@@ -1711,7 +1711,10 @@ function comps(sel){const n=G.n,base=SETUP.base[n]||[];const S=sel||(G.autoSel?[
 const roleImg=r=>ROLES[r].img[0];
 function tokStack(r,n,act,cls){const o=n>1?Math.min(7,24/(n-1)):0;return `<div class="rtok ${ROLES[r].s} ${cls||''}" data-role="${r}" ${act||''}><div class="rst" style="--n:${n};--o:${o}px">${Array.from({length:n},(_,k)=>`<img src="img/r-${r}.webp" alt="" style="--k:${k}">`).join('')}</div><span>${ROLES[r].n}</span></div>`;}
 function rolesModal(host){
-  const st=sheetSt();const S=G.roleSel||[],cs=comps(),vi=Math.min(G.vi||0,cs.length-1),cc=cs[vi]||{l:[]},c=cc.l,cnt=countsOf(c);
+  const st=sheetSt();
+  if(G.n<4)return `<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal rmodal${st} dark"><div class="tmIn"><div class="tmHead">نقش‌ها</div>
+   <p class="tmNote">نقش‌ها وقتی انتخاب می‌شوند که دست‌کم ${fa(4)} نفر در اتاق باشند. الان ${fa(G.n)} نفر حاضرند.</p>
+   <button class="rOk" data-act="lsheetClose">${RBTN}<span>بستن</span></button></div></div>`;const S=G.roleSel||[],cs=comps(),vi=Math.min(G.vi||0,cs.length-1),cc=cs[vi]||{l:[]},c=cc.l,cnt=countsOf(c);
   const ev=c.filter(r=>ROLES[r].s==='e').length;
   const same=cs.filter(x=>x.src===cc.src),ttl=(SRC_T[cc.src]||'')+(same.length>1?' '+fa(same.indexOf(cc)+1):'');
   const ord=ROLE_ORDER.filter(r=>cnt[r]);
