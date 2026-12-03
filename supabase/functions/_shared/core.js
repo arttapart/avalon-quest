@@ -6,25 +6,26 @@ const clone = o => JSON.parse(JSON.stringify(o));
 const LOBBY_ACTS = new Set(['shuffle','seatUp','move','optTog','vi','rolesOk','tmOn','tmSnd','tm+','tm-','start','again']);
 const RES_MS = n => Math.round((0.9 + n * 1.75 + 0.5 + 3.2) * 1000);
 const ROOM_TTL = 8 * 3600 * 1000;
+export const DROP_MS = 15000;                            // lobby: a phone silent this long is removed from the room
 
 export class GameError extends Error { constructor(code) { super(code); this.code = code; } }
 
 export function newRoom(code, uid, name, now = Date.now()) {
   E.fresh(); const G = E.G;
   G.lobby = [cleanName(name)]; G.n = 1; G.phase = 'lobby'; G.rolesOk = false; G.log = [];
-  return { code, members: [{ uid, name: G.lobby[0] }], host: uid, G, ver: 1, pk: 'lobby', pkAt: now, deadline: null, touched: now };
+  return { code, members: [{ uid, name: G.lobby[0], seen: now }], host: uid, G, ver: 1, pk: 'lobby', pkAt: now, deadline: null, touched: now };
 }
 export function cleanName(s) { s = String(s || '').replace(/[<>&"]/g, '').replace(/\s+/g, ' ').trim().slice(0, 14); return s || 'بازیکن'; }
 const seatOf = (room, uid) => room.members.findIndex(m => m.uid === uid);
 
 export function join(room, uid, name, now = Date.now()) {
-  if (seatOf(room, uid) >= 0) return room;              // already in: reconnect
+  const s0 = seatOf(room, uid); if (s0 >= 0) { room.members[s0].seen = now; return room; }   // already in: reconnect
   const G = room.G;
   if (G.phase !== 'lobby') throw new GameError('started');
   if (room.members.length >= 10) throw new GameError('full');
   let nm = cleanName(name), base = nm, k = 2;
   while (G.lobby.includes(nm)) nm = base + ' ' + String(k++).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-  room.members.push({ uid, name: nm }); G.lobby.push(nm); G.n = G.lobby.length;
+  room.members.push({ uid, name: nm, seen: now }); G.lobby.push(nm); G.n = G.lobby.length;
   G.rolesOk = false; G.roleSel = []; G.vi = 0; G.autoSel = false;
   G.log.unshift(`${nm} وارد اتاق شد.`);
   return bump(room, now);
@@ -41,6 +42,20 @@ export function leave(room, uid, now = Date.now()) {
   return bump(room, now);
 }
 
+// presence: every request from a member refreshes its heartbeat (stored only when it moved on by >3s)
+export function touch(room, uid, now = Date.now()) {
+  const m = room.members.find(x => x.uid === uid); if (!m) return false;
+  if (m.seen && now - m.seen < 3000) return false;
+  m.seen = now; room.ver++; return true;
+}
+// lobby only: drop phones that went silent (closed the app, lost network). Returns the removed uids.
+export function prune(room, now = Date.now()) {
+  if (room.G.phase !== 'lobby') return [];
+  const gone = room.members.filter(m => now - (m.seen || 0) > DROP_MS).map(m => m.uid);
+  for (const uid of gone) leave(room, uid, now);
+  return gone;
+}
+
 export function act(room, uid, a, d, now = Date.now()) {
   const seat = seatOf(room, uid); if (seat < 0) throw new GameError('notMember');
   tick(room, now);
@@ -49,6 +64,7 @@ export function act(room, uid, a, d, now = Date.now()) {
   if (a === 'start' && room.members.length < 4) throw new GameError('fewPlayers');
   const ok = E.gAct(a, seat, d || {});
   if (!ok) return room;                                   // invalid / stale action: ignore
+  if (a === 'again') room.members.forEach(m => m.seen = now);   // back to lobby: everyone starts with a fresh heartbeat
   if (a === 'shuffle' || a === 'seatUp' || a === 'move') room.members = room.G.lobby.map(nm => room.members.find(m => m.name === nm));
   return bump(room, now);
 }

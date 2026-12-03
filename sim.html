@@ -375,7 +375,8 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes dragIn{from{opacity:0;transform:scale(.6)}}
 .names.shuf li{animation:nIn .5s both;animation-delay:calc(var(--k)*45ms)}
 @keyframes nIn{from{opacity:0;transform:translateX(-14px) rotate(-3deg)}}
-.paper .pn{margin-top:auto;font-size:11px;opacity:.75}
+.paper .pn{margin-top:auto;font-size:11px;width:100%;display:flex;align-items:center;justify-content:space-between}.paper .pn>span{opacity:.75;margin:0 20px 0 0}
+.exitBtn{display:flex;align-items:center;gap:4px;border:0;background:none;padding:0;margin:0 0 0 20px;color:#7a1f14;font:inherit;font-size:11px;opacity:.8;cursor:pointer}.exitBtn:active{opacity:1}
 .obj{position:absolute;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:#f7e7c0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 .obj img{width:100%}
 .obj span{font-family:var(--display);font-size:15px;line-height:1.25;text-align:center;text-shadow:0 2px 4px #000;white-space:nowrap}
@@ -2118,7 +2119,7 @@ function qbTick(){const el=document.querySelector('.qbTime');if(!el)return;let m
 const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','card-back.webp','night-mist.webp','mapw'+(G.art||G.n)+'.webp','ic-help.webp','tok-lead.webp','tok-vet.webp','tok-magic.webp','ic-trophy.webp','tok-good.webp','tok-evil.webp','tok-amulet.webp','tok-back.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
 function paperHTML(host,live){return `<div class="paper"><div class="prow"><span class="ps">${host?'برای جابه‌جایی، اسم را بکش':'ترتیب نشستن دور میز'}</span>${host?`<button class="shufBtn" ${live?'data-act="shuffle"':''}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>چیدمان تصادفی</button>`:''}</div>
      <ol class="names ${live&&ui.shuf?'shuf':''}" ${live?'id="names"':''}>${G.lobby.map((nm,k)=>`<li data-i="${k}" style="--k:${k}"><i>${fa(k+1)}</i>${esc(nm)}${k===hostSeat()?'<em>میزبان</em>':''}</li>`).join('')}</ol>
-     <div class="pn">${fa(G.n)} نفر حاضرند</div></div>`;}
+     <div class="pn"><span>${fa(G.n)} نفر حاضرند</span>${live&&ONLINE?`<button class="exitBtn" data-act="leaveRoom"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M9 16l-4-4 4-4"/><path d="M5 12h10"/></svg>خروج از اتاق</button>`:''}</div></div>`;}
 function lobbyTable(){
   const host=isHost(),t=G.timers,chk=G.preset==='custom'?customCheck():{errs:[]},c=countsOf(roleList());
   const good=Object.keys(c).filter(k=>ROLES[k].s!=='e').reduce((s,k)=>s+c[k],0),evil=G.n-good;
@@ -2228,8 +2229,9 @@ const NET={ver:0,code:null,host:0,skew:0,uid:null,sb:null,ch:null,es:null,dl:nul
         if(this.cfg.kind==='supabase'){const {data:{session}}=await this.sb.auth.getSession();r=await fetch(this.cfg.url+'/functions/v1/game',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,apikey:this.cfg.anon},body:JSON.stringify(body)});}
         else r=await fetch((this.cfg.base||'')+'/api',{method:'POST',headers:{'content-type':'application/json','x-uid':this.uid},body:JSON.stringify(body)});
         if(r.status>=500&&k<3)throw new Error('srv');res=await r.json();}catch(e){await new Promise(z=>setTimeout(z,500*(k+1)));}}
-    if(!res){netToast(NET_ERR.net);return{ok:false,err:'net'};}
+    if(!res){if(!body.noToast)netToast(NET_ERR.net);return{ok:false,err:'net'};}
     if(res.view)this.apply(res.view);
+    if(res.err==='notMember'&&this.code&&(this.ready||this.hb)&&['ping','sync','act','tick'].includes(op))netDropped();
     if(!res.ok&&res.err&&!body.quiet)netToast(NET_ERR[res.err]||NET_ERR.net);
     return res;},
   send(a,d){this.call('act',{a,d});},
@@ -2252,8 +2254,18 @@ function onNetState(p,g){
   render();}
 async function netBoot(){V.follow=false;try{await NET.init();}catch(e){}const code=lsGet('aq-code');if(!code)return;NET.code=code;
   const r=await NET.call('sync',{quiet:1});if(!(r.ok&&r.view&&r.view.G)){lsDel('aq-code');NET.code=null;NET.ver=0;return;}
-  try{introAudio.pause();}catch(e){}NET.ready=true;NET.subscribe();ui={sec:0};const sc=document.getElementById('scr');sc._h='';render();}
-function netJoined(view){NET.code=view.code;lsSet('aq-code',view.code);NET.subscribe();}
+  try{introAudio.pause();}catch(e){}NET.ready=true;NET.subscribe();netBeat();ui={sec:0};const sc=document.getElementById('scr');sc._h='';render();}
+function netJoined(view){NET.code=view.code;lsSet('aq-code',view.code);NET.subscribe();netBeat();}
+/* lobby heartbeat: a phone that stays silent ~15s (app closed, network lost) is removed from the room by the server */
+function netBeat(){clearInterval(NET.hb);NET.hb=setInterval(()=>{if(!NET.code||NET.pinging||!G||G.phase!=='lobby'||document.visibilityState==='hidden')return;
+  NET.pinging=true;NET.call('ping',{quiet:1,noToast:1}).finally(()=>NET.pinging=false);},4000);}
+/* we were dropped (e.g. phone was offline): rejoin the same room automatically while it is still in the lobby */
+async function netDropped(){if(NET.rejoining)return;NET.rejoining=true;const code=NET.code;
+  const r=await NET.call('join',{code,name:lsGet('aq-name')||'',quiet:1,noToast:1});NET.rejoining=false;
+  if(r.ok&&r.view){netToast('اتصالت قطع شده بود؛ دوباره وارد اتاق شدی');return;}
+  netToast(r.err==='started'?'بازی بدون تو شروع شد':'از اتاق خارج شدی');lsDel('aq-code');NET.code=null;setTimeout(()=>location.reload(),2200);}
+async function netLeave(){if(NET.leaving)return;NET.leaving=true;clearInterval(NET.hb);const b=document.querySelector('.exitBtn');if(b)b.disabled=true;
+  await NET.call('leave',{quiet:1,noToast:1});lsDel('aq-code');NET.code=null;location.reload();}
 function keepAwake(){if(!ONLINE||!navigator.wakeLock||(NET.wl&&!NET.wl.released))return;navigator.wakeLock.request('screen').then(l=>NET.wl=l).catch(()=>{});}
 document.addEventListener('visibilitychange',()=>{if(!ONLINE||document.visibilityState!=='visible'||!NET.ready)return;NET.wl=null;keepAwake();NET.call('sync',{quiet:1});if(NET.cfg.kind!=='supabase'&&(!NET.es||NET.es.readyState===2))NET.subscribe();});
 document.addEventListener('pointerdown',keepAwake,{passive:true});
@@ -2372,6 +2384,7 @@ document.addEventListener('click',e=>{
    case 'endPSx':ui.ePS=null;break;
    case 'sfx':V.sfx=b.checked;if(!V.sfx)drums(false);break;
    case 'again':act('again');break;
+   case 'leaveRoom':netLeave();return;
    case 'view':G.view=i;ui.open=null;ui.card=null;break;
    case 'follow':V.follow=b.checked;break;
    case 'peek':V.peek=b.checked;break;

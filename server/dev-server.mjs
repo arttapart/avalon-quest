@@ -1,7 +1,7 @@
 // Local stand-in for the Supabase backend: same core, same /api ops, SSE push instead of realtime.
 // Usage: node dev-server.mjs <port> <static dir> [latencyMs]
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
-import { newRoom, join, leave, act, tick, viewFor, GameError, expired } from '../supabase/functions/_shared/core.js';
+import { newRoom, join, leave, act, tick, touch, prune, viewFor, GameError, expired } from '../supabase/functions/_shared/core.js';
 const [port = 8790, dir = '.', lat = 0] = process.argv.slice(2);
 const rooms = new Map(), streams = new Map();
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.mp3': 'audio/mpeg', '.css': 'text/css' };
@@ -9,7 +9,9 @@ function push(room) { const now = Date.now(); for (const m of room.members) for 
 export function handle(uid, b) {
   const now = Date.now(); let room = b.code ? rooms.get(String(b.code)) : null;
   if (room && expired(room, now)) { rooms.delete(room.code); room = null; }
+  if (room) { touch(room, uid, now); if (prune(room, now).length) { if (!room.members.length) rooms.delete(room.code); push(room); } }
   switch (b.op) {
+    case 'ping': if (!room) throw new GameError('notFound'); if (!room.members.some(m => m.uid === uid)) throw new GameError('notMember'); return { ok: true };
     case 'create': { let code; do code = String(1000 + Math.floor(Math.random() * 9000)); while (rooms.has(code)); room = newRoom(code, uid, b.name, now); rooms.set(code, room); break; }
     case 'peek': if (!room) throw new GameError('notFound'); if (room.members.some(m => m.uid === uid)) return { ok: true }; if (room.G.phase !== 'lobby') throw new GameError('started'); if (room.members.length >= 10) throw new GameError('full'); return { ok: true };
     case 'join': if (!room) throw new GameError('notFound'); join(room, uid, b.name, now); break;
@@ -41,5 +43,5 @@ const server = http.createServer((req, res) => {
     else { res.writeHead(200, { 'content-type': type, 'content-length': st.size }); fs.createReadStream(f).pipe(res); } });
 });
 // server-side timer safety net (clients also call tick)
-setInterval(() => { const now = Date.now(); for (const r of rooms.values()) if (r.deadline != null && now >= r.deadline && tick(r, now)) push(r); }, 500);
+setInterval(() => { const now = Date.now(); for (const r of rooms.values()) { if (prune(r, now).length) { if (!r.members.length) rooms.delete(r.code); push(r); } } for (const r of rooms.values()) if (r.deadline != null && now >= r.deadline && tick(r, now)) push(r); }, 500);
 server.listen(+port, () => console.log('dev server on', port));
