@@ -17,6 +17,9 @@ html,body{height:100%!important;overflow:hidden!important;overscroll-behavior:no
 body.simOpen #ctrl{transform:none}
 #simBtn{display:block!important}}
 #simBtn{display:none;position:fixed;left:8px;bottom:8px;z-index:1000;width:30px;height:30px;border-radius:50%;border:1px solid rgba(227,181,88,.35);background:rgba(20,17,29,.45);color:rgba(241,226,191,.6);font-size:15px;line-height:28px;padding:0}</style>
+<style>body.online .side,body.online #simBtn{display:none!important}@media (min-width:601px){body.online header.top,body.online .viewing{display:none!important}body.online .wrap{justify-content:center}}</style>
+<script src="config.js"></script>
+<script>if(window.AQ_NET){document.write('<script src="vendor/supabase-2.120.0.js"><\/script>');document.documentElement.classList.add("online");addEventListener("DOMContentLoaded",()=>document.body.classList.add("online"));}</script>
 <title>شبیه‌ساز Avalon Quest</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -702,6 +705,8 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .lcMsg{min-height:3.2em;display:block;text-align:center;max-width:84cqw;animation:fadeIn .5s both}.lcMsg.fin{font-size:24px!important}.lcMsg.fin.e{color:#ff8f9e}.lcMsg.fin.g{color:#8fe1e5}
 .qChoose{color:#ffe3a0}
 .lcTab{display:flex;flex-direction:column;gap:.9cqh;width:94cqw}
+.vn .vName{display:block;margin:2.2cqh auto 0;width:62cqw;max-width:320px;padding:.6em .8em;font:inherit;font-size:22px;text-align:center;color:#f1e2bf;background:rgba(20,10,30,.55);border:0;border-bottom:2px solid rgba(227,181,88,.7);border-radius:0;outline:none}.vn .vGo{margin:3cqh auto 0}#vErr{display:block;min-height:1.4em;margin-top:1.2cqh;color:#ffb0bc;font-size:13px}
+#netToast{position:fixed;left:50%;bottom:9vh;transform:translate(-50%,20px);z-index:2000;max-width:86vw;padding:10px 18px;border-radius:12px;background:rgba(20,12,30,.92);color:#f1e2bf;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}#netToast.on{opacity:1;transform:translate(-50%,0)}
 .lcLow{width:90cqw;margin-top:4.5cqh;text-align:center}
 .lcGo{min-height:11cqh;margin-top:1.4cqh;display:flex;flex-direction:column;align-items:center;gap:1cqh;animation:fadeIn .45s both}.lcGo .stdNote{opacity:.8}
 .lcCard{display:flex;flex-direction:column;align-items:center;gap:.9cqh;animation:lcIn .55s cubic-bezier(.2,.9,.3,1.15) both}
@@ -1136,7 +1141,7 @@ function bindVids(){document.querySelectorAll('video.hrV,video.eVid').forEach(v=
   if(['huntDecide','huntShow','hunt'].includes(G.phase))preVid('v-hunt');if(['hunt','huntRes','lc','lcShow','revShow','discuss'].includes(G.phase)){preVid('v-wing');preVid('v-wine');}}
 function bindCrown(){document.querySelectorAll('video.cvid').forEach(v=>{if(v._b)return;v._b=1;const ov=v.closest('.crownOv');v.muted=false;const pl=v.play();if(pl)pl.catch(()=>{v.muted=true;v.play().catch(()=>{});});v.addEventListener('ended',()=>{if(ov)return;if(G.phase==='crown'&&!ui.cvDone){ui.cvDone=true;try{const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);ui.cvEnd=c.toDataURL('image/jpeg',.95);}catch(e){}}});});}
 function tableFlow(){const ph=G.phase,v=G.view,mine=G.lv[v];
-  const lobbyPaper=`<div class="${G.view===0?'host':'guest'} ghostHud">${paperHTML(G.view===0,false)}</div>`;
+  const lobbyPaper=`<div class="${isHost()?'host':'guest'} ghostHud">${paperHTML(isHost(),false)}</div>`;
   let s2='';
   if(ph==='lvote'){const done=mine!=null;
     s2=`<div class="tfT ${ui.orbDone==='lvote'?'shown':''}">فرمانده را انتخاب کن</div><div class="scraps">${scrapsHTML(mine,true)}</div><div class="tfW ${done?'on':''}">${done?'تا وقتی همه رای نداده‌اند، می‌توانی نظرت را عوض کنی':''}</div>`;}
@@ -1186,7 +1191,7 @@ function castVote(i,t){if(G.phase!=='lvote'||t===i)return;G.lv[i]=t;if(G.players
 function resolveVote(){const c={};Object.values(G.lv).forEach(t=>c[t]=(c[t]||0)+1);const mx=Math.max(...Object.values(c));const top=Object.keys(c).filter(k=>c[k]===mx).map(Number);
   G.players.forEach(p=>p.vet=false);G.leader=rnd(top);G.first=G.leader;P(G.leader).vet=true;G.nightOk={};G.phase='crown';log(`${name(G.leader)} با رای جمع فرمانده‌ی اول شد.`);}
 function nightGo(i){if(G.phase!=='crown')return;G.nightOk[i]=true;if(G.players.every(p=>G.nightOk[p.id])){G.phase='reveal';ui.nightT=Date.now();}}
-function knowledge(i){
+function knowledge(i){if(ONLINE&&G._know&&i===G.view)return G._know;
   const me=P(i),out=[];
   const r0=me.role,hunterHidden=G.mode==='dc'&&G.n>=6;
   if(['minion','morgana','trickster','brute','lunatic','revealer'].includes(r0)){
@@ -1598,19 +1603,29 @@ function vfxStart(mode){
   tv.onended=()=>vfxEnd(mode==='join'?1:0);
   tv.playbackRate=1.25;tv.preservesPitch=true;tv.play().catch(()=>{tv.muted=true;tv.play().catch(()=>{});});
   setTimeout(()=>{G.phase='travel';ui={};render();},256);
-  if(mode==='join'){const chk=()=>{if(VX.mode!=='join')return;if(tv.currentTime>=PAUSE_A){tv.pause();codeBox();}else requestAnimationFrame(chk)};requestAnimationFrame(chk);}
+  if(mode==='join'||ONLINE){const chk=()=>{if(VX.mode!==mode)return;if(tv.currentTime>=PAUSE_A){tv.pause();if(mode==='join')codeBox();else nameBox();}else requestAnimationFrame(chk)};requestAnimationFrame(chk);}
 }
 function codeBox(){const el=document.getElementById('vcode');
-  el.innerHTML=`<div class="vc" id="vc"><p>کد اتاق را وارد کن</p><div class="jcode">${[0,1,2,3].map(k=>`<span class="${k===0?'cur':''}"></span>`).join('')}<input id="vin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="کد اتاق"></div><small>آزمایشی: ${fa(ROOM)}</small></div>`;
+  el.innerHTML=`<div class="vc" id="vc"><p>کد اتاق را وارد کن</p><div class="jcode">${[0,1,2,3].map(k=>`<span class="${k===0?'cur':''}"></span>`).join('')}<input id="vin" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="کد اتاق"></div>${ONLINE?'<small id="vErr"></small>':`<small>آزمایشی: ${fa(ROOM)}</small>`}</div>`;
   const inp=document.getElementById('vin'),sp=el.querySelectorAll('.jcode span');inp.focus();
   inp.oninput=()=>{const c=inp.value.replace(/\D/g,'').slice(0,4);inp.value=c;
     sp.forEach((s,k)=>{s.textContent=fa(c[k]||'');s.classList.toggle('cur',k===c.length);s.classList.toggle('fill',k<c.length);});
+    if(c.length===4&&ONLINE){inp.disabled=true;NET.call('peek',{code:c,quiet:1}).then(r=>{const v=document.getElementById('vc');if(r.ok){VX.code=c;v.classList.add('ok');setTimeout(()=>nameBox(),350);return;}
+        document.getElementById('vErr').textContent=NET_ERR[r.err]||NET_ERR.notFound;v.classList.remove('bad');void v.offsetWidth;v.classList.add('bad');setTimeout(()=>{inp.disabled=false;inp.value='';inp.oninput();inp.focus();},600);});return;}
     if(c.length===4){if(c===ROOM){el.querySelector('.vc').classList.add('ok');setTimeout(()=>{el.innerHTML='';const t=document.getElementById('tv');t.playbackRate=1.25;t.play().catch(()=>{});},350);}
       else{const v=document.getElementById('vc');v.classList.remove('bad');void v.offsetWidth;v.classList.add('bad');inp.disabled=true;
         setTimeout(()=>{inp.disabled=false;inp.value='';inp.oninput();inp.focus();},500);}}};
 }
+function nameBox(){const el=document.getElementById('vcode');
+  el.innerHTML=`<div class="vc vn" id="vc"><p>نامت را بنویس</p><input id="vname" class="vName" maxlength="14" autocomplete="off" enterkeyhint="go" aria-label="نام" value="${esc(lsGet('aq-name')||'')}"><button class="rOk vGo" id="vgo">${RBTN}<span>${VX.mode==='join'?'ورود به اتاق':'ساختن اتاق'}</span></button><small id="vErr"></small></div>`;
+  const inp=document.getElementById('vname'),go=document.getElementById('vgo');setTimeout(()=>inp.focus(),60);
+  const submit=async()=>{const nm=inp.value.trim();if(!nm){inp.focus();return;}go.disabled=true;inp.blur();lsSet('aq-name',nm);
+    const r=VX.mode==='join'?await NET.call('join',{code:VX.code,name:nm,quiet:1}):await NET.call('create',{name:nm,quiet:1});
+    if(!r.ok||!r.view){go.disabled=false;document.getElementById('vErr').textContent=NET_ERR[r.err]||NET_ERR.net;return;}
+    netJoined(r.view);document.getElementById('vc').classList.add('ok');setTimeout(()=>{el.innerHTML='';const t=document.getElementById('tv');t.playbackRate=1.25;t.play().catch(()=>{});},350);};
+  go.onclick=e=>{e.stopPropagation();submit();};inp.onkeydown=e=>{if(e.key==='Enter')submit();};}
 const LOBBY_IMG=['t-s1.jpg','t-s2.jpg','t-s3.jpg','o-hourglass.webp','o-hourglass-crown.webp','o-cards.webp','o-book.webp','o-seal.webp'].map(f=>{const im=new Image();im.src='img/'+f;return im;});
-function vfxEnd(view){G.phase='lobby';G.view=view;ui={sec:0};render();const box=document.getElementById('vfx');
+function vfxEnd(view){if(ONLINE){NET.ready=true;}else{G.phase='lobby';G.view=view;}ui={sec:0};render();const box=document.getElementById('vfx');
   const imgs=[...document.querySelectorAll('.lob img')].map(i=>i.decode?i.decode().catch(()=>{}):0);
   Promise.race([Promise.all(imgs),new Promise(r=>setTimeout(r,1500))]).then(()=>{box.classList.add('fade');setTimeout(()=>{box.className='';VX={};},300);});}
 function vkey(){}function vfxAbort(){}
@@ -2058,7 +2073,7 @@ const QSCORE_HTML=()=>{const n=G.n,r=(t,v,m)=>`<div class="wsr"><span>${t}</span
  <div class="stdNote">امتیاز حدس درست بسته به زمان آخرین تغییرش تا ۲ برابر می‌شود: هرچه زودتر، بیشتر. حدس‌های هم‌تیمی‌های شر درباره‌ی هم، امتیاز منفی ندارد. بازیکنی که استعلام شده یا لو رفته دیگر حدس‌پذیر نیست، ولی آخرین حدس قبلی‌ات درباره‌اش حساب می‌شود.</div></div>`;};
 const RPTS=r=>['servant','minion'].includes(r)?1:['morgana','hunter'].includes(r)?2:3;
 const qbSide=i=>(P(i).role==='mutineer'&&G.mutGood)?'g':R(i).s;
-function qbSideOK(v){if(ROLES[P(v).role].s!=='e')return true;const m=nightInfo(v).mates;return G.players.some(p=>p.id!==v&&ROLES[p.role].s==='e'&&!m.includes(p.name));}
+function qbSideOK(v){if(ONLINE)return G._sideOK!==false;if(ROLES[P(v).role].s!=='e')return true;const m=nightInfo(v).mates;return G.players.some(p=>p.id!==v&&ROLES[p.role].s==='e'&&!m.includes(p.name));}
 function qbScores(){const T=Math.max(1,(G.tEnd||Date.now())-(G.t0||0)),side=qbSide;const sc={};G.players.forEach(p=>sc[p.id]=side(p.id)===G.winner?G.n:0);
   G.players.forEach(p=>{const v=p.id,gs=(G.guess||{})[v]||{},sOK=qbSideOK(v);
     Object.keys(gs).forEach(k=>{const i=+k,g=gs[k];if((G.checks||[]).some(c=>c.t===i&&c.at!=null&&c.at<g.t))return;
@@ -2088,27 +2103,27 @@ function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
   const o=q.querySelector('.orb.qbmv');if(o&&!o._q){o._q=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.qbIn=true;render();});}
   const c=document.getElementById('qCard');if(c&&!c._b){c._b=1;let t=null;c.addEventListener('pointerdown',e=>{c.classList.add('press');});
     ['pointerup','pointercancel','pointerleave'].forEach(n=>c.addEventListener(n,()=>{clearTimeout(t);c.classList.remove('press');}));c.oncontextmenu=e=>e.preventDefault();}
-  if(G.phase==='result'&&ui.resT!==G.qi){ui.resT=G.qi;const q=G.qi,n=G.results.at(-1).cards.length;setTimeout(()=>{if(G.phase==='result'&&G.qi===q){afterResult();follow();render();}},(R_T0+n*R_DT+.5+3.2)*1000);}
+  if(G.phase==='result'&&ui.resT!==G.qi){ui.resT=G.qi;const q=G.qi,n=G.results.at(-1).cards.length;setTimeout(()=>{if(!ONLINE&&G.phase==='result'&&G.qi===q){afterResult();follow();render();}},(R_T0+n*R_DT+.5+3.2)*1000);}
   if(G.phase!=='result')ui.resSeen=G.results.length;
-  if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
-  if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;hsNext();follow();render();},G.hd.hunt?4200:3200);}
-  if(G.phase==='huntRes'&&!ui.hrT){ui.hrT=setTimeout(()=>{ui.hrT=null;huntEnd();render();},14800);}
-  if(G.phase==='lcShow'){const key=G.lcs.id+':'+G.lcs.k;if(ui.lcTk!==key){ui.lcTk=key;clearTimeout(ui.lcT);const st=G.lcs.steps[G.lcs.k];ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;if(st.fin)lcEnd();else ui.lcGo=key;render();},st.fin?4200:st.act!=null?6200:2200);}}
+  if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;if(!ONLINE)revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
+  if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;if(!ONLINE)hsNext();follow();render();},G.hd.hunt?4200:3200);}
+  if(G.phase==='huntRes'&&!ui.hrT){ui.hrT=setTimeout(()=>{ui.hrT=null;if(!ONLINE)huntEnd();render();},14800);}
+  if(G.phase==='lcShow'){const key=G.lcs.id+':'+G.lcs.k;if(ui.lcTk!==key){ui.lcTk=key;clearTimeout(ui.lcT);const st=G.lcs.steps[G.lcs.k];ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;if(st.fin){if(!ONLINE)lcEnd();}else ui.lcGo=key;render();},st.fin?4200:st.act!=null?6200:2200);}}
   /* my turn to talk: chime + vibration once */
   if(G.phase==='talk'&&speaker()===G.view){const k=G.qi+'-'+G.talk.k+'-'+G.view;if(ui.cue!==k){ui.cue=k;chime();try{navigator.vibrate&&navigator.vibrate([90,60,140])}catch(e){}}}}
 function chime(){if(!V.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;
   [[659,0],[988,.12]].forEach(([f,d])=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0.0001,t+d);g.gain.exponentialRampToValueAtTime(0.18,t+d+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+d+0.6);o.connect(g).connect(actx.destination);o.start(t+d);o.stop(t+d+0.65);});}catch(e){}}
 function qbTick(){const el=document.querySelector('.qbTime');if(!el)return;let ms=null;
-  if(G.phase==='talk'&&G.talk)ms=G.talk.end-Date.now();else if(G.phase==='team'&&G.leadEnd)ms=G.leadEnd-Date.now();else if(G.phase==='discuss')ms=G.discussEnd-Date.now();else if(G.phase==='huntDecide'){ms=G.hd.end-Date.now();if(ms<=0){hdResolve();follow();render();return;}}if(ms==null)return;
+  if(G.phase==='talk'&&G.talk)ms=G.talk.end-Date.now();else if(G.phase==='team'&&G.leadEnd)ms=G.leadEnd-Date.now();else if(G.phase==='discuss')ms=G.discussEnd-Date.now();else if(G.phase==='huntDecide'){ms=G.hd.end-Date.now();if(ms<=0&&!ONLINE){hdResolve();follow();render();return;}}if(ms==null)return;
   const s=clockStr(ms);if(el.textContent!==s)el.textContent=s;el.classList.toggle('over',ms<0);}
 
 /* ---------- table lobby ---------- */
 const TPRE={};function preTable(){preCrownVid();['pg-1.webp','pg-2.webp','pg-3.webp','paper.webp','rim.webp','seal.webp','crown-cut.webp','crown-end.webp','btn-gold.webp','card-back.webp','night-mist.webp','mapw'+(G.art||G.n)+'.webp','ic-help.webp','tok-lead.webp','tok-vet.webp','tok-magic.webp','ic-trophy.webp','tok-good.webp','tok-evil.webp','tok-amulet.webp','tok-back.webp'].forEach(f=>{if(TPRE[f])return;const im=new Image();im.decoding='async';im.src='img/'+f;TPRE[f]=im;if(im.decode)im.decode().catch(()=>{});});}
 function paperHTML(host,live){return `<div class="paper"><div class="prow"><span class="ps">${host?'برای جابه‌جایی، اسم را بکش':'ترتیب نشستن دور میز'}</span>${host?`<button class="shufBtn" ${live?'data-act="shuffle"':''}><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>چیدمان تصادفی</button>`:''}</div>
-     <ol class="names ${live&&ui.shuf?'shuf':''}" ${live?'id="names"':''}>${G.lobby.map((nm,k)=>`<li data-i="${k}" style="--k:${k}"><i>${fa(k+1)}</i>${esc(nm)}${nm===NAMES[0]?'<em>میزبان</em>':''}</li>`).join('')}</ol>
+     <ol class="names ${live&&ui.shuf?'shuf':''}" ${live?'id="names"':''}>${G.lobby.map((nm,k)=>`<li data-i="${k}" style="--k:${k}"><i>${fa(k+1)}</i>${esc(nm)}${k===hostSeat()?'<em>میزبان</em>':''}</li>`).join('')}</ol>
      <div class="pn">${fa(G.n)} نفر حاضرند</div></div>`;}
 function lobbyTable(){
-  const host=G.view===0,t=G.timers,chk=G.preset==='custom'?customCheck():{errs:[]},c=countsOf(roleList());
+  const host=isHost(),t=G.timers,chk=G.preset==='custom'?customCheck():{errs:[]},c=countsOf(roleList());
   const good=Object.keys(c).filter(k=>ROLES[k].s!=='e').reduce((s,k)=>s+c[k],0),evil=G.n-good;
   const tv=k=>t[k].on?fa(t[k].s)+' ثانیه':'خاموش';
   const PRE={base:'پایه',opt:'پیشنهاد دفترچه',custom:'انتخاب دستی'};
@@ -2116,7 +2131,7 @@ function lobbyTable(){
   const art=(n,inner)=>`<section class="sec"><div class="art"><img class="tb" src="img/t-s${n}.jpg" alt="">${inner}</div></section>`;
   return `<div class="lob ${host?'host':'guest'}">
   <div class="pan" id="pan">
-   ${art(1,`<div class="topRow"><div class="roomNo">اتاق ${fa(ROOM)}</div><button class="hgTop" data-act="lsheet" data-v="timers" aria-label="زمان‌بندی"><img src="img/o-hourglass.webp" alt=""></button></div>${paperHTML(host,true)}
+   ${art(1,`<div class="topRow"><div class="roomNo">اتاق ${fa(ONLINE?NET.code:ROOM)}</div><button class="hgTop" data-act="lsheet" data-v="timers" aria-label="زمان‌بندی"><img src="img/o-hourglass.webp" alt=""></button></div>${paperHTML(host,true)}
 `)}
   </div>
   <div class="lmist"></div>
@@ -2137,7 +2152,7 @@ function lobbySheet(host){const s=ui.sheet,t=G.timers;if(s==='timers')return tim
 function bindLobby(){const pan=document.getElementById('pan');if(!pan)return;preTable();bindRoles();
   pan.scrollLeft=(ui.sec||0)*pan.clientWidth;
   pan.onscroll=()=>{const k=Math.round(pan.scrollLeft/pan.clientWidth);if(k!==ui.sec){ui.sec=k;document.querySelectorAll('.dots button').forEach((d,j)=>d.classList.toggle('on',j===k));}};
-  if(G.view!==0)return;
+  if(!isHost())return;
   document.querySelectorAll('#names li').forEach(li=>{
     li.onpointerdown=e=>{if(e.button>0||li._busy)return;const ol=document.getElementById('names'),lis=[...ol.children],i=lis.indexOf(li),h=li.offsetHeight+2,y0=e.clientY;
       li.setPointerCapture(e.pointerId);li.classList.add('drag');lis.forEach(o=>{if(o!==li)o.classList.add('shift')});let to=i;
@@ -2147,12 +2162,104 @@ function bindLobby(){const pan=document.getElementById('pan');if(!pan)return;pre
       li.onpointerup=li.onpointercancel=()=>{li.onpointermove=li.onpointerup=li.onpointercancel=null;li._busy=true;
         li.classList.remove('drag');li.classList.add('settle');li.style.transform=`translateY(${(to-i)*h}px)`;
         setTimeout(()=>{lis.forEach(o=>{o.classList.remove('shift','settle','drag');o.style.transform='';});li._busy=false;
-          if(to!==i){const [m]=G.lobby.splice(i,1);G.lobby.splice(to,0,m);ol.removeChild(li);ol.insertBefore(li,ol.children[to]||null);
+          if(to!==i){act('move',{i,to});ol.removeChild(li);ol.insertBefore(li,ol.children[to]||null);
             [...ol.children].forEach((o,k)=>{o.dataset.i=k;o.style.setProperty('--k',k);o.querySelector('i').textContent=fa(k+1);});}
           ui.shuf=false;},200);};};
   });
 }
 
+/* ---------- game actions: the ONLY place game state (G) changes from player input; shared by the offline sim and the server ---------- */
+const ONLINE=!!window.AQ_NET;
+function gAct(a,who,d){d=d||{};const i=d.i,v=d.v,ph=G.phase,me=G.players[who];
+  switch(a){
+   case 'shuffle':{if(ph!=='lobby')return false;const L=G.lobby;for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]];}return true;}
+   case 'move':{if(ph!=='lobby')return false;const L=G.lobby,f=+d.i,t=+d.to;if(!(f>=0&&f<L.length&&t>=0&&t<L.length&&f!==t))return false;const [m]=L.splice(f,1);L.splice(t,0,m);return true;}
+   case 'seatUp':{if(ph!=='lobby'||!(i>0&&i<G.lobby.length))return false;const L=G.lobby;[L[i-1],L[i]]=[L[i],L[i-1]];return true;}
+   case 'optTog':{if(ph!=='lobby')return false;if(G.autoSel){G.autoSel=false;G.roleSel=[];}const S=G.roleSel||[];G.roleSel=S.includes(v)?S.filter(x=>x!==v):[...S,v];G.vi=0;return true;}
+   case 'vi':{if(ph!=='lobby')return false;const n=comps().length;setVi(Math.max(0,Math.min(n-1,(G.vi||0)+(+v))));return true;}
+   case 'rolesOk':{if(ph!=='lobby')return false;const cs=comps(),c=cs[Math.min(G.vi||0,cs.length-1)];if(!c)return false;G.preset='custom';G.custom=countsOf(c.l);G.drop=c.drop||0;G.mode=c.src;G.rolesOk=true;return true;}
+   case 'tmOn':if(!G.timers[v])return false;G.timers[v].on=!G.timers[v].on;return true;
+   case 'tmSnd':if(!G.timers[v])return false;G.timers[v].snd=G.timers[v].snd===false;return true;
+   case 'tm+':if(!G.timers[v])return false;G.timers[v].s=Math.min(300,G.timers[v].s+15);return true;
+   case 'tm-':if(!G.timers[v])return false;G.timers[v].s=Math.max(15,G.timers[v].s-15);return true;
+   case 'start':if(ph!=='lobby'||!G.rolesOk||G.n<4||G.n>10)return false;startGame();return true;
+   case 'again':if(ph!=='end')return false;fresh(keepSettings());G.phase='lobby';return true;
+  }
+  if(!me)return false;
+  switch(a){
+   case 'lvote':if(ph!=='lvote')return false;castVote(who,+v);return true;
+   case 'nightGo':if(ph!=='crown')return false;nightGo(who);return true;
+   case 'ready':if(ph!=='reveal'||me.ready)return false;me.ready=true;if(!pending().length){log(`${name(G.leader)} فرمانده‌ی اول است.`);toTeam();}return true;
+   case 'talkDone':if(ph!=='talk'||speaker()!==who)return false;talkNext();return true;
+   case 'qbSend':{if(ph!=='team'||who!==G.leader)return false;const T=(d.team||[]).map(Number);if(T.length!==sizes()[G.qi]||new Set(T).size!==T.length||T.some(x=>!G.players[x])||!T.includes(+d.mag))return false;G.team=T;G.magic=+d.mag;confirmTeam();return true;}
+   case 'play':{if(ph!=='quest'||!G.team.includes(who)||G.plays[who]!=null||!['s','f'].includes(d.c)||!cardOptions(who)[d.c])return false;play(who,d.c);return true;}
+   case 'qbTransTap':{if(ph!=='transition'||who!==G.leader||!G.players[i])return false;const needA=G.amuNow&&G.players.some(p=>canAmu(p.id));if(i===G.nextLeader){G.nextLeader=null;G.amuTo=null;}else if(G.nextLeader==null){if(canLead(i))G.nextLeader=i;}else if(needA){if(canAmu(i))G.amuTo=i;}else if(canLead(i))G.nextLeader=i;return true;}
+   case 'qbReTrans':if(ph!=='transition'||who!==G.leader)return false;G.nextLeader=null;G.amuTo=null;return true;
+   case 'transOk':if(ph!=='transition'||who!==G.leader||G.nextLeader==null)return false;confirmTransition();return true;
+   case 'qbCheckOk':{const t=+d.t;if(ph!=='amuPick'||who!==G.amuHolder||!G.players[t]||!canCheck(t))return false;G.amuTarget=t;G.phase='amuCard';log(`${name(G.amuHolder)} وفاداری ${name(G.amuTarget)} را بررسی می‌کند.`);return true;}
+   case 'qbLoyOk':if(ph!=='amuCard'||who!==G.amuTarget||!cardChoices(who).includes(d.c))return false;G.amuCard=d.c;P(G.amuTarget).checked=true;G.phase='amuSee';return true;
+   case 'seeOk':if(ph!=='amuSee'||who!==G.amuHolder)return false;G.checks.push({by:G.amuHolder,t:G.amuTarget,c:G.amuCard,at:Date.now()-(G.t0||0)});G.phase='newRound';return true;
+   case 'qbNewRound':if(ph!=='newRound'||who!==G.leader)return false;toTeam();return true;
+   case 'discussOk':if(ph!=='discuss'||who!==G.leader)return false;afterDiscuss();return true;
+   case 'qbGSave':{const t=+d.t;if(!G.players[t]||t===who||!G.t0||ph==='end')return false;const cur=((G.guess||{})[who]||{})[t]||{};G.guess=G.guess||{};G.guess[who]=G.guess[who]||{};G.guess[who][t]={s:qbSideOK(who)?(d.s||cur.s):'g',r:d.s?(d.r||null):(d.r||cur.r||null),t:Date.now()-(G.t0||Date.now())};return true;}
+   case 'hdTap':if(ph!=='huntDecide'||G.hd.tap[who])return false;G.hd.tap[who]=1;if(me.role==='hunter')G.hd.hunt=v==='y';return true;
+   case 'huntDel':{if(ph!=='hunt'||me.role!=='hunter')return false;const pk=G.hunt.picks,ex=pk.findIndex(x=>x.p===i);if(ex<0)return false;pk.splice(ex,1);return true;}
+   case 'huntAdd':{const t=+d.p;if(ph!=='hunt'||me.role!=='hunter'||!G.players[t]||t===who||G.hunt.picks.length>=2||G.hunt.picks.some(x=>x.p===t)||!ROLES[d.r])return false;G.hunt.picks.push({p:t,r:d.r});return true;}
+   case 'qbHuntFire':if(ph!=='hunt'||me.role!=='hunter'||G.hunt.picks.length!==2)return false;huntFire();return true;
+   case 'lcOk':{const sel=(d.sel||[]).map(Number);if(ph!=='lc'||G.lc.picks[who]!=null||sel.length!==lcNeed(who)||new Set(sel).size!==sel.length||sel.some(x=>!lcList(who).includes(x)))return false;G.lc.picks[who]=sel;if(!pending().length)lcAllIn();return true;}
+   case 'lcGo':if(ph!=='lcShow')return false;lcOk(who);return true;
+  }
+  return false;}
+/* send a game action: offline it runs locally, online it goes to the server */
+const OPT_ACTS=['tmOn','tmSnd','tm+','tm-','optTog','vi','seatUp','move'];
+function act(a,d){if(ONLINE){NET.send(a,d);if(OPT_ACTS.includes(a))gAct(a,G.view,d);return;}gAct(a,G.view,d);}
+const isHost=()=>ONLINE?NET.host===G.view:G.view===0;
+const hostSeat=()=>ONLINE?NET.host:0;
+function startTrans(){const sc=document.getElementById('scr'),lob=sc.querySelector('.lob');ui={};if(!lob||lob.classList.contains('leaving')){render();return;}const html=screen(),t=document.createElement('template');t.innerHTML=html.trim();sc.insertBefore(t.content.firstElementChild,lob);sc._h=html;lob.classList.add('leaving');render();setTimeout(()=>lob.remove(),450);}
+/* ---------- online play: server connection (Supabase in production, local Node server in tests) ---------- */
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const NET_ERR={notFound:'این اتاق پیدا نشد',started:'بازی این اتاق شروع شده است',full:'ظرفیت این اتاق پر است',fewPlayers:'برای شروع دست‌کم ۴ بازیکن لازم است',hostOnly:'فقط میزبان می‌تواند این کار را بکند',net:'اتصال به سرور برقرار نشد. دوباره تلاش کن',busy:'سرور شلوغ است، دوباره تلاش کن'};
+function netToast(t){let el=document.getElementById('netToast');if(!el){el=document.createElement('div');el.id='netToast';document.body.appendChild(el);}el.textContent=t;el.className='on';clearTimeout(el._t);el._t=setTimeout(()=>el.className='',2600);}
+const NET={ver:0,code:null,host:0,skew:0,uid:null,sb:null,ch:null,es:null,dl:null,dlT:null,ready:false,cfg:window.AQ_NET||{},
+  async init(){if(this.uid)return;
+    if(this.cfg.kind==='supabase'){this.sb=window.supabase.createClient(this.cfg.url,this.cfg.anon,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'aq-auth'}});
+      let {data:{session}}=await this.sb.auth.getSession();if(!session){const r=await this.sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session;}this.uid=session.user.id;}
+    else{let u=lsGet('aq-uid');if(!u){u='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);lsSet('aq-uid',u);}this.uid=u;}},
+  async call(op,body){try{await this.init();}catch(e){netToast(NET_ERR.net);return{ok:false,err:'net'};}
+    body={...(body||{}),op};if(this.code&&!body.code)body.code=this.code;let res=null;
+    for(let k=0;k<4&&!res;k++){try{let r;
+        if(this.cfg.kind==='supabase'){const {data:{session}}=await this.sb.auth.getSession();r=await fetch(this.cfg.url+'/functions/v1/game',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+session.access_token,apikey:this.cfg.anon},body:JSON.stringify(body)});}
+        else r=await fetch((this.cfg.base||'')+'/api',{method:'POST',headers:{'content-type':'application/json','x-uid':this.uid},body:JSON.stringify(body)});
+        if(r.status>=500&&k<3)throw new Error('srv');res=await r.json();}catch(e){await new Promise(z=>setTimeout(z,500*(k+1)));}}
+    if(!res){netToast(NET_ERR.net);return{ok:false,err:'net'};}
+    if(res.view)this.apply(res.view);
+    if(!res.ok&&res.err&&!body.quiet)netToast(NET_ERR[res.err]||NET_ERR.net);
+    return res;},
+  send(a,d){this.call('act',{a,d});},
+  subscribe(){const code=this.code;if(!code)return;
+    if(this.cfg.kind==='supabase'){if(this.ch){this.sb.removeChannel(this.ch);this.ch=null;}
+      this.ch=this.sb.channel('v-'+code+'-'+this.uid).on('postgres_changes',{event:'*',schema:'public',table:'views',filter:'uid=eq.'+this.uid},p=>{const v=p.new&&p.new.view;if(v)this.apply(v);})
+        .subscribe(st=>{if(st==='SUBSCRIBED')this.call('sync',{quiet:1});});}
+    else{if(this.es)this.es.close();this.es=new EventSource((this.cfg.base||'')+'/events?uid='+encodeURIComponent(this.uid));this.es.onmessage=e=>{try{this.apply(JSON.parse(e.data));}catch(x){}};this.es.onopen=()=>this.call('sync',{quiet:1});}},
+  apply(env){if(!env||!env.G||(this.code&&env.code!==this.code)||env.ver<this.ver)return;
+    this.ver=env.ver;this.host=env.host;this.code=env.code;this.skew=env.now-Date.now();const sk=this.skew,g=env.G;
+    const fix=(o,k)=>{if(o&&o[k]!=null)o[k]-=sk;};fix(g,'leadEnd');fix(g,'discussEnd');fix(g,'t0');fix(g,'tEnd');fix(g.talk,'end');fix(g.hd,'end');
+    this.dl=env.deadline!=null?env.deadline-sk:null;clearTimeout(this.dlT);if(this.dl!=null)this.dlT=setTimeout(()=>this.call('tick',{quiet:1}),Math.max(0,this.dl-Date.now())+250+Math.random()*500);
+    const prev=G;G=g;G.view=env.you;if(this.ready)onNetState(prev,G);}};
+if(ONLINE)Object.defineProperty(ROLES,'hidden',{value:{n:'',s:'u',img:['card-back'],d:''},enumerable:false});
+function onNetState(p,g){
+  if(p.phase==='lobby'&&g.phase!=='lobby'){startTrans();return;}
+  if(p.phase!==g.phase){if(g.phase==='end'){ui.eVidDone=false;ui.eScore=false;}if(g.phase==='reveal')ui.nightT=Date.now();if(g.phase==='result')ui.revealStart=Date.now();
+    if(g.phase==='huntShow')ui.hsT=null;if(g.phase==='huntRes')ui.hrT=null;if(g.phase==='hunt')ui.hPick=null;if(g.phase==='lcShow')ui.lcT=null;if(g.phase==='lobby')ui={sec:0};}
+  if(p.qi!=null&&g.qi>p.qi&&g.phase!=='end')ui.crownFx=g.leader;
+  render();}
+async function netBoot(){V.follow=false;try{await NET.init();}catch(e){}const code=lsGet('aq-code');if(!code)return;NET.code=code;
+  const r=await NET.call('sync',{quiet:1});if(!(r.ok&&r.view&&r.view.G)){lsDel('aq-code');NET.code=null;NET.ver=0;return;}
+  try{introAudio.pause();}catch(e){}NET.ready=true;NET.subscribe();ui={sec:0};const sc=document.getElementById('scr');sc._h='';render();}
+function netJoined(view){NET.code=view.code;lsSet('aq-code',view.code);NET.subscribe();}
+function keepAwake(){if(!ONLINE||!navigator.wakeLock||(NET.wl&&!NET.wl.released))return;navigator.wakeLock.request('screen').then(l=>NET.wl=l).catch(()=>{});}
+document.addEventListener('visibilitychange',()=>{if(!ONLINE||document.visibilityState!=='visible'||!NET.ready)return;NET.wl=null;keepAwake();NET.call('sync',{quiet:1});if(NET.cfg.kind!=='supabase'&&(!NET.es||NET.es.readyState===2))NET.subscribe();});
+document.addEventListener('pointerdown',keepAwake,{passive:true});
 /* ---------- events ---------- */
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
@@ -2162,12 +2269,12 @@ document.addEventListener('click',e=>{
    case 'create':G.view=0;leaveIntro('host');return;
    case 'vkey':vkey(v);return;
    case 'vback':vfxAbort();return;
-   case 'shuffle':{const L=G.lobby;for(let k=L.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[L[k],L[j]]=[L[j],L[k]];}ui.shuf=Date.now();break;}
+   case 'shuffle':act('shuffle');ui.shuf=Date.now();break;
    case 'lsheet':ui.sheet=v;break;
    case 'lsheetClose':closeSheet();return;
-   case 'optTog':{if(b._lp){b._lp=false;return;}if(G.autoSel){G.autoSel=false;G.roleSel=[];}const S=G.roleSel||[];G.roleSel=S.includes(v)?S.filter(x=>x!==v):[...S,v];G.vi=0;break;}
-   case 'vi':{const n=comps().length;setVi(Math.max(0,Math.min(n-1,(G.vi||0)+(+v))));break;}
-   case 'rolesOk':{const cs=comps(),c=cs[Math.min(G.vi||0,cs.length-1)];G.preset='custom';G.custom=countsOf(c.l);G.drop=c.drop||0;G.mode=c.src;G.rolesOk=true;closeSheet();return;}
+   case 'optTog':{if(b._lp){b._lp=false;return;}act('optTog',{v});break;}
+   case 'vi':act('vi',{v:+v});break;
+   case 'rolesOk':act('rolesOk');closeSheet();return;
    case 'sec':{const pan=document.getElementById('pan');if(pan)pan.scrollTo({left:i*pan.clientWidth,behavior:'smooth'});return;}
    case 'introSkip':ui.introDone=true;break;
    case 'track':V.introTrack=+v;introAudio.src='img/intro'+v+'.mp3';V.introSnd=true;introAudio.currentTime=0;introAudio.play().catch(()=>{});break;
@@ -2178,18 +2285,18 @@ document.addEventListener('click',e=>{
    case 'replayIntro':G.phase='home';ui={};document.getElementById('scr')._h='';document.getElementById('scr').innerHTML='';break;
    case 'join':{G.rolesOk=false;G.roleSel=[];G.vi=0;const nm=NAMES.find(x=>!G.lobby.includes(x));if(nm&&G.n<10){G.lobby.push(nm);G.n=G.lobby.length;log(`${nm} وارد اتاق شد.`);}break;}
    case 'leave':if(G.n>1){G.rolesOk=false;G.roleSel=[];G.vi=0;const nm=G.lobby.pop();G.n=G.lobby.length;if(G.view>=G.n)G.view=0;log(`${nm} از اتاق خارج شد.`);}break;
-   case 'seatUp':{const L=G.lobby;[L[i-1],L[i]]=[L[i],L[i-1]];break;}
-   case 'tmOn':G.timers[v].on=!G.timers[v].on;hgState();if(ui.sheet==='timers'){tmRow(v);return;}break;
-   case 'tmSnd':G.timers[v].snd=G.timers[v].snd===false;if(ui.sheet==='timers'){tmRow(v);return;}break;
-   case 'tm+':G.timers[v].s=Math.min(300,G.timers[v].s+15);if(ui.sheet==='timers'){tmRow(v);return;}break;
-   case 'tm-':G.timers[v].s=Math.max(15,G.timers[v].s-15);if(ui.sheet==='timers'){tmRow(v);return;}break;
-   case 'talkDone':talkNext();break;
+   case 'seatUp':act('seatUp',{i});break;
+   case 'tmOn':act('tmOn',{v});hgState();if(ui.sheet==='timers'){tmRow(v);return;}break;
+   case 'tmSnd':act('tmSnd',{v});if(ui.sheet==='timers'){tmRow(v);return;}break;
+   case 'tm+':act('tm+',{v});if(ui.sheet==='timers'){tmRow(v);return;}break;
+   case 'tm-':act('tm-',{v});if(ui.sheet==='timers'){tmRow(v);return;}break;
+   case 'talkDone':act('talkDone');break;
    case 'qbQuest':ui.sheet={qb:1,k:'q',i};ui.mOpen=false;break;
    case 'qbPlayer':ui.sheet={qb:1,k:'p',i};ui.mOpen=false;break;
    case 'qbGuess':ui.gFrom=ui.sheet&&ui.sheet.k;ui.sheet={qb:1,k:'g',i};ui.mOpen=true;ui.gSide=null;ui.gRole=null;break;
    case 'qbGSide':ui.gSide=v;ui.gRole=null;break;
    case 'qbGRole':ui.gRole=ui.gRole===v?null:v;break;
-   case 'qbGSave':{const t=ui.sheet.i,cur=((G.guess||{})[G.view]||{})[t]||{};G.guess=G.guess||{};G.guess[G.view]=G.guess[G.view]||{};G.guess[G.view][t]={s:qbSideOK(G.view)?(ui.gSide||cur.s):'g',r:ui.gSide?ui.gRole:(ui.gRole||cur.r),t:Date.now()-(G.t0||Date.now())};ui.sheet=ui.gFrom==='t'?{qb:1,k:'t'}:{qb:1,k:'p',i:t};break;}
+   case 'qbGSave':{const t=ui.sheet.i;act('qbGSave',{t,s:ui.gSide,r:ui.gRole});ui.sheet=ui.gFrom==='t'?{qb:1,k:'t'}:{qb:1,k:'p',i:t};break;}
    case 'qbTrophy':ui.sheet={qb:1,k:'t'};ui.tHelp=false;ui.mOpen=false;break;
    case 'qbTHelp':ui.tHelp=!ui.tHelp;break;
    case 'qbHelp':ui.sheet={qb:1,k:'h'};ui.mOpen=false;break;
@@ -2200,26 +2307,26 @@ document.addEventListener('click',e=>{
    case 'qbTeamTap':{const sel=ui.sel||[],need=sizes()[G.qi];if(ui.tOk&&sel.length===need){if(sel.includes(i))ui.mag=ui.mag===i?null:i;break;}
      ui.tOk=false;if(sel.includes(i)){ui.sel=sel.filter(x=>x!==i);if(ui.mag===i)ui.mag=null;}else if(sel.length<need)ui.sel=[...sel,i];break;}
    case 'qbTeamOk':ui.tOk=true;ui.mag=null;break;
-   case 'qbSend':G.team=ui.sel;G.magic=ui.mag;ui.sel=null;ui.mag=null;ui.tOk=false;confirmTeam();break;
+   case 'qbSend':act('qbSend',{team:ui.sel,mag:ui.mag});ui.sel=null;ui.mag=null;ui.tOk=false;break;
    case 'qbGo':ui.qGo=G.qi;ui.card=null;ui.qOrd=Math.random()<.5?['s','f']:['f','s'];break;
-   case 'qbTransTap':{const needA=G.amuNow&&G.players.some(p=>canAmu(p.id));if(i===G.nextLeader){G.nextLeader=null;G.amuTo=null;}else if(G.nextLeader==null){if(canLead(i))G.nextLeader=i;}else if(needA){if(canAmu(i))G.amuTo=i;}else if(canLead(i))G.nextLeader=i;break;}
+   case 'qbTransTap':act('qbTransTap',{i});break;
    case 'qbChkTap':ui.chk=ui.chk===i?null:i;break;
-   case 'qbCheckOk':G.amuTarget=ui.chk;ui.chk=null;ui.amuC=null;ui.lOrd=Math.random()<.5?['g','e']:['e','g'];G.phase='amuCard';log(`${name(G.amuHolder)} وفاداری ${name(G.amuTarget)} را بررسی می‌کند.`);break;
-   case 'qbNewRound':toTeam();break;
-   case 'qbReTrans':G.nextLeader=null;G.amuTo=null;break;
+   case 'qbCheckOk':act('qbCheckOk',{t:ui.chk});ui.chk=null;ui.amuC=null;ui.lOrd=Math.random()<.5?['g','e']:['e','g'];break;
+   case 'qbNewRound':act('qbNewRound');break;
+   case 'qbReTrans':act('qbReTrans');break;
    case 'qbCheck':G.amuTarget=i;ui.amuC=null;G.phase='amuCard';log(`${name(G.amuHolder)} وفاداری ${name(G.amuTarget)} را بررسی می‌کند.`);break;
    case 'qbLoy':ui.amuC=v;break;
-   case 'qbLoyOk':G.amuCard=ui.amuC;ui.amuC=null;P(G.amuTarget).checked=true;G.phase='amuSee';break;
+   case 'qbLoyOk':act('qbLoyOk',{c:ui.amuC});ui.amuC=null;break;
    case 'preset':G.preset=v;break;
    case 'rc':G.custom[v]=G.custom[v]?0:1;break;
    case 'rc+':G.custom[v]=Math.min(MAXC[v]||1,(G.custom[v]||0)+1);break;
    case 'rc-':G.custom[v]=Math.max(0,(G.custom[v]||0)-1);break;
    case 'rcReset':G.custom=countsOf(SETUP.opt[G.n]||[]);break;
-   case 'start':{const sc=document.getElementById('scr'),lob=sc.querySelector('.lob');if(!lob||lob.classList.contains('leaving'))return;startGame();ui={};const html=screen(),t=document.createElement('template');t.innerHTML=html.trim();sc.insertBefore(t.content.firstElementChild,lob);sc._h=html;lob.classList.add('leaving');render();setTimeout(()=>lob.remove(),450);return;}
-   case 'lvote':castVote(G.view,+v);break;
-   case 'nightGo':nightGo(G.view);break;
+   case 'start':{const sc=document.getElementById('scr'),lob=sc.querySelector('.lob');if(!lob||lob.classList.contains('leaving'))return;if(ONLINE){act('start');return;}gAct('start',G.view);startTrans();return;}
+   case 'lvote':act('lvote',{v:+v});break;
+   case 'nightGo':act('nightGo');break;
    case 'flip':if(G.phase==='reveal'){if(P(G.view).ready)break;ui.open=G.view;}else ui.open=ui.open===G.view?null:G.view;ui.seen=ui.seen||{};ui.seen[G.view]=true;break;
-   case 'ready':P(G.view).ready=true;ui.open=null;if(!pending().length){log(`${name(G.leader)} فرمانده‌ی اول است.`);toTeam();}break;
+   case 'ready':act('ready');ui.open=null;break;
    case 'pickTeam':{const s=ui.sel||[];const need=sizes()[G.qi];ui.sel=s.includes(i)?s.filter(x=>x!==i):(s.length<need?[...s,i]:s);break;}
    case 'teamOk':G.team=ui.sel;ui.sel=null;ui.mag=null;G.phase='magic';break;
    case 'teamBack':ui.sel=G.team;G.team=[];G.phase='team';break;
@@ -2228,22 +2335,22 @@ document.addEventListener('click',e=>{
    case 'pickCard':ui.card=v;break;
    case 'playOk':{if(ui.qClosing)return;const c=ui.card;ui.qClosing=true;const tm=document.querySelector('.qPickW'),sm=document.querySelector('.smk');
      if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'});}
-     setTimeout(()=>sm&&sm.classList.add('closing'),140);setTimeout(()=>{ui.qClosing=false;play(G.view,c);ui.card=null;ui.qGo=null;follow();render();},580);return;}
+     setTimeout(()=>sm&&sm.classList.add('closing'),140);setTimeout(()=>{ui.qClosing=false;act('play',{c});ui.card=null;ui.qGo=null;follow();render();},580);return;}
    case 'playNow':play(G.view,v);break;
    case 'resultOk':afterResult();break;
    case 'pickLeader':G.nextLeader=i;if(G.amuTo===i)G.amuTo=null;break;
    case 'pickAmu':G.amuTo=i;break;
-   case 'transOk':confirmTransition();break;
+   case 'transOk':act('transOk');break;
    case 'pickCheck':ui.chk=i;break;
    case 'checkOk':G.amuTarget=ui.chk;ui.chk=null;G.phase='amuCard';log(`${name(G.amuHolder)} وفاداری ${name(G.amuTarget)} را بررسی می‌کند.`);break;
    case 'loyal':G.amuCard=v;P(G.amuTarget).checked=true;G.phase='amuSee';break;
-   case 'seeOk':G.checks.push({by:G.amuHolder,t:G.amuTarget,c:G.amuCard,at:Date.now()-(G.t0||0)});G.phase='newRound';break;
-   case 'discussOk':afterDiscuss();break;
-   case 'hdTap':G.hd.tap[G.view]=1;if(P(G.view).role==='hunter')G.hd.hunt=v==='y';break;
-   case 'qbHuntTap':{const pk=G.hunt.picks,ex=pk.findIndex(x=>x.p===i);if(ex>=0){pk.splice(ex,1);ui.hPick=null;}else if(pk.length<2)ui.hPick=i;break;}
-   case 'qbHuntRole':{const i2=ui.hPick;if(i2!=null&&G.hunt.picks.length<2)G.hunt.picks.push({p:i2,r:v});ui.hPick=null;break;}
+   case 'seeOk':act('seeOk');break;
+   case 'discussOk':act('discussOk');break;
+   case 'hdTap':act('hdTap',{v});break;
+   case 'qbHuntTap':{const pk=G.hunt.picks,ex=pk.findIndex(x=>x.p===i);if(ex>=0){act('huntDel',{i});ui.hPick=null;}else if(pk.length<2)ui.hPick=i;break;}
+   case 'qbHuntRole':{const i2=ui.hPick;if(i2!=null&&G.hunt.picks.length<2)act('huntAdd',{p:i2,r:v});ui.hPick=null;break;}
    case 'qbHuntCancel':ui.hPick=null;break;
-   case 'qbHuntFire':huntFire();break;
+   case 'qbHuntFire':act('qbHuntFire');break;
    case 'huntNo':log('شکاری انجام نشد.');startLC();break;
    case 'huntYes':G.phase='hunt';log(`${name(has('hunter'))} خودش را شکارچی نابینا معرفی کرد.`);break;
    case 'huntPick':{const pk=G.hunt.picks;const ex=pk.findIndex(x=>x.p===i);if(ex>=0)pk.splice(ex,1);else if(pk.length<2)pk.push({p:i,r:has('cleric')>=0&&!pk.some(x=>x.r==='cleric')?'cleric':'servant'});break;}
@@ -2252,8 +2359,8 @@ document.addEventListener('click',e=>{
    case 'appPick':ui.appTo=ui.appTo===i?null:i;break;
    case 'appOk':{const ap=has('apprentice');G.lc.picks[ap]=[...(G.lc.picks[ap]||[]),ui.appTo];ui.appTo=null;log('کارآموز دست دومش را بالا آورد.');lcChain('lcApp');break;}
    case 'appSkip':ui.appTo=null;lcChain('lcApp');break;
-   case 'lcGo':{lcOk(G.view);const key=G.lcs.id+':'+G.lcs.k;/* sim: other players confirm shortly after */setTimeout(()=>{if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;G.players.forEach(p=>{if(p.id!==G.view&&G.lcs.id+':'+G.lcs.k===key)lcOk(p.id);});render();},1400);break;}
-   case 'lcOk':G.lc.picks[G.view]=ui.lcSel;ui.lcSel=null;if(!pending().length)lcAllIn();break;
+   case 'lcGo':{act('lcGo');if(ONLINE)break;const key=G.lcs.id+':'+G.lcs.k;/* sim: other players confirm shortly after */setTimeout(()=>{if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;G.players.forEach(p=>{if(p.id!==G.view&&G.lcs.id+':'+G.lcs.k===key)lcOk(p.id);});render();},1400);break;}
+   case 'lcOk':act('lcOk',{sel:ui.lcSel});ui.lcSel=null;break;
    case 'hand':ui.hand={from:+b.dataset.f,k:+b.dataset.k};ui.swTo=null;break;
    case 'dukeOk':G.lc.drop=ui.hand;ui.hand=null;log(`دوک دست ${name(G.lc.drop.from)} را پایین آورد.`);lcChain('lcDuke');break;
    case 'dukeSkip':ui.hand=null;lcChain('lcDuke');break;
@@ -2267,7 +2374,7 @@ document.addEventListener('click',e=>{
    case 'endPS':ui.ePS=i;break;
    case 'endPSx':ui.ePS=null;break;
    case 'sfx':V.sfx=b.checked;if(!V.sfx)drums(false);break;
-   case 'again':{fresh(keepSettings());G.phase='lobby';break;}
+   case 'again':act('again');break;
    case 'view':G.view=i;ui.open=null;ui.card=null;break;
    case 'follow':V.follow=b.checked;break;
    case 'peek':V.peek=b.checked;break;
@@ -2296,7 +2403,7 @@ setInterval(()=>{
   const d=new Date();document.getElementById('clock').textContent=fa(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'));
   sfxDir();if(isQB(G.phase))qbTick();else if((G.phase==='team'&&G.leadEnd)||(G.phase==='result'&&V.result==='stagger'&&Date.now()-ui.revealStart<700*(G.results.at(-1).cards.length+1))){{const sc=document.getElementById('scr');sc.innerHTML=sc._h=screen();}bindHold();}
 },350);
-render();vfxInit();
+render();vfxInit();if(ONLINE)netBoot();
 </script>
 
 <button id="simBtn" aria-label="sim" onclick="document.body.classList.toggle('simOpen')">⚙</button>

@@ -1,0 +1,4 @@
+project_id = "avalon-quest"
+
+[functions.game]
+verify_jwt = false   # the function verifies the player's token itself (works with new and legacy JWT keys)
