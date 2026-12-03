@@ -703,6 +703,7 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 .qChoose{color:#ffe3a0}
 .lcTab{display:flex;flex-direction:column;gap:.9cqh;width:94cqw}
 .lcLow{width:90cqw;margin-top:4.5cqh;text-align:center}
+.lcGo{min-height:11cqh;margin-top:1.4cqh;display:flex;flex-direction:column;align-items:center;gap:1cqh;animation:fadeIn .45s both}.lcGo .stdNote{opacity:.8}
 .lcCard{display:flex;flex-direction:column;align-items:center;gap:.9cqh;animation:lcIn .55s cubic-bezier(.2,.9,.3,1.15) both}
 @keyframes lcIn{from{opacity:0;transform:translateY(12px) scale(.96)}}
 .lcAv{width:21cqw;height:21cqw;border-radius:50%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.7));animation:qPop .5s .1s both}
@@ -717,7 +718,8 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes lcBlink{from{opacity:1}to{opacity:.2}}
 .lcTtl{font-size:24px!important;color:#ffe3a0}
 .lcR{display:grid;grid-template-columns:1fr 10cqw 25cqw 10cqw 1fr;direction:ltr;align-items:center;line-height:1.5;gap:2.2cqw;padding:.5cqh 1.5cqw;border-radius:10px;transition:opacity .6s,max-height .6s .4s,padding .6s .4s,margin .6s .4s;max-height:8cqh;overflow:hidden}
-.lcR.gone{opacity:0;max-height:0;padding-block:0;margin-block:-.55cqh}.lcR.act{background:rgba(227,181,88,.14);box-shadow:0 0 0 1px rgba(227,181,88,.4)}
+.lcR.gone{opacity:0;max-height:0;padding-block:0;margin-block:-.55cqh}.lcR.evR{background:rgba(190,30,50,.24);box-shadow:0 0 0 1px rgba(255,90,110,.55),0 0 14px rgba(200,30,50,.35);animation:evRIn .7s ease both}@keyframes evRIn{from{background:rgba(190,30,50,0);box-shadow:0 0 0 1px rgba(255,90,110,0)}}
+.lcR.act{background:rgba(227,181,88,.14);box-shadow:0 0 0 1px rgba(227,181,88,.4)}
 .lcN{font-family:var(--display);font-size:16px;color:#f1e2bf;transition:color .6s}.lcN.own{font-size:18px;color:#fff;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lcC{display:flex;min-width:0;overflow:hidden;white-space:nowrap}.lcC:first-child{justify-content:flex-end}.lcC:last-child{justify-content:flex-start}.lcC .lcN{overflow:hidden;text-overflow:ellipsis}
 .lcH{width:10cqw;height:auto;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6));transition:opacity .6s,transform .6s}.lcH.l{transform:scaleX(-1)}.lcH.no{opacity:0}.lcH.down{opacity:.3;transform:translateY(5px) rotate(28deg)}.lcH.l.down{transform:scaleX(-1) translateY(5px) rotate(28deg)}.lcH.chg{animation:fadeIn .7s both;filter:drop-shadow(0 0 8px rgba(255,214,120,.9))}
 .lcR.act .lcN.own{color:#ffe3a0}.lcR.chgR{background:rgba(227,181,88,.12);box-shadow:0 0 0 1px rgba(227,181,88,.35)}.lcN.hl{color:#ffe3a0;animation:lcPulse 1s ease-in-out infinite alternate}@keyframes lcPulse{to{text-shadow:0 0 12px rgba(255,214,120,1)}}.lcN.ev{color:#ff6a7e}
@@ -1201,7 +1203,8 @@ function pending(){
   if(ph==='home'||ph==='lobby')return[0];
   if(ph==='discuss')return[G.leader];
   if(ph==='huntDecide')return G.players.filter(p=>!G.hd.tap[p.id]).map(p=>p.id);
-  if(ph==='huntShow'||ph==='huntRes'||ph==='lcShow'||ph==='revShow')return[];
+  if(ph==='lcShow')return G.lcs&&!G.lcs.steps[G.lcs.k].fin?G.players.filter(p=>!(G.lcs.ok||{})[p.id]).map(p=>p.id):[];
+  if(ph==='huntShow'||ph==='huntRes'||ph==='revShow')return[];
   if(ph==='talk')return[speaker()];
   if(ph==='reveal')return G.players.filter(p=>!p.ready).map(p=>p.id);
   if(ph==='lvote')return G.players.filter(p=>G.lv[p.id]==null).map(p=>p.id);
@@ -1303,6 +1306,7 @@ function botAct(i){
   if(ph==='amuSee'){G.checks.push({by:G.amuHolder,t:G.amuTarget,c:G.amuCard,at:Date.now()-(G.t0||0)});G.phase='newRound';return;}
   if(ph==='newRound'){toTeam();return;}
   if(ph==='discuss'){afterDiscuss();return;}
+  if(ph==='lcShow'){lcOk(i);return;}
   if(ph==='huntDecide'){G.hd.tap[i]=1;if(P(i).role==='hunter')G.hd.hunt=Math.random()<.5;return;}
   if(ph==='hunt'){const c=G.players.map(p=>p.id).filter(j=>j!==i);const gr=G.players.filter(p=>ROLES[p.role].s==='g');const pk=shuffle(c).slice(0,2);G.hunt.picks=pk.map(j=>({p:j,r:ROLES[P(j).role].s==='g'&&Math.random()<.5?P(j).role:(gr[0]?gr[0].role:'servant')}));if(has('cleric')>=0&&!G.hunt.picks.some(x=>x.r==='cleric'))G.hunt.picks[0].r='cleric';huntFire();return;}
   if(ph==='lc'){G.lc.picks[i]=shuffle(lcList(i)).slice(0,lcNeed(i));if(!pending().length)lcAllIn();return;}
@@ -1856,13 +1860,18 @@ function lcPlan(){const E=G.players.filter(p=>ROLES[p.role].s==='e'&&p.role!=='r
   const win=fin.win?'g':leadersEvil?'g':'e';
   const why=fin.win?'همه‌ی سپاهیان شر نشان داده شدند و هیچ دستی به سمت سپاهیان خیر نیست':leadersEvil?'فرمانده‌ی همه‌ی مأموریت‌ها از سپاهیان شر بود (استثنای کتاب قوانین)':(E.every(e=>new Set(cur.map(h=>h.t)).has(e))?'برخی از سپاهیان خیر به هم‌تیمی‌های خود اتهام زده‌اند':'تمامی سپاهیان شر نشان داده نشدند');
   snap(cur,{red:true,gone:true,msg:why+'، پس…',pre:1});snap(cur,{red:true,gone:true,msg:win==='g'?'جبهه‌ی خیر پیروز شد':'سپاهیان شر پیروز شدند',fin:win,why});
-  G.mutGood=muGood;G.lcs={steps,k:0,win,why};}
+  G.mutGood=muGood;G.lcs={steps,k:0,win,why,ok:{},id:Date.now()};}
 function lcCard(st,k,sub){
   if(st.act!=null)return `<div class="lcCard act" data-k="${k}"><img class="lcAv" src="img/r-${st.role}.webp" alt=""><div class="lcAN">${esc(name(st.act))}</div><div class="lcRole">${ROLES[st.role].n} بود</div><div class="lcAb">${st.ab}</div><div class="lcDet">${st.det}</div></div>`;
   if(st.fin)return `<div class="lcCard fin ${st.fin}" data-k="${k}"><img class="lcEm" src="img/emb-${st.fin}.webp" alt=""><div class="lcAN">${st.msg}</div></div>`;
   if(st.pre)return `<div class="lcCard pre" data-k="${k}"><div class="lcDet big">${st.msg}</div></div>`;
   return `<div class="lcCard" data-k="${k}">${st.red&&!st.gone?'<img class="lcEm sm" src="img/emb-e.webp" alt="">':''}<div class="lcDet big">${st.msg}</div></div>`;}
+function lcGoBox(st,k,v){if(st.fin)return '';const ok=G.lcs.ok||{},n=G.players.filter(p=>ok[p.id]).length,N=G.players.length,last=G.lcs.steps[k+1]&&G.lcs.steps[k+1].fin;
+  if(ok[v])return `<div class="lcGo w"><div class="qsMsg">منتظر تأیید بقیه</div><div class="stdNote">${fa(n)} از ${fa(N)} نفر تأیید کردند</div></div>`;
+  if(ui.lcGo!==G.lcs.id+':'+k)return '<div class="lcGo"></div>';
+  return `<div class="lcGo"><button class="rOk qbOk ${last?'xl':''}" data-act="lcGo">${RBTN}<span>${last?'نمایش نتیجه':'تأیید'}</span></button>${n?`<div class="stdNote">${fa(n)} از ${fa(N)} نفر تأیید کردند</div>`:''}</div>`;}
 function lcAllIn(){log('دست سپاهیان شر پایین آمد.');lcPlan();G.phase='lcShow';ui.lcT=null;}
+function lcOk(i){if(G.phase!=='lcShow'||G.lcs.steps[G.lcs.k].fin)return;G.lcs.ok=G.lcs.ok||{};G.lcs.ok[i]=1;if(G.players.every(p=>G.lcs.ok[p.id])){G.lcs.k=Math.min(G.lcs.k+1,G.lcs.steps.length-1);G.lcs.ok={};}}
 function lcEnd(){if(G.phase!=='lcShow')return;endGame(G.lcs.win,G.lcs.why+'.');}
 function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow')return revOv();
   const card=(still)=>`<div class="hsCard"><div class="hsIn ${still?'still':''}"><img class="b" src="img/card-back.webp" alt=""><div class="f hsF"><img src="img/c-hunter.jpg" alt=""><i class="bcShade"></i><img class="bcEmb e" src="img/emb-e.webp" alt=""><div class="hsT">${ROLES.hunter.n}</div></div></div><i class="hsAura"></i><i class="hsAura b"></i></div>`;
@@ -1897,8 +1906,8 @@ function qbFinalOv(){const ph=G.phase,v=G.view,H=has('hunter');if(ph==='revShow'
     const hand=(h,dir)=>`<img class="lcH ${dir} ${!h?'no':h.drop?'down':''} ${h&&sub&&CH.some(c=>c.from===h.from&&c.k===h.k)?'blink':''} ${h&&!sub&&(h.nw||h.sw)&&st.act!=null?'chg':''}" src="img/ic-hand.webp" alt="">`;
     const rows=G.players.filter(p=>!(G.revealed&&p.role==='revealer')).map(p=>{const i=p.id;const gone=st.gone&&ROLES[p.role].s==='e';
       const hs=HS.filter(h=>h.from===i);const a=hs[0],b=hs[1];const hl=h=>h&&sub&&CH.some(c=>c.from===h.from&&c.k===h.k);
-      return `<div class="lcR ${gone?'gone':''} ${st.act===i?'act':''} ${CH.some(c=>c.from===i)?'chgR':''}">${pk(b,hl(b))}${hand(b,'l')}${nm(i,'own')}${hand(a,'r')}${pk(a,hl(a))}</div>`;}).join('');
-    return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcTtl">نبرد نهایی</div></div><div class="lcTab">${rows}</div><div class="lcLow">${lcCard(st,k,sub)}</div></div>`;}
+      return `<div class="lcR ${gone?'gone':''} ${st.red&&!st.gone&&isE(i)?'evR':''} ${st.act===i?'act':''} ${CH.some(c=>c.from===i)?'chgR':''}">${pk(b,hl(b))}${hand(b,'l')}${nm(i,'own')}${hand(a,'r')}${pk(a,hl(a))}</div>`;}).join('');
+    return `<div class="qOv lc show"><div class="qoHead"><div class="qsMsg big lcTtl">نبرد نهایی</div></div><div class="lcTab">${rows}</div><div class="lcLow">${lcCard(st,k,sub)}${lcGoBox(st,k,v)}</div></div>`;}
   return '';}
 /* ---------- sound effects (Magnific SFX, WebAudio) ---------- */
 const SFXN=['tok_drop','tok_flip','success','fail','win_good','win_evil','mist','horn','bow','stamp','reveal','swish','drums','tap','card','pull','tick','click','confirm','magic'];
@@ -1923,7 +1932,7 @@ function sfxEnter(ph,pr){
   if(ph==='revShow'){sfx('card',1.3);sfx('reveal',1.3);}
   if(ph==='end'){sfx('pull',0);sfx(G.winner==='g'?'win_good':'win_evil',2.2);G.players.forEach((p,k)=>sfx('card',E_T0+k*E_DT+.08,.6));}
 }
-const SFX_ACT={qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
+const SFX_ACT={qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',lcGo:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
 document.addEventListener('pointerdown',()=>{sfxCtx();sfxLoad();},{passive:true,capture:true});
 setTimeout(sfxLoad,600);
 
@@ -2084,7 +2093,7 @@ function bindQB(){const q=document.querySelector('.qbLob');if(!q)return;
   if(G.phase==='revShow'){if(!ui.rvT)ui.rvT=setTimeout(()=>{ui.rvT=null;revDone();follow();render();},8800);if(!ui.rvB){ui.rvB=1;warmBurst();setTimeout(()=>{const nb=document.querySelector('.qRev .nBurst');if(!nb||G.phase!=='revShow')return;const bv=burstEl();bv.pause();bv.currentTime=0;nb.appendChild(bv);bv._live=1;bv.play().catch(()=>{});},1250);}}
   if(G.phase==='huntShow'&&!ui.hsT){ui.hsT=setTimeout(()=>{ui.hsT=null;hsNext();follow();render();},G.hd.hunt?4200:3200);}
   if(G.phase==='huntRes'&&!ui.hrT){ui.hrT=setTimeout(()=>{ui.hrT=null;huntEnd();render();},14800);}
-  if(G.phase==='lcShow'&&!ui.lcT){const last=G.lcs.k>=G.lcs.steps.length-1;ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow')return;if(last)lcEnd();else G.lcs.k++;render();},G.lcs.k===0?2600:last?4200:(G.lcs.steps[G.lcs.k].act!=null?7800:G.lcs.steps[G.lcs.k].pre?4200:3800));}
+  if(G.phase==='lcShow'){const key=G.lcs.id+':'+G.lcs.k;if(ui.lcTk!==key){ui.lcTk=key;clearTimeout(ui.lcT);const st=G.lcs.steps[G.lcs.k];ui.lcT=setTimeout(()=>{ui.lcT=null;if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;if(st.fin)lcEnd();else ui.lcGo=key;render();},st.fin?4200:st.act!=null?6200:2200);}}
   /* my turn to talk: chime + vibration once */
   if(G.phase==='talk'&&speaker()===G.view){const k=G.qi+'-'+G.talk.k+'-'+G.view;if(ui.cue!==k){ui.cue=k;chime();try{navigator.vibrate&&navigator.vibrate([90,60,140])}catch(e){}}}}
 function chime(){if(!V.sound)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t=actx.currentTime;
@@ -2243,6 +2252,7 @@ document.addEventListener('click',e=>{
    case 'appPick':ui.appTo=ui.appTo===i?null:i;break;
    case 'appOk':{const ap=has('apprentice');G.lc.picks[ap]=[...(G.lc.picks[ap]||[]),ui.appTo];ui.appTo=null;log('کارآموز دست دومش را بالا آورد.');lcChain('lcApp');break;}
    case 'appSkip':ui.appTo=null;lcChain('lcApp');break;
+   case 'lcGo':{lcOk(G.view);const key=G.lcs.id+':'+G.lcs.k;/* sim: other players confirm shortly after */setTimeout(()=>{if(G.phase!=='lcShow'||G.lcs.id+':'+G.lcs.k!==key)return;G.players.forEach(p=>{if(p.id!==G.view&&G.lcs.id+':'+G.lcs.k===key)lcOk(p.id);});render();},1400);break;}
    case 'lcOk':G.lc.picks[G.view]=ui.lcSel;ui.lcSel=null;if(!pending().length)lcAllIn();break;
    case 'hand':ui.hand={from:+b.dataset.f,k:+b.dataset.k};ui.swTo=null;break;
    case 'dukeOk':G.lc.drop=ui.hand;ui.hand=null;log(`دوک دست ${name(G.lc.drop.from)} را پایین آورد.`);lcChain('lcDuke');break;
