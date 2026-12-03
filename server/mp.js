@@ -25,10 +25,11 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
  for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/functions\/v1|auth\/v1/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
  await P[0].waitForTimeout(2200);
  // host creates
- await P[0].tap('[data-act="create"]');await P[0].waitForSelector('#vname',{timeout:15000});await P[0].fill('#vname',NAMES[0]);await P[0].tap('#vgo');
+ const named=async(p,nm)=>{await p.waitForSelector('#iName',{timeout:15000});await p.fill('#iName',nm);await p.tap('.iGo');await p.waitForSelector('.ibt:not(.hold) .emb',{timeout:5000});await p.waitForTimeout(900);};
+ await named(P[0],NAMES[0]);await P[0].tap('[data-act="create"]');
  await P[0].waitForFunction(()=>NET.code&&G.phase==='lobby',null,{timeout:20000});const code=await P[0].evaluate(()=>NET.code);console.log('room',code);
  await P[0].screenshot({path:OUT+'host_name.png'});
- for(let k=1;k<N;k++){const p=P[k];await p.tap('[data-act="joinOpen"]');await p.waitForSelector('#vin',{timeout:15000});await p.type('#vin',code);await p.waitForSelector('#vname',{timeout:15000});await p.fill('#vname',NAMES[k]);await p.tap('#vgo');}
+ for(let k=1;k<N;k++){const p=P[k];await named(p,NAMES[k]);await p.tap('[data-act="joinOpen"]');await p.waitForSelector('#vin',{timeout:15000});await p.type('#vin',code);}
  for(const p of P)await p.waitForFunction(n=>G.phase==='lobby'&&G.lobby.length===n&&document.querySelector('.lob'),N,{timeout:30000});
  await P[0].waitForTimeout(1500);await P[0].screenshot({path:OUT+'lobby_host.png'});await P[1].screenshot({path:OUT+'lobby_guest.png'});
  // host confirms roles and starts
