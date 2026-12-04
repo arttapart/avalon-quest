@@ -53,7 +53,8 @@ Deno.serve(async (req) => {
       for (let k = 0; k < 8; k++) {
         const code = String(1000 + Math.floor(Math.random() * 9000));
         const room = newRoom(code, uid, b.name, now());
-        if (await save(room, null)) { await publish(room); return json({ ok: true, view: viewFor(room, uid, now()) }); }
+        // on success: clear leftover views of an old closed room with this code
+        if (await save(room, null)) { await sb.from('views').delete().eq('code', code); await publish(room); return json({ ok: true, view: viewFor(room, uid, now()) }); }
       }
       return json({ ok: false, err: 'busy' });
     }
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
           close(room, uid, now());
           if (!(await save(room, prev))) continue;
           await publish(room);                             // every phone gets {closed:true} and returns to the start screen
-          await sb.from('views').delete().eq('code', code);
+          // the closed views stay (deleting them at once can drop the realtime update); a new room with this code clears them
           await sb.from('rooms').delete().eq('code', code);
           return json({ ok: true });
         case 'act': act(room, uid, b.a, b.d, now()); break;

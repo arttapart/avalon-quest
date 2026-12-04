@@ -2360,7 +2360,8 @@ async function netBoot(){V.follow=false;try{await NET.init();}catch(e){}const co
   try{introAudio.pause();}catch(e){}NET.ready=true;NET.subscribe();netBeat();ui={sec:0};const sc=document.getElementById('scr');sc._h='';render();}
 function netJoined(view){NET.code=view.code;lsSet('aq-code',view.code);NET.subscribe();netBeat();}
 /* lobby heartbeat: a phone that stays silent ~15s (app closed, network lost) is removed from the room by the server */
-function netBeat(){clearInterval(NET.hb);NET.hb=setInterval(()=>{if(!NET.code||NET.pinging||!G||G.phase!=='lobby'||document.visibilityState==='hidden')return;
+function netBeat(){clearInterval(NET.hb);NET.hbN=0;NET.hb=setInterval(()=>{if(!NET.code||NET.pinging||!G||document.visibilityState==='hidden')return;
+  if(G.phase!=='lobby'){if(!NET.ready||++NET.hbN%5)return;NET.pinging=true;NET.call('sync',{quiet:1,noToast:1}).finally(()=>NET.pinging=false);return;}/* in game: a light check every 20s, so a missed update (e.g. room closed) is still noticed */
   NET.pinging=true;NET.call('ping',{quiet:1,noToast:1}).finally(()=>NET.pinging=false);},4000);}
 /* we were dropped (e.g. phone was offline): rejoin the same room automatically while it is still in the lobby */
 async function netDropped(){if(NET.rejoining)return;NET.rejoining=true;const code=NET.code;
