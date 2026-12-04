@@ -17,5 +17,5 @@ window.WINCHECK=function(){const sc=document.getElementById('scr');if(!sc||!sc.q
  const now=performance.now();if(!_modalSince){_modalSince=now;return;}if(now-_modalSince<1500)return;
  for(const a of document.getAnimations()){if(a.playState!=='running')continue;const t=a.effect&&a.effect.target;if(!t||!t.closest||!sc.contains(t))continue;
   if(t.closest('.smk')&&a.effect.getTiming().iterations===Infinity)_aud.set('window backdrop keeps animating: '+a.animationName,1);
-  if(!t.closest('.smk,.tmodal,.night.isOpen,.bc'))_aud.set('animation behind open window: '+(a.animationName||a.transitionProperty)+' on '+String(t.className).slice(0,30)+' @'+((window.G&&G.phase)||'?'),1);}};
+  if(!t.closest('.smk,.tmodal,.night.isOpen,.bc,.mLoad'))_aud.set('animation behind open window: '+(a.animationName||a.transitionProperty)+' on '+String(t.className).slice(0,30)+' @'+((window.G&&G.phase)||'?'),1);}};
 setInterval(()=>{try{AUDIT();WINCHECK()}catch(e){}},250);

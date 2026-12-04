@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
   fs.stat(f, (e, st) => { if (e) { res.writeHead(404); return res.end(); }
     const range = req.headers.range, type = MIME[path.extname(f)] || 'application/octet-stream';
     if (range) { const [s0, e0] = range.replace('bytes=', '').split('-'); const s = +s0, en = e0 ? +e0 : st.size - 1; res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${s}-${en}/${st.size}`, 'accept-ranges': 'bytes', 'content-length': en - s + 1 }); fs.createReadStream(f, { start: s, end: en }).pipe(res); }
-    else { res.writeHead(200, { 'content-type': type, 'content-length': st.size }); fs.createReadStream(f).pipe(res); } });
+    else { res.writeHead(200, { 'content-type': type, 'content-length': st.size, 'cache-control': /\.html$/.test(f) ? 'no-cache' : 'max-age=600' }); fs.createReadStream(f).pipe(res); } });
 });
 // server-side timer safety net (clients also call tick)
 setInterval(() => { const now = Date.now(); for (const r of rooms.values()) { if (prune(r, now).length) { if (!r.members.length) rooms.delete(r.code); push(r); } } for (const r of rooms.values()) if (r.deadline != null && now >= r.deadline && tick(r, now)) push(r); }, 500);
