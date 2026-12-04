@@ -42,6 +42,12 @@ export function leave(room, uid, now = Date.now()) {
   return bump(room, now);
 }
 
+// host ends the game at any point: the room is closed for everyone (caller then publishes the closed view and deletes the room)
+export function close(room, uid, now = Date.now()) {
+  if (room.host !== uid) throw new GameError('hostOnly');
+  room.closed = true; return bump(room, now);
+}
+
 // presence: every request from a member refreshes its heartbeat (stored only when it moved on by >3s)
 export function touch(room, uid, now = Date.now()) {
   const m = room.members.find(x => x.uid === uid); if (!m) return false;
@@ -109,6 +115,7 @@ export const expired = (room, now = Date.now()) => now - room.touched > ROOM_TTL
 export function viewFor(room, uid, now = Date.now()) {
   const seat = seatOf(room, uid); const G = room.G;
   const env = { code: room.code, you: seat, host: seatOf(room, room.host), ver: room.ver, now, deadline: room.deadline };
+  if (room.closed) return { ...env, closed: true, G: null };
   if (seat < 0) return { ...env, G: null };
   const g = clone(G); g.view = seat;
   if (G.players && G.players.length && G.phase !== 'lobby') {

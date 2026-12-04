@@ -1,7 +1,7 @@
 // Avalon Quest game server (Supabase Edge Function).
 // Every player action comes here; the game engine runs here; each player receives only their own view.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { newRoom, join, leave, act, tick, touch, prune, viewFor, GameError, expired } from '../_shared/core.js';
+import { newRoom, join, leave, close, act, tick, touch, prune, viewFor, GameError, expired } from '../_shared/core.js';
 
 function serverKey(): string {
   const legacy = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'); if (legacy) return legacy;
@@ -75,6 +75,13 @@ Deno.serve(async (req) => {
         case 'join': join(room, uid, b.name, now()); break;
         case 'leave': leave(room, uid, now()); gone.push(uid); break;
         case 'ping': if (!isMember) return json({ ok: false, err: 'notMember' }); quiet = !gone.length; break;
+        case 'close':
+          close(room, uid, now());
+          if (!(await save(room, prev))) continue;
+          await publish(room);                             // every phone gets {closed:true} and returns to the start screen
+          await sb.from('views').delete().eq('code', code);
+          await sb.from('rooms').delete().eq('code', code);
+          return json({ ok: true });
         case 'act': act(room, uid, b.a, b.d, now()); break;
         case 'sync': case 'tick':
           if (!isMember) return json({ ok: false, err: 'notMember' });

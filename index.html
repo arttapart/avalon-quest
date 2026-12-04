@@ -488,6 +488,10 @@ header.top p{margin:0;color:var(--muted);max-width:70ch}
 @keyframes mlSpin{to{transform:rotate(360deg)}}
 .mlN{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:400;font-size:min(6.4cqw,34px);color:var(--gold2);text-shadow:0 2px 8px rgba(0,0,0,.7)}
 .mLoad p{margin:0;font-family:var(--body);font-size:min(4.2cqw,20px);color:rgba(240,226,190,.85);letter-spacing:.02em}
+.endG{position:absolute;top:48px;right:14px;width:51px;height:51px;padding:0;border:0;background:none;cursor:pointer;z-index:30;filter:drop-shadow(0 3px 4px rgba(0,0,0,.7))}
+.endG img{width:100%;height:100%;display:block}
+#scr.modal .endG{visibility:hidden}
+.endW .tmIn{gap:16px}.endBs{display:flex;justify-content:center;gap:12px;direction:rtl}.endBs .rOk{margin:0}
 @keyframes smkF{to{opacity:1;transform:none}}
 .smk,.smk.still{animation:none!important;background:none!important}.smk.still::before{animation:none!important;opacity:1;transform:none}.smk.still b{animation:none!important;opacity:1;transform:scale(52)}
 /* while a window is open, everything behind it is frozen (no animation keeps the screen repainting under the window) */
@@ -1638,7 +1642,7 @@ let _pre=null,_preArt=null;function preQB(){if(!G.players.length||_preArt===G.ar
   const L=['tok-good','tok-evil','tok-back','tok-shield','tok-magic','tok-lead','tok-vet','tok-amulet','tok-amuchk','emb-g','emb-e','ic-help','ic-trophy','smk-fog','card-back','pg-3'].map(f=>'img/'+f+'.webp').concat(R.map(r=>'img/r-'+r+'.webp'),['img/mapw'+(G.art||G.n)+'.webp']);
   const go=k=>{if(k>=L.length)return;const im=new Image();im.src=L[k];_pre.push(im);(im.decode?im.decode():Promise.resolve()).catch(()=>{}).finally(()=>go(k+1));};go(0);}
 function render(){
-  const sc=document.getElementById('scr');const html=screen();
+  const sc=document.getElementById('scr');const html=screen()+endUI();
   if(html!==sc._h){const wasIntro=!!sc.querySelector('.i2');if(wasIntro||G.phase==='home'||!sc._h||skey()!==lastKey){const old=(G.phase==='end'&&String(lastKey).startsWith('qb|'))?sc.querySelector('.qbLob'):null;if(old)old.remove();sc.innerHTML=html;if(old){const pl=sc.querySelector('.ePull');if(pl){pl.appendChild(old);setTimeout(()=>old.remove(),2500);}}}else{const t=document.createElement('div');t.innerHTML=html;morphKids(sc,t);}sc._h=html;if(G.phase==='home'&&!wasIntro){speedIntro();playIntro();}}
   const key=skey();if(key!==lastKey){sc.scrollTop=0;lastKey=key;}
   const setH=(id,h)=>{const el=document.getElementById(id);if(el._h!==h){el.innerHTML=h;el._h=h;}};
@@ -1647,6 +1651,15 @@ function render(){
   document.getElementById('viewing').innerHTML=`در حال دیدن گوشیِ <b>${esc(p?p.name:(G.lobby[v]||''))}</b>${pending().includes(v)?' · نوبت اوست':''}`;
   bindHold();bindLobby();hgState();crownFx();preQB();bindOrb();bindCrown();bindVids();bindNight();bindQB();sfxDir();
 }
+/* host-only "end game" token, top-right on every in-game screen, with a confirm window */
+function endable(){return !['home','travel','lobby'].includes(G.phase)&&G.players&&G.players.length&&(ONLINE?(NET.ready&&G.view===NET.host):G.view===0);}
+function endUI(){if(!endable())return'';let w='';
+  if(ui.endAsk){const st=sheetSt();w=`<div class="smk${st}" data-act="lsheetClose"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal${st} dark endW"><div class="tmIn"><div class="tmHead">پایان بازی</div><p class="tmNote">اتاق برای همه‌ی بازیکنان بسته می‌شود و همه به صفحه‌ی اول برمی‌گردند. بعد می‌توانی اتاق و بازی تازه بسازی.</p><div class="endBs"><button class="rOk" data-act="endGo">${RBTN}<span>پایان بازی</span></button><button class="rOk" data-act="lsheetClose">${RBTN}<span>ادامه بازی</span></button></div></div></div>`;}
+  return `<button class="endG" data-act="endAsk" aria-label="پایان بازی"><img src="img/i-door2.webp" alt=""></button>${w}`;}
+async function endGame(){if(!ONLINE){location.reload();return;}if(NET.ending)return;NET.ending=true;document.querySelectorAll('[data-act="endGo"]').forEach(b=>b.disabled=true);
+  const r=await NET.call('close',{quiet:1});if(r.ok||r.err==='notFound'){netClosed(true);return;}NET.ending=false;netToast(NET_ERR[r.err]||NET_ERR.net);render();}
+function netClosed(self){if(NET.closedDone)return;NET.closedDone=true;clearInterval(NET.hb);clearTimeout(NET.dlT);lsDel('aq-code');NET.code=null;NET.ready=false;
+  if(!self)netToast('میزبان بازی را به پایان رساند');setTimeout(()=>location.reload(),self?250:2400);}
 function skey(){return (isQB(G.phase)?'qb':G.phase)+'|'+G.view;}
 function bindOrb(){const o=document.querySelector('.orb.mv:not(.qbmv)');if(!o||o._b)return;o._b=1;o.addEventListener('animationend',e=>{if(e.target!==o)return;ui.orbDone=G.phase;o.classList.remove('mv');o.querySelectorAll('.pg.old').forEach(x=>x.remove());const sc=document.getElementById('scr');sc._h=screen();});}
 function hgState(){const h=document.querySelector('.hgTop');if(h)h.classList.toggle('off',!(G.timers.talk.on||G.timers.lead.on));}
@@ -1810,10 +1823,10 @@ document.querySelectorAll('.rmodal [data-role]').forEach(el=>{const rr=el.datase
   el.onpointerup=el.onpointercancel=()=>{clearTimeout(el._t);};
   el.oncontextmenu=e=>e.preventDefault();});}
 function sheetSt(){const now=Date.now();if(!ui.mOpen){ui.mOpen=true;ui.mOpenAt=now;return'';}return now-(ui.mOpenAt||0)>1400?' still':'';}
-function closeSheet(){document.querySelectorAll('.wGuess,.wTop').forEach(wg=>wg.classList.add('out'));const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.mOpen=false;render();return;}
+function closeSheet(){document.querySelectorAll('.wGuess,.wTop').forEach(wg=>wg.classList.add('out'));const sm=document.querySelector('.smk');if(!sm){ui.sheet=null;ui.endAsk=false;ui.mOpen=false;render();return;}
   if(ui.closing)return;ui.closing=true;const tm=document.querySelector('.tmodal');
   if(tm){tm.getAnimations().forEach(x=>x.cancel());tm.style.animation='none';tm.animate([{opacity:1},{opacity:0}],{duration:130,easing:'ease-in',fill:'forwards'});}
-  setTimeout(()=>sm.classList.add('closing'),140);setTimeout(()=>{ui.sheet=null;ui.mOpen=false;ui.closing=false;render();},580);}
+  setTimeout(()=>sm.classList.add('closing'),140);setTimeout(()=>{ui.sheet=null;ui.endAsk=false;ui.mOpen=false;ui.closing=false;render();},580);}
 
 /* ---------- quest board (main game screen) ---------- */
 const QB_PH=['talk','team','magic','quest','result','transition','amuPick','amuCard','amuSee','newRound','discuss','huntDecide','huntShow','hunt','huntRes','lc','lcShow','revShow'];
@@ -2034,7 +2047,7 @@ function sfxEnter(ph,pr){
   if(ph==='revShow'){sfx('card',1.3);sfx('reveal',1.3);}
   if(ph==='end'){sfx('pull',0);sfx(G.winner==='g'?'win_good':'win_evil',2.2);G.players.forEach((p,k)=>sfx('card',E_T0+k*E_DT+.08,.6));}
 }
-const SFX_ACT={introSkip:'none',noop:'none',nameOk:'confirm',leaveRoom:'confirm',qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',lcGo:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
+const SFX_ACT={introSkip:'none',endGo:'confirm',noop:'none',nameOk:'confirm',leaveRoom:'confirm',qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',lcGo:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
 document.addEventListener('pointerdown',()=>{sfxCtx();sfxLoad();},{passive:true,capture:true});
 setTimeout(sfxLoad,600);
 
@@ -2320,6 +2333,7 @@ const NET={ver:0,code:null,host:0,skew:0,uid:null,sb:null,ch:null,es:null,dl:nul
         if(r.status>=500&&k<3)throw new Error('srv');res=await r.json();}catch(e){await new Promise(z=>setTimeout(z,500*(k+1)));}}
     if(!res){if(!body.noToast)netToast(NET_ERR.net);return{ok:false,err:'net'};}
     if(res.view)this.apply(res.view);
+    if(res.err==='notFound'&&this.code&&this.ready&&['ping','sync','act','tick'].includes(op)){netClosed(false);return res;}
     if(res.err==='notMember'&&this.code&&(this.ready||this.hb)&&['ping','sync','act','tick'].includes(op))netDropped();
     if(!res.ok&&res.err&&!body.quiet)netToast(NET_ERR[res.err]||NET_ERR.net);
     return res;},
@@ -2329,7 +2343,7 @@ const NET={ver:0,code:null,host:0,skew:0,uid:null,sb:null,ch:null,es:null,dl:nul
       this.ch=this.sb.channel('v-'+code+'-'+this.uid).on('postgres_changes',{event:'*',schema:'public',table:'views',filter:'uid=eq.'+this.uid},p=>{const v=p.new&&p.new.view;if(v)this.apply(v);})
         .subscribe(st=>{if(st==='SUBSCRIBED')this.call('sync',{quiet:1});});}
     else{if(this.es)this.es.close();this.es=new EventSource((this.cfg.base||'')+'/events?uid='+encodeURIComponent(this.uid));this.es.onmessage=e=>{try{this.apply(JSON.parse(e.data));}catch(x){}};this.es.onopen=()=>this.call('sync',{quiet:1});}},
-  apply(env){if(!env||!env.G||(this.code&&env.code!==this.code)||env.ver<this.ver)return;
+  apply(env){if(env&&env.closed&&(!this.code||env.code===this.code)){netClosed(false);return;}if(!env||!env.G||(this.code&&env.code!==this.code)||env.ver<this.ver)return;
     this.ver=env.ver;this.host=env.host;this.code=env.code;this.skew=env.now-Date.now();const sk=this.skew,g=env.G;
     const fix=(o,k)=>{if(o&&o[k]!=null)o[k]-=sk;};fix(g,'leadEnd');fix(g,'discussEnd');fix(g,'t0');fix(g,'tEnd');fix(g.talk,'end');fix(g.hd,'end');
     this.dl=env.deadline!=null?env.deadline-sk:null;clearTimeout(this.dlT);if(this.dl!=null)this.dlT=setTimeout(()=>this.call('tick',{quiet:1}),Math.max(0,this.dl-Date.now())+250+Math.random()*500);
@@ -2365,6 +2379,8 @@ document.addEventListener('click',e=>{
   const ph=G.phase;{const sn=SFX_ACT[a]||(b.closest('.screen')?'click':null);if(sn&&sn!=='none')sfx(sn);}
   switch(a){
    case 'create':G.view=0;leaveIntro('host');return;
+   case 'endAsk':if(!ui.sheet&&!ui.endAsk){ui.endAsk=true;render();}return;
+   case 'endGo':endGame();return;
    case 'vkey':vkey(v);return;
    case 'vback':vfxAbort();return;
    case 'shuffle':act('shuffle');ui.shuf=Date.now();break;
