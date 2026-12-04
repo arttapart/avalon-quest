@@ -54,4 +54,8 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
    if(ph.every(x=>x==='end'))break;}
  const fin=await Promise.all(P.map(p=>p.evaluate(()=>G.phase+':'+G.winner+':'+G.players.filter(x=>x.role==='hidden').length)));console.log('final',fin.join(' '),((Date.now()-t0)/1000|0)+'s');
  await P[0].waitForTimeout(9000);await P[0].screenshot({path:OUT+'end.png'});
+ // host ends the game from the top-right token: every phone must return to the start screen
+ await P[0].evaluate(()=>{const s=document.querySelector('.eSkip');if(s)s.click();});await P[0].waitForTimeout(800);
+ await P[0].tap('.endG');await P[0].waitForSelector('[data-act="endGo"]',{timeout:5000});await P[0].tap('[data-act="endGo"]');
+ try{for(const p of P)await p.waitForSelector('#iName,.ibt:not(.hold) .emb',{timeout:25000});console.log('end game: all phones back at start');}catch(e){errs.push('end game button: phones did not return to start');}
  const AUD=new Set();for(const p of P){try{(await p.evaluate(()=>[..._aud.keys()])).forEach(k=>AUD.add(k));}catch(e){}}console.log('AUDIT',JSON.stringify([...AUD]));AUD.forEach(k=>errs.push('layout: '+k));const bad=errs.filter(e=>!/404/.test(e));console.log('errors',bad.slice(0,20));await b.close();process.exit(fin.every(x=>x.startsWith('end'))&&!bad.length?0:1);})().catch(e=>{console.log('FATAL',e.message);console.log('errors',JSON.stringify(globalThis.ERRS||[]).slice(0,3000));process.exit(1)});
