@@ -1,7 +1,7 @@
 // Avalon Quest game server (Supabase Edge Function).
 // Every player action comes here; the game engine runs here; each player receives only their own view.
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { newRoom, join, leave, close, act, tick, touch, prune, viewFor, GameError, expired } from '../_shared/core.js';
+import { newRoom, join, leave, close, allLeft, act, tick, touch, prune, viewFor, GameError, expired } from '../_shared/core.js';
 
 function serverKey(): string {
   const legacy = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'); if (legacy) return legacy;
@@ -90,7 +90,7 @@ Deno.serve(async (req) => {
         default: return json({ ok: false, err: 'badOp' }, 400);
       }
       if (room.ver !== prev) {
-        if (!room.members.length) { await sb.from('rooms').delete().eq('code', code).eq('ver', prev); await publish(room, gone); return json({ ok: true }); }
+        if (allLeft(room)) { await sb.from('rooms').delete().eq('code', code).eq('ver', prev); await publish(room, gone); await sb.from('views').delete().eq('code', code); return json({ ok: true }); }
         if (!(await save(room, prev))) continue;          // someone else changed the room meanwhile: retry on fresh state
         if (!quiet) await publish(room, gone);
       }

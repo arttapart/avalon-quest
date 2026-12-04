@@ -1567,7 +1567,7 @@ function screen(){
     <div class="roster">${G.players.map(p=>`<div><img src="img/${p.img}.jpg" alt=""><b>${esc(p.name)}</b><span class="rolePeek ${ROLES[p.role].s}">${ROLES[p.role].n}</span></div>`).join('')}</div>
     <div class="card hist"><b>مرور بازی</b>${G.results.map((r,k)=>`<div>مأموریت ${fa(k+1)} · فرمانده ${esc(name(r.leader))} · ${r.team.map(name).join('، ')} · <b style="color:${r.ok?'#8fe1e5':'#ff8fa0'}">${r.ok?'موفق':'شکست'}</b></div>`).join('')}${G.checks.map(c=>`<div class="muted">امولت: ${esc(name(c.by))} ← ${esc(name(c.t))} (${c.c==='g'?'خیر':'شر'})</div>`).join('')}</div>
     <div class="card rank"><b>جدول مسابقه‌ی حدس</b><table>${qbScores().map((x,k)=>`<tr><td class="k">${fa(k+1)}</td><td class="n">${esc(name(x.v))}</td><td class="s">${fa(x.sc)}</td></tr>`).join('')}</table></div>
-    <button class="cta" data-act="again">بازی دوباره</button>`;
+    <button class="cta" data-act="gameExit">خروج</button>`;
   }
   return '';
 }
@@ -2043,7 +2043,7 @@ function sfxEnter(ph,pr){
   if(ph==='revShow'){sfx('card',1.3);sfx('reveal',1.3);}
   if(ph==='end'){sfx('pull',0);sfx(G.winner==='g'?'win_good':'win_evil',2.2);G.players.forEach((p,k)=>sfx('card',E_T0+k*E_DT+.08,.6));}
 }
-const SFX_ACT={introSkip:'none',endGo:'confirm',noop:'none',nameOk:'confirm',leaveRoom:'confirm',qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',lcGo:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
+const SFX_ACT={introSkip:'none',gameExit:'confirm',endGo:'confirm',noop:'none',nameOk:'confirm',leaveRoom:'confirm',qbTeamTap:'click',lcPick:'click',qbHuntTap:'click',qbHuntRole:'click',qbGRole:'click',qbTransTap:'click',qbChkTap:'click',appPick:'click',swTo:'click',ready:'confirm',qbGSide:'tok_flip',pickCard:'tap',qbLoy:'tok_flip',playOk:'tok_drop',qbLoyOk:'confirm',hdTap:'stamp',lvote:'stamp',qbSend:'confirm',qbTeamOk:'confirm',lcOk:'confirm',lcGo:'confirm',qbGSave:'stamp',discussOk:'confirm',qbCheckOk:'confirm',qbPlayer:'mist',qbQuest:'mist',qbTrophy:'mist',qbHelp:'mist',endRev:'mist',lsheet:'mist',again:'confirm',qbNewRound:'confirm',transOk:'confirm',rolesOk:'confirm',start:'confirm',qbGo:'confirm',teamOk:'confirm',magicOk:'confirm',nightGo:'confirm',huntOk:'confirm',huntYes:'confirm',huntNo:'confirm',dukeOk:'confirm',archOk:'confirm',appOk:'confirm',create:'confirm',seeOk:'confirm',resultOk:'confirm',checkOk:'confirm',flip:'card',qbHuntFire:'none',qbCardDown:'none',qbCardTap:'none',qbCardFlip:'card'};
 document.addEventListener('pointerdown',()=>{sfxCtx();sfxLoad();},{passive:true,capture:true});
 setTimeout(sfxLoad,600);
 
@@ -2082,7 +2082,7 @@ function endScores(){const sc=qbScores(),mx=sc[0]?sc[0].sc:0;
   const pi=ui.ePS;let det='';if(pi!=null){const L=qbScoreLines(pi),tot=(sc.find(x=>x.v===pi)||{}).sc||0;
     det=`<div class="smk" data-act="endPSx"><i></i><i></i><i></i><i></i><b></b></div><div class="tmodal qbW dark sDet"><div class="tmIn"><div class="wName">${esc(name(pi))}</div><div class="wLine"></div><div class="sDl">${L.length?L.map(l=>`<div class="sDr"><span>${l.t}</span><b class="${l.v<0?'neg':''}">${l.v>0?'+':''}${fa(l.v)}</b></div>`).join(''):'<div class="w2none">امتیازی ثبت نشده</div>'}</div><div class="sDr tot"><span>مجموع</span><b>${fa(tot)}</b></div><button class="rOk qbOk" data-act="endPSx"><span>بستن</span></button></div></div>`;}
   return `<div class="eScoreT"><div class="sTbl"><img class="tb" src="img/pg-1.webp" alt=""><img class="sPap" src="img/paper.webp" alt=""><div class="sIn"><div class="sH">امتیاز بازیکنان</div><div class="sRows">${rows}</div></div></div>
-  <div class="sBtns"><button class="rOk" data-act="endScoreX">${RBTN}<span>بازگشت</span></button><button class="rOk" data-act="again">${RBTN}<span>بازی دوباره</span></button></div>${det}</div>`;}
+  <div class="sBtns"><button class="rOk" data-act="endScoreX">${RBTN}<span>بازگشت</span></button><button class="rOk" data-act="gameExit">${RBTN}<span>خروج</span></button></div>${det}</div>`;}
 function endSheet(){const s=ui.sheet;if(!s||s.k!=='rev')return'';const st=sheetSt();
   const tk=(f,t)=>`<div class="w2r"><img class="w2t" src="img/${f}.webp" alt=""><div class="w2n">${t}</div></div>`;
   const qs=G.results.map((r,k)=>`<div class="eQ"><div class="eQh"><span class="w2qt">مأموریت ${fa(k+1)}</span><span class="eQr ${r.ok?'ok':'f'}">${r.ok?'موفق':'شکست'}</span></div>${tk('tok-lead',esc(name(r.leader)))}${tk('tok-shield',r.team.map(i=>esc(name(i))).join('، '))}${r.magic!=null?tk('tok-magic',esc(name(r.magic))):''}<div class="w2res">${r.cards.map((c,j)=>`<img style="--k:${j}" src="img/tok-${c==='f'?'evil':'good'}.webp" alt="">`).join('')}</div></div>`).join('<div class="w2hr"></div>');
@@ -2378,6 +2378,7 @@ document.addEventListener('click',e=>{
    case 'create':G.view=0;leaveIntro('host');return;
    case 'endAsk':if(!ui.sheet&&!ui.endAsk){ui.endAsk=true;render();}return;
    case 'endGo':endGame();return;
+   case 'gameExit':netLeave();return;
    case 'vkey':vkey(v);return;
    case 'vback':vfxAbort();return;
    case 'shuffle':act('shuffle');ui.shuf=Date.now();break;

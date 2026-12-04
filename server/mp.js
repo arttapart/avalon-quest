@@ -54,6 +54,10 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
    if(ph.every(x=>x==='end'))break;}
  const fin=await Promise.all(P.map(p=>p.evaluate(()=>G.phase+':'+G.winner+':'+G.players.filter(x=>x.role==='hidden').length)));console.log('final',fin.join(' '),((Date.now()-t0)/1000|0)+'s');
  await P[0].waitForTimeout(9000);await P[0].screenshot({path:OUT+'end.png'});
+ // guests leave with the end-screen exit button (scores sheet) and land on the start screen
+ for(const p of P.slice(1,Math.max(2,N-1))){await p.evaluate(()=>{const s=document.querySelector('.eSkip');if(s)s.click();});await p.waitForTimeout(600);
+   await p.evaluate(()=>document.querySelector('[data-act="endScore"]').click());await p.waitForSelector('[data-act="gameExit"]',{timeout:8000});await p.tap('[data-act="gameExit"]');}
+ try{for(const p of P.slice(1,Math.max(2,N-1)))await p.waitForSelector('#iName,.ibt:not(.hold) .emb',{timeout:20000});console.log('exit button: guests back at start');}catch(e){errs.push('exit button: guests did not return to start');}
  // host ends the game from the top-right token: every phone must return to the start screen
  await P[0].evaluate(()=>{const s=document.querySelector('.eSkip');if(s)s.click();});await P[0].waitForTimeout(800);
  await P[0].tap('.endG');await P[0].waitForSelector('[data-act="endGo"]',{timeout:5000});await P[0].tap('[data-act="endGo"]');

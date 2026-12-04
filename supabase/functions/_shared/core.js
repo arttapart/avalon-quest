@@ -34,6 +34,7 @@ export function join(room, uid, name, now = Date.now()) {
 export function leave(room, uid, now = Date.now()) {
   const s = seatOf(room, uid); if (s < 0) return room;
   const G = room.G;
+  if (G.phase === 'end') { room.members[s].left = true; return bump(room, now); }   // exit after the game: seats stay, the room goes when everyone left
   if (G.phase !== 'lobby') throw new GameError('started');
   const [m] = room.members.splice(s, 1); G.lobby.splice(G.lobby.indexOf(m.name), 1); G.n = G.lobby.length;
   G.rolesOk = false; G.roleSel = []; G.vi = 0; G.autoSel = false;
@@ -49,6 +50,7 @@ export function close(room, uid, now = Date.now()) {
 }
 
 // presence: every request from a member refreshes its heartbeat (stored only when it moved on by >3s)
+export const allLeft = room => !room.members.length || room.members.every(m => m.left);
 export function touch(room, uid, now = Date.now()) {
   const m = room.members.find(x => x.uid === uid); if (!m) return false;
   if (m.seen && now - m.seen < 3000) return false;
