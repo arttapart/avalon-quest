@@ -22,7 +22,7 @@ const AUTO=`window.AUTO=setInterval(()=>{if(window._busy||!G||!G.players)return;
  else if(ph==='lcShow'&&!(G.lcs.ok||{})[v]&&!G.lcs.steps[G.lcs.k].fin)go('lcGo');
 },400);`;
 (async()=>{const b=await chromium.launch();const P=[],errs=[];globalThis.ERRS=errs;
- for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();await p.addInitScript({path:__dirname+'/audit.js'});p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/functions\/v1|auth\/v1/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
+ for(let k=0;k<N;k++){const ctx=await b.newContext({...devices['Pixel 7'],deviceScaleFactor:1});const p=await ctx.newPage();await p.addInitScript({path:__dirname+'/audit.js'});p.on('pageerror',e=>errs.push(k+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(k+' console: '+m.text())});p.on('response',r=>{if(/avalon\/(api|events)/.test(r.url())&&r.status()>=400)errs.push(k+' http '+r.status()+' '+r.url());});await p.goto(URL);P.push(p);}
  await P[0].waitForTimeout(2200);
  // host creates
  const named=async(p,nm)=>{await p.waitForSelector('#iName',{timeout:15000});await p.fill('#iName',nm);await p.tap('.iGo');await p.waitForSelector('.ibt:not(.hold) .emb',{timeout:5000});await p.waitForTimeout(900);};

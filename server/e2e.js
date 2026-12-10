@@ -1,4 +1,4 @@
-// CI: serve the repo statically and play a full game with N virtual phones against the live Supabase server.
+// CI: serve the repo statically and play a full game with N virtual phones against the live game server (config.js).
 const http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
 const root=path.join(__dirname,'..'),N=process.argv[2]||'6';
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.mp4':'video/mp4','.mp3':'audio/mpeg'};
